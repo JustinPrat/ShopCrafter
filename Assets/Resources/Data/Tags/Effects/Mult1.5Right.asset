@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba218878adb449e46836aecfb7d27d27, type: 3}
+  m_Name: Mult1.5Right
+  m_EditorClassIdentifier: Assembly-CSharp::TagModifyOtherScore
+  UseOwnValue: 0
+  IsBaseValue: 0
+  OwnValueFactor: 1
+  OtherPos: 1
+  statModifier:
+    rid: 8687091404247400572
+  references:
+    version: 2
+    RefIds:
+    - rid: 8687091404247400572
+      type: {class: MultiplyModifier, ns: , asm: Assembly-CSharp}
+      data:
+        Value: 1.5

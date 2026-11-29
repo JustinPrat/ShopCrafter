@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReputationGuyDialogue
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Tu as besoin d'infos ?
+  - Line: Do you need something ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -23,7 +23,7 @@ MonoBehaviour:
   HasQuestion: 1
   HasNextDialogue: 0
   Answers:
-  - Line: Infos
+  - Line: Discuss
     AnswerDialogueData: {fileID: 11400000, guid: f2cbce31bf245cd4c978c12e8b6b80b3, type: 2}
     Reward:
       mode: 0
@@ -36,7 +36,8 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "R\xE9putation"
+    Consumable: 0
+  - Line: Reputation ?
     AnswerDialogueData: {fileID: 11400000, guid: 5233bb600d135d240a72f1042ee37713, type: 2}
     Reward:
       mode: 0
@@ -49,7 +50,8 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Rocher
+    Consumable: 0
+  - Line: Rock ?
     AnswerDialogueData: {fileID: 11400000, guid: adb7273e99d6d484d9f2a04e6e8e4772, type: 2}
     Reward:
       mode: 0
@@ -62,7 +64,22 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Aurevoir
+    Consumable: 0
+  - Line: Plan
+    AnswerDialogueData: {fileID: 11400000, guid: 1b3325cbdea73b0458c9a3f4b10ab73f, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 11400000, guid: c3e87b013ec60d44e8b629c6293869f9, type: 2}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 11400000, guid: e644a50764530bc42b70a3b853f0d73d, type: 2}
+      rawReference:
+        rid: -2
+    Consumable: 1
+  - Line: Quit
     AnswerDialogueData: {fileID: 11400000, guid: e9a072cffed6197428a0afff94a52bd3, type: 2}
     Reward:
       mode: 0
@@ -75,6 +92,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 11400000, guid: 58509dc8dadc8604f96c5ce2e245f8ff, type: 2}

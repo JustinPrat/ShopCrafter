@@ -76,6 +76,8 @@ public class CardTagView : UIView
             validateButton.SetActive(false);
             currentValuesTransform.gameObject.SetActive(false);
             sliderPoints.value = 0;
+
+            tags = new List<TagValue>();
         }
         else
         {
@@ -181,7 +183,6 @@ public class CardTagView : UIView
     {
         managerRefs.UIManager.ToggleCardTagView(false, CurrentCraftingTable);
         managerRefs.UIManager.ShowMiniGameView(CurrentCraftingTable, tags, craftedObjectData, CurrentCraftingTable.GetValidUIPos());
-        //RemovePreSelectionTags();
     }
 
     private IEnumerator OnScoreBonus(float target)

@@ -41,4 +41,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   Duration: 0.3
   UseExecuteValue: 1
-  ExecuteValue: {x: 1400, y: 0, z: 0}
+  ExecuteValue: {x: 600, y: 0, z: 0}

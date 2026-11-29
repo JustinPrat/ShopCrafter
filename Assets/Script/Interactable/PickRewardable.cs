@@ -6,15 +6,15 @@ using UnityEngine;
 public class PickRewardable : BaseWorldInteract
 {
     [SerializeField]
-    private List<SerializableInterface<IRewardable>> rewardsSerialized;
+    protected List<SerializableInterface<IRewardable>> rewardsSerialized;
 
     [SerializeField]
-    private CinemachineImpulseSource cinemachineImpulseSource;
+    protected CinemachineImpulseSource cinemachineImpulseSource;
 
     [SerializeField]
-    private RewardSpawner rewardSpawner;
+    protected RewardSpawner rewardSpawner;
 
-    private List<IRewardable> rewards = new List<IRewardable>();
+    protected List<IRewardable> rewards = new List<IRewardable>();
 
     private void Awake()
     {
@@ -42,20 +42,25 @@ public class PickRewardable : BaseWorldInteract
         if (rewards.Count <= 0)
             return;
 
+        SpawnReward(playerBrain);
+
+        base.StartInteract(playerBrain);
+        cinemachineImpulseSource.GenerateImpulse(0.2f);
+        Destroy(gameObject);
+    }
+
+    protected void SpawnReward(PlayerBrain player)
+    {
         for (int i = 0; i < rewards.Count; i++)
         {
             IRewardable reward = rewards[i];
 
             IRewardable.UIDisplayData displayData = reward.GetRewardDisplayData();
             if (displayData != null && displayData.DisplayAbovePlayer)
-                playerBrain.QueueNextRewardUI(reward);
+                player.QueueNextRewardUI(reward);
 
             reward.OnGetReward(managerRefs, gameObject);
             rewardSpawner.Spawn(reward);
         }
-
-        base.StartInteract(playerBrain);
-        cinemachineImpulseSource.GenerateImpulse(0.2f);
-        Destroy(gameObject);
     }
 }

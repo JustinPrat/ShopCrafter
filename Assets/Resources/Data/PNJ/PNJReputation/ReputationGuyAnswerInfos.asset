@@ -13,10 +13,20 @@ MonoBehaviour:
   m_Name: ReputationGuyAnswerInfos
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Si tu fais des bonnes actions,
+  - Line: 'The village will always be there for you. '
     Emotion: {fileID: 0}
-  - Line: "de nouvelles t\xEAtes pourrait venir te voir"
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  - Line: Take care ...
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 1
   Answers: []
@@ -32,4 +42,6 @@ MonoBehaviour:
   preview: {fileID: 0}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

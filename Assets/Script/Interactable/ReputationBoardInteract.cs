@@ -8,7 +8,6 @@ public class ReputationBoardInteract : WorldViewInteract<ReputationBoardView>
     [SerializeField]
     private string reputationReadyText = "?";
     private bool milestoneReady;
-    private bool isTargeted;
 
     private void Start()
     {
@@ -52,7 +51,6 @@ public class ReputationBoardInteract : WorldViewInteract<ReputationBoardView>
         }
 
         base.OnTargeted(playerBrain);
-        isTargeted = true;
     }
 
     public override void UnTargeted(PlayerBrain playerBrain)
@@ -63,7 +61,5 @@ public class ReputationBoardInteract : WorldViewInteract<ReputationBoardView>
         {
             worldSpeech.DisplaySpeech(reputationReadyText, true);
         }
-
-        isTargeted = false;
     }
 }

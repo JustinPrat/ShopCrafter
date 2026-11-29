@@ -51,13 +51,13 @@ public class RandomRewardSpawner : MonoBehaviour
 
     public void Spawn()
     {
-        int childIndex = Random.Range(0, openAnchors.Count);
-        PickRewardable pickRewardable = Instantiate(pickPrefab, transform.GetChild(childIndex));
+        int anchorIndex = Random.Range(0, openAnchors.Count);
+        PickRewardable pickRewardable = Instantiate(pickPrefab, openAnchors[anchorIndex]);
         pickRewardable.SetupReward(rewardablePool.GetRandomElement());
         enabledRewards.Add(pickRewardable);
 
-        closedAnchors.Add(openAnchors[childIndex]);
-        openAnchors.RemoveAt(childIndex);
+        closedAnchors.Add(openAnchors[anchorIndex]);
+        openAnchors.RemoveAt(anchorIndex);
 
         pickRewardable.OnDestroyEvent += OnPickDestroyed;
     }

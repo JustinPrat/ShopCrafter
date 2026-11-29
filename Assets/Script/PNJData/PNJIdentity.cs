@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -9,6 +10,9 @@ public class Identity
     public Sprite Portrait;
     public RuntimeAnimatorController Controller;
     public DialogueData Dialogue;
+
+    [NonSerialized]
+    public Dictionary<DialogueData, RuntimeDialogueData> DialogueRuntimeDatas = new Dictionary<DialogueData, RuntimeDialogueData>();
 }
 
 public abstract class IdentityData : ScriptableObject

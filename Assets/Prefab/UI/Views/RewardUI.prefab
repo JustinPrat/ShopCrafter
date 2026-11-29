@@ -752,6 +752,10 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5573977302194130913, guid: f2987bd7a1d66ab49bc426157c90d1c3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7244832692836834788, guid: f2987bd7a1d66ab49bc426157c90d1c3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -837,7 +841,8 @@ PrefabInstance:
       value: RewardElement
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3473690391372759740, guid: f2987bd7a1d66ab49bc426157c90d1c3, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2987bd7a1d66ab49bc426157c90d1c3, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Milestone2
   m_EditorClassIdentifier: Assembly-CSharp::MilestoneData
   IsSpecialCharacter: 0
-  ReputationRequired: 30
+  ReputationRequired: 40
   NumberTickets: 2
   Objectives:
   - {fileID: 11400000, guid: 6aafb12250a292a49a1eeb80fd2a2972, type: 2}
@@ -27,15 +27,11 @@ MonoBehaviour:
     rawReference:
       rid: 8687090951393640607
   - mode: 0
-    unityReference: {fileID: 11400000, guid: 43479001670588048b7dda713f4ec531, type: 2}
+    unityReference: {fileID: 11400000, guid: 361929170da6ed844b81119b2b695137, type: 2}
     rawReference:
       rid: -2
   - mode: 0
-    unityReference: {fileID: 11400000, guid: 95e23a4fc17adb4418e92f01c83a0d4b, type: 2}
-    rawReference:
-      rid: -2
-  - mode: 0
-    unityReference: {fileID: 11400000, guid: 508b26cdda69cf34d9d8f39d26c16ed3, type: 2}
+    unityReference: {fileID: 11400000, guid: e644a50764530bc42b70a3b853f0d73d, type: 2}
     rawReference:
       rid: -2
   Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
@@ -47,5 +43,5 @@ MonoBehaviour:
     - rid: 8687090951393640607
       type: {class: MoneyBatch, ns: , asm: Assembly-CSharp}
       data:
-        Amount: 15
+        Amount: 10
         rewardPrefab: {fileID: 0}

@@ -28,11 +28,11 @@ MonoBehaviour:
     rawReference:
       rid: 8687090820190306431
   - mode: 0
-    unityReference: {fileID: 11400000, guid: 4f22512f7caed24418f4c5704f52155c, type: 2}
+    unityReference: {fileID: 11400000, guid: 31a6118e123fe924388ef45c0815831d, type: 2}
     rawReference:
       rid: -2
   - mode: 0
-    unityReference: {fileID: 11400000, guid: 18c335807bf7c4f43b241d3f5b217449, type: 2}
+    unityReference: {fileID: 11400000, guid: e744b59ad162d904abeaf4791a7d707a, type: 2}
     rawReference:
       rid: -2
   Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
@@ -44,5 +44,5 @@ MonoBehaviour:
     - rid: 8687090820190306431
       type: {class: MoneyBatch, ns: , asm: Assembly-CSharp}
       data:
-        Amount: 10
+        Amount: 5
         rewardPrefab: {fileID: 0}

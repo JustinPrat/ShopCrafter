@@ -18,9 +18,17 @@ MonoBehaviour:
   QuestSteps:
   - {fileID: 11400000, guid: 23bc03496aaf67e42b8187b9b714239e, type: 2}
   - {fileID: 11400000, guid: 9974e7fd7dcca8c42876a116f48f8d5c, type: 2}
-  Rewards: []
+  Rewards:
+  - mode: 1
+    unityReference: {fileID: 0}
+    rawReference:
+      rid: 8687091360020037764
   FinishedDialogueData: {fileID: 0}
   ReplaceDialogueData: {fileID: 0}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8687091360020037764
+      type: {class: SpecialClear, ns: , asm: Assembly-CSharp}
+      data:
+        rewardPrefab: {fileID: 0}

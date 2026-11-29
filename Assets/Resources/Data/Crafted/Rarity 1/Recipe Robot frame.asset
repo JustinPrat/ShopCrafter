@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
+  m_Name: Recipe Robot frame
+  m_EditorClassIdentifier: Assembly-CSharp::CraftedObjectRecipe
+  RequiredTags:
+  - Asset: {fileID: 11400000, guid: a366667dab875104197ad209b41ec9c5, type: 2}
+    Amount:
+      BaseValue: 6
+  CraftedType: 1
+  Rarity: {fileID: 11400000, guid: 7072c47d6085c6b41a0b74cf83d83349, type: 2}
+  TargetScore: 12
+  CraftedName: Robot frame
+  CraftedDescription: High density wood frame
+  CraftedSprite: {fileID: 21300000, guid: 23c2d456db6b23b4fa5da72f321ab1e7, type: 3}
+  TierList: {fileID: 11400000, guid: 516006cbbbfbd2f4c84ae9fcd4fcd338, type: 2}
+  BasePrice: 6
+  UIEffectPreset: 1
+  rewardPrefab: {fileID: 3518631551006526312, guid: 9f61e8462172c164fb5e3c1926719f58, type: 3}

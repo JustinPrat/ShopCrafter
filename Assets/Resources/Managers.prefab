@@ -424,7 +424,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
-  itemInventory: []
+  itemInventory:
+  - key: {fileID: 11400000, guid: 6c55e09e6dabcfb4994fbddd0e6fea56, type: 2}
+    value: 5
+  - key: {fileID: 11400000, guid: a8b5f572e2723914b81f632eef6c4dca, type: 2}
+    value: 5
   currentCraftedObjectPool: {fileID: 11400000, guid: 013289cb4ba79a94c9ce0d664843c693, type: 2}
   craftedObjectPrefab: {fileID: 5240197896018808541, guid: 273f9d7f58a38aa43837c18d4a70be7e, type: 3}
   rarityHierarchy: {fileID: 11400000, guid: 41caaf3b80f90434ab80187b07e5951e, type: 2}
@@ -1504,7 +1508,7 @@ MonoBehaviour:
   managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   pnjSpawnOutside: {fileID: 883571137826965254}
   pnjShopStop: {fileID: 9149127597726829885}
-  dayDuration: 80
+  dayDuration: 180
   dayStartTime: 10
   dayEndTime: 20
   nearDayEndTime: 19
@@ -1517,6 +1521,8 @@ MonoBehaviour:
     Pool: {fileID: 11400000, guid: 8543d2ebf85ee9b4180305cd2974fdee, type: 2}
   - MilestoneIndex: 2
     Pool: {fileID: 11400000, guid: c94159913705dc7438e2dbd5c32cb7b3, type: 2}
+  - MilestoneIndex: 3
+    Pool: {fileID: 11400000, guid: 1d8ab9ac8692f6e4d93f1cb31301bbb6, type: 2}
   daytime: {fileID: 8385702499158629262}
   maxSpecialPerDay: 1
 --- !u!1 &6127695686917177088

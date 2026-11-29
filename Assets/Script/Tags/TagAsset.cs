@@ -82,7 +82,9 @@ public class TagValue
     public TagAsset Asset;
     public ModifiableValue Amount;
 
+    [NonSerialized]
     public int GaugeValue;
+    [NonSerialized]
     public int Surplus;
 
     public TagValue(TagValue value)
@@ -90,6 +92,5 @@ public class TagValue
         Asset = value.Asset;
         Amount = new ModifiableValue();
         Amount.BaseValue = value.Amount.BaseValue;
-        Amount.StatModifiers = value.Amount.StatModifiers;
     }
 }

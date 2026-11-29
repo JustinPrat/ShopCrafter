@@ -15,35 +15,45 @@ public class QuestView : UIView
     [SerializeField]
     private Sequencer.Sequencer moveOutQuest;
 
+    [SerializeField]
+    private GameObject actionButtonUI;
+
+    private bool isShown;
+
     private Dictionary<Quest, QuestUI> questDataUIs = new Dictionary<Quest, QuestUI>();
 
     private void Start()
     {
         managerRefs.GameEventsManager.questEvents.OnQuestStateChange += OnQuestStateChange;
         managerRefs.GameEventsManager.questEvents.OnQuestStepComplete += OnQuestStepComplete;
-
         managerRefs.InputManager.Actions.Player.Quest.started += OnQuestInputStarted;
-        managerRefs.InputManager.Actions.Player.Quest.canceled += OnQuestInputCanceled;
 
         moveOutQuest.StartSequence();
     }
 
     private void OnQuestInputStarted(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
     {
-        moveOutQuest.StopSequence();
-        moveInQuest.StartSequence();
-    }
+        if (questDataUIs.Count <= 0)
+            return;
 
-    private void OnQuestInputCanceled(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
-    {
-        moveInQuest.StopSequence();
-        moveOutQuest.StartSequence();
+        isShown = !isShown;
+        if (isShown)
+        {
+            moveOutQuest.StopSequence();
+            moveInQuest.StartSequence();
+        }
+        else
+        {
+            moveInQuest.StopSequence();
+            moveOutQuest.StartSequence();
+        }
     }
 
     private void OnDestroy()
     {
         managerRefs.GameEventsManager.questEvents.OnQuestStateChange -= OnQuestStateChange;
         managerRefs.GameEventsManager.questEvents.OnQuestStepComplete -= OnQuestStepComplete;
+        managerRefs.InputManager.Actions.Player.Quest.started -= OnQuestInputStarted;
     }
 
     private void OnQuestStepComplete(Quest quest)
@@ -71,11 +81,17 @@ public class QuestView : UIView
         }
     }
 
+    private void UpdateButtonActionUI()
+    {
+        actionButtonUI.SetActive(questDataUIs.Count > 0);
+    }
+
     private QuestUI CreateQuestUI(Quest quest)
     {
         QuestUI questUI = Instantiate(questUIPrefab.gameObject, questHolder).GetComponent<QuestUI>();
         questUI.Setup(quest);
         questDataUIs.Add(quest, questUI);
+        UpdateButtonActionUI();
         return questUI;
     }
 
@@ -102,6 +118,8 @@ public class QuestView : UIView
                 break;
             }
         }
+
+        UpdateButtonActionUI();
     }
 
     public override void Toggle(bool isOn)

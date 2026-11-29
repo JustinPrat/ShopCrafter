@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: MinerDialogue3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Tu aurais une arme, les mines regorge de <color=#FF5800FF><shake>taupes volantes</shake></color>
+  - Line: "Apr\xE8s une journ\xE9e \xE0 la mine, rien de tel qu'un livre"
+    Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  - Line: Tu en aurais un pour moi ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -23,7 +30,7 @@ MonoBehaviour:
   HasQuestion: 1
   HasNextDialogue: 0
   Answers:
-  - Line: Radio
+  - Line: Give book
     AnswerDialogueData: {fileID: 0}
     Reward:
       mode: 1
@@ -34,6 +41,19 @@ MonoBehaviour:
     Cost:
       mode: 0
       unityReference: {fileID: 11400000, guid: 4f22512f7caed24418f4c5704f52155c, type: 2}
+      rawReference:
+        rid: -2
+  - Line: Discussion
+    AnswerDialogueData: {fileID: 11400000, guid: 2b533b4fddba8df4d8afe0f379233aba, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 0}
       rawReference:
         rid: -2
   - Line: Non
@@ -49,7 +69,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  NextDialogue: {fileID: 11400000, guid: 63e77aee21fdf8e4398629bba7e1e943, type: 2}
+  NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}

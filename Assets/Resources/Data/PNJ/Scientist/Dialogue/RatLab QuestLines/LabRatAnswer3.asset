@@ -13,13 +13,19 @@ MonoBehaviour:
   m_Name: LabRatAnswer3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Je vais le faire uniquement parce qu'il y a de l'argent \xE0 la clef"
+  - Line: "Je vais le faire uniquement parce qu'il y a de l'argent \xE0 la cl\xE9"
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 0
   Answers: []
   NextDialogue: {fileID: 11400000, guid: 63e77aee21fdf8e4398629bba7e1e943, type: 2}
   ReplaceMainDialogue: {fileID: 0}
+  EffectPreset: {fileID: 0}
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 1
   TMPAnimationName: wave
@@ -29,4 +35,6 @@ MonoBehaviour:
   preview: {fileID: 3272861516853997401, guid: dfb9e93211f917341a9e6ddb6ba3e287, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

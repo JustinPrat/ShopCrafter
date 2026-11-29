@@ -38,6 +38,7 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     private BlackboardVariable<PnjEvent> pnjStartBuying;
     private DialogueData currentMainDialogue;
     private bool requestOut;
+    private BlackboardVariable<State> stateVariable;
 
     public PNJRuntimeData Data => PNJRuntime;
     public ManagerRefs ManagerRefs => managerRefs;
@@ -108,6 +109,7 @@ public class PNJBrain : WorldViewInteract<DialogueView>
 
         agent.BlackboardReference.GetVariable("PNJStartBuying", out pnjStartBuying);
         agent.BlackboardReference.GetVariable("PNJArriveBuying", out pnjArriveBuying);
+        agent.BlackboardReference.GetVariable<State>("ActualState", out stateVariable);
 
         PNJBaseData = datas;
         PNJRuntime = datas.GetRuntimeData();
@@ -151,6 +153,11 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     public void ChangeState (State state)
     {
         agent.SetVariableValue<State>("ActualState", state);
+    }
+
+    public State GetState()
+    {
+        return stateVariable.Value;
     }
 
     public SellSlot RandomChooseSellSlot (List<ECraftedType> prefTypes)

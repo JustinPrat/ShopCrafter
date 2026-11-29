@@ -18,9 +18,6 @@ public class ObjectiveUI : MonoBehaviour
     private TextMeshProUGUI currentAmountText;
 
     [SerializeField]
-    private TextMeshProUGUI amountMaxText;
-
-    [SerializeField]
     private Image iconImage;
 
     [SerializeField]
@@ -32,8 +29,8 @@ public class ObjectiveUI : MonoBehaviour
         nameText.text = objective.Data.Name;
         descriptionText.text = objective.Data.Description;
         amountRewardText.text = objective.Data.ReputationAmount.ToString();
-        amountMaxText.text = objective.Data.ReputationMax.ToString();
-        currentAmountText.text = objective.ReputationGained.ToString();
+
+        currentAmountText.text = "X" + (objective.Data.ReputationMax - objective.ReputationGained) / objective.Data.ReputationAmount;
 
         iconImage.sprite = objective.Data.Icon;
 
@@ -52,6 +49,11 @@ public class ObjectiveUI : MonoBehaviour
 
     private void OnReputationUpdate(ObjectiveBehavior objective)
     {
-        currentAmountText.text = objective.ReputationGained.ToString();
+        currentAmountText.text = "X" + (objective.Data.ReputationMax - objective.ReputationGained) / objective.Data.ReputationAmount;
+
+        if ((objective.Data.ReputationMax - objective.ReputationGained) / objective.Data.ReputationAmount == 0)
+        {
+            currentAmountText.transform.parent.gameObject.SetActive(false);
+        }
     }
 }

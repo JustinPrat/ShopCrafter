@@ -5,12 +5,15 @@ public interface IInteractable
 {
     public bool IsLocked { get; set; }
     public bool IsInteracting { get; }
+    public bool IsTargeted { get; }
     public string InteractText { get; }
     public GameObject GameObject { get; }
     public Collider PhysicCollider { get; }
     public Action<IInteractable> OnDestroyEvent { get; set; }
     public Action<IInteractable> OnTargetedEvent { get; set; }
     public Action<IInteractable> OnUnTargetedEvent { get; set; }
+    public Action<IInteractable> OnInteractRangeEvent { get; set; }
+    public Action<IInteractable> OutInteractRangeEvent { get; set; }
     public Action<IInteractable> OnStartInteractEvent { get; set; }
     public Action<IInteractable> OnReleaseInteractEvent { get; set; }
 

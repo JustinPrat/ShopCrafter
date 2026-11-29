@@ -12,6 +12,7 @@ public class BaseWorldInteract : MonoBehaviour, IInteractable
     [SerializeField]
     protected string interactText = "Interact";
     protected bool isInteracting;
+    protected bool isTargeted;
 
     public virtual bool IsLocked { get; set; }
     public virtual string InteractText => interactText;
@@ -23,7 +24,10 @@ public class BaseWorldInteract : MonoBehaviour, IInteractable
     public Action<IInteractable> OnUnTargetedEvent { get; set; }
     public Action<IInteractable> OnStartInteractEvent { get; set; }
     public Action<IInteractable> OnReleaseInteractEvent { get; set; }
+    public Action<IInteractable> OnInteractRangeEvent { get; set; }
+    public Action<IInteractable> OutInteractRangeEvent { get; set; }
     public bool IsInteracting => isInteracting;
+    public bool IsTargeted => isTargeted;
 
     protected virtual void OnDestroy()
     {
@@ -42,20 +46,24 @@ public class BaseWorldInteract : MonoBehaviour, IInteractable
 
     public virtual void OnInteractRange(PlayerBrain playerBrain)
     {
+        OnInteractRangeEvent?.Invoke(this);
     }
 
     public virtual void OnTargeted(PlayerBrain playerBrain)
     {
         OnTargetedEvent?.Invoke(this);
+        isTargeted = true;
     }
 
     public virtual void OutInteractRange(PlayerBrain playerBrain)
     {
+        OutInteractRangeEvent?.Invoke(this);
     }
 
     public virtual void UnTargeted(PlayerBrain playerBrain)
     {
         OnUnTargetedEvent?.Invoke(this);
+        isTargeted = false;
     }
 
     public virtual void ReleaseInteract(PlayerBrain playerBrain)

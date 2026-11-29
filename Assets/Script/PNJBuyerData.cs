@@ -48,9 +48,7 @@ public class PNJBuyerBehaviour : PNJRandomBehaviour
     {
         base.OnUpdate(pnjBrain);
 
-        pnjBrain.Agent.BlackboardReference.GetVariable<State>("ActualState", out BlackboardVariable<State> state);
-
-        if (Time.time >= timerBeforeBuying && !hasBought && state != State.GoOut)
+        if (Time.time >= timerBeforeBuying && !hasBought && pnjBrain.GetState() != State.GoOut)
         {
             hasBought = true;
 

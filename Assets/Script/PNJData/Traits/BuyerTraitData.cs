@@ -49,7 +49,7 @@ public class BuyerRuntime : IPNJTraitRuntime
 
     public void OnUpdate(PNJBrain pnjBrain)
     {
-        if (Time.time >= timerBeforeBuying && !hasBought)
+        if (Time.time >= timerBeforeBuying && !hasBought && pnjBrain.GetState() != State.GoOut)
         {
             hasBought = true;
             targetSlot = pnjBrain.RandomChooseSellSlot(data.CraftedPrefTypes);

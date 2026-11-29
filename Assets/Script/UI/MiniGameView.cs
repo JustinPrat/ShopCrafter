@@ -121,6 +121,7 @@ public class MiniGameView : UIView
     public void Setup (CraftedObjectData data, List<TagValue> tags)
     {
         this.tags = new List<TagValue>(tags);
+
         tagGameIndex = 0;
         craftedObjectData = data;
 

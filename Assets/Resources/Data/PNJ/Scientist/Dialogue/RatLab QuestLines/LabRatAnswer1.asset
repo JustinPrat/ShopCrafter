@@ -13,15 +13,26 @@ MonoBehaviour:
   m_Name: LabRatAnswer1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Je ne suis pas s\xFBre que \xE7a soit safe <sprite name=\"sprite_sheet_61\">"
+  - Line: "Je ne suis pas s\xFBre que \xE7a soit safe"
     Emotion: {fileID: 0}
-  - Line: Mais comme je te fais confiance, let's go !
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  - Line: Mais je te fais confiance !
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 0
   Answers: []
   NextDialogue: {fileID: 11400000, guid: 63e77aee21fdf8e4398629bba7e1e943, type: 2}
   ReplaceMainDialogue: {fileID: 0}
+  EffectPreset: {fileID: 0}
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 0
   TMPAnimationName: shake
@@ -31,4 +42,6 @@ MonoBehaviour:
   preview: {fileID: 3272861516853997401, guid: dfb9e93211f917341a9e6ddb6ba3e287, type: 3}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -13,11 +13,20 @@ MonoBehaviour:
   m_Name: ReputationGuyAnswerReputation
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Tu peux am\xE9liorer ta r\xE9putation en faisant des taches du tableau
-      de r\xE9putation"
+  - Line: 'You can improve your reputation by completing tasks. '
     Emotion: {fileID: 0}
-  - Line: Il est devant ton magasin
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  - Line: The board is in front of your shop.
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 1
   Answers: []
@@ -33,4 +42,6 @@ MonoBehaviour:
   preview: {fileID: 0}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

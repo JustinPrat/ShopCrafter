@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using TMPEffects.Databases.AnimationDatabase;
 using TMPEffects.TMPAnimations;
-using TMPro;
 using TNRD;
 using TriInspector;
 using Unity.VisualScripting;
@@ -25,8 +24,8 @@ public class DialogueData : ScriptableObject
     [TriInspector.ShowIf(nameof(HasNextDialogue))]
     public DialogueData NextDialogue;
     public DialogueData ReplaceMainDialogue;
-
     public UIEffectPreset EffectPreset;
+    public RuntimeDialogueData GetRuntimeDialogue() { return new RuntimeDialogueData(this); }
 
 #if UNITY_EDITOR
     [Group("texttool")]
@@ -174,6 +173,23 @@ public class DialogueData : ScriptableObject
 #endif
 }
 
+public class RuntimeDialogueData
+{
+    public List<Answer> RuntimeAnswers;
+    private DialogueData dialogueData;
+
+    public RuntimeDialogueData(DialogueData dialogue)
+    {
+        dialogueData = dialogue;
+        Setup();
+    }
+
+    private void Setup()
+    {
+        RuntimeAnswers = new List<Answer>(dialogueData.Answers);
+    }
+}
+
 [Serializable]
 public class LineData
 {
@@ -192,4 +208,5 @@ public class Answer
     public SerializableInterface<IRewardable> Reward;
     public DialogueData ReplaceMainDialogue;
     public SerializableInterface<ICost> Cost;
+    public bool Consumable;
 }

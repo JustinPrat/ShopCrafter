@@ -18,6 +18,7 @@ MonoBehaviour:
   TagOnGaugeColor: {r: 0.72156864, g: 0.3647059, b: 0.41960785, a: 1}
   TagOffGaugeColor: {r: 0.42, g: 0.21144827, b: 0.24620691, a: 1}
   Effects:
-  - {fileID: 11400000, guid: 764e40465068b3f4299f238bc01f6659, type: 2}
+  - {fileID: 11400000, guid: 9f454d35dc2f2ea40af4ff24223aa07b, type: 2}
+  - {fileID: 11400000, guid: d92bbd1f94d8d214aa3916459c04ca1c, type: 2}
   BarElementDatas:
   - {fileID: 11400000, guid: 29497002c2088ea41b7774ed92576c8d, type: 2}

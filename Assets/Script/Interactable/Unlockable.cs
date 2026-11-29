@@ -17,6 +17,7 @@ public class Unlockable : BaseWorldInteract
 
     private bool hasBeenUnlocked;
     private List<IInteractable> interactables;
+    public SerializableInterface<ICost> RequiredCost => requiredCost;
 
     private void Start()
     {

@@ -1504,7 +1504,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Bah. Je suis sur qu''on les reverra bientot '
+  m_text: 'Bah. Je suis sur qu''on les reverra bientot,zonzenigzoinegzoiengozpengzoieng '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 996f38506391c1a4da7d979a5d336b49, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 4522cd4655caca243b5938246322f8df, type: 2}
@@ -1544,7 +1544,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 25
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

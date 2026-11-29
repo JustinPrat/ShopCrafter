@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReputationGuyAurevoir
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Aurevoir.
+  - Line: See you.
     Emotion: {fileID: 0}
     Reward:
       mode: 0

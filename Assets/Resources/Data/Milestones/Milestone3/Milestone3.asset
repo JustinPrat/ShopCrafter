@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Milestone3
   m_EditorClassIdentifier: Assembly-CSharp::MilestoneData
   IsSpecialCharacter: 0
-  ReputationRequired: 60
+  ReputationRequired: 80
   NumberTickets: 4
   Objectives:
   - {fileID: 11400000, guid: ff1f7f62d8b59fd4e9be5ac7f8884edf, type: 2}

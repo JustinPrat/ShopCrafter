@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MoneyObjectiveM3
   m_EditorClassIdentifier: Assembly-CSharp::MoneyObjective
   ReputationAmount: 1
-  ReputationMax: 30
+  ReputationMax: 20
   Name: Money
   Description: Give money
   Icon: {fileID: 21300000, guid: a7d1369342dc95640a23f7f20abb0afe, type: 3}

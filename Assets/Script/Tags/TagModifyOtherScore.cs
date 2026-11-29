@@ -1,3 +1,4 @@
+using Alchemy.Inspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,13 @@ using UnityEngine;
 public class TagModifyOtherScore : TagEffect
 {
     public bool UseOwnValue;
+
+    [ShowIf(nameof(UseOwnValue))]
+    public bool IsBaseValue;
+
+    [ShowIf(nameof(UseOwnValue))]
+    public float OwnValueFactor = 1;
+
     public Other OtherPos;
 
     [SerializeReference]
@@ -28,7 +36,10 @@ public class TagModifyOtherScore : TagEffect
     public override void PreSelectionApply(List<TagValue> otherTagValues, int ownIndex)
     {
         if (UseOwnValue)
-            statModifier.Value = otherTagValues[ownIndex].Amount.Value;
+        {
+            float value = IsBaseValue ? otherTagValues[ownIndex].Amount.BaseValue : otherTagValues[ownIndex].Amount.Value;
+            statModifier.Value = 1 + value * OwnValueFactor;
+        }
 
         for (int i = 0; i < otherTagValues.Count; i++)
         {

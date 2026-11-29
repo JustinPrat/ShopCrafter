@@ -1271,8 +1271,24 @@ MonoBehaviour:
   OnLeftClickReleased:
     m_PersistentCalls:
       m_Calls: []
+  OnTransitionNormal:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTransitionHighlighted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTransitionPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTransitionSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  OnTransitionDisabled:
+    m_PersistentCalls:
+      m_Calls: []
   managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   toggleDebug: 0
+  currentState: 0
 --- !u!95 &2166350413359260701
 Animator:
   serializedVersion: 7

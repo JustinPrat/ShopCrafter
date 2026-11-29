@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BarGlassData
   BarSpeed: 0.3
   MinTagAmount: 0
+  AnimatedTuto: {fileID: 5006776173068717943, guid: ce78c6e5926c80b4a9a159c60f991289, type: 3}
+  BarSize: 0.3
   OnTargetSpeedMultiplier: 0.5
   HitDuration: 1
   HitSucessFeedbackPrefab: {fileID: 0}

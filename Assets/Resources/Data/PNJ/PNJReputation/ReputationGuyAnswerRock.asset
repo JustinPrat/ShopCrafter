@@ -13,10 +13,20 @@ MonoBehaviour:
   m_Name: ReputationGuyAnswerRock
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Il est apparu sur les rails, depuis quelques temps deja <jump>...</jump>
+  - Line: The rock dropped from the mountain few years ago  <jump>...</jump>
     Emotion: {fileID: 0}
-  - Line: "On pourrait r\xE9utiliser les rails si on le faisait <color=#FF0000FF><shake>sauter</shake></color> "
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  - Line: 'You could use the rails, if you make it <color=#FF0000FF><shake>explode</shake></color> ! '
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 1
   Answers: []
@@ -32,4 +42,6 @@ MonoBehaviour:
   preview: {fileID: 0}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

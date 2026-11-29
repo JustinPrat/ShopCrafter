@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: MinerDialogue3Replace
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <grow>Merci, les taupes volantes ne me font plus peur !</grow>
+  - Line: <grow>Merci, l'ennuie ne me fais plus peur maintenant</grow>
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 0
   Answers: []
@@ -30,4 +35,6 @@ MonoBehaviour:
   preview: {fileID: 0}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

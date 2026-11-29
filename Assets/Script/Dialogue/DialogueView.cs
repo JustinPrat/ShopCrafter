@@ -63,6 +63,7 @@ public class DialogueView : UIView
     private bool hasModifiedPreset;
     private bool isLeaving;
     private GameObject currentEmotion;
+    private Identity currentIdentity;
 
     private void Awake()
     {
@@ -81,6 +82,7 @@ public class DialogueView : UIView
         currentPNJ = pnjBehaviour;
         portrait.sprite = currentPNJ.Data.Identity.Portrait;
         textName.text = currentPNJ.Data.Identity.Name;
+        currentIdentity = pnjBehaviour.Data.Identity;
         StartDialogue();
     }
 
@@ -90,21 +92,14 @@ public class DialogueView : UIView
         currentDialogue = dialogueData;
         portrait.sprite = identity.Portrait;
         textName.text = identity.Name;
+        currentIdentity = identity;
         StartDialogue();
     }
 
     protected override void OnInputDeviceChanged()
     {
         base.OnInputDeviceChanged();
-
-        if (managerRefs.InputManager.IsGamepad && answerUIButtons.Count > 0)
-        {
-            StartCoroutine(SelectButtonAfterFrame(answerUIButtons[0].gameObject));
-        }
-        else
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-        }
+        UpdateSelection();
     }
 
     private void Update()
@@ -196,27 +191,18 @@ public class DialogueView : UIView
 
     private void StartDialogue ()
     {
-        if (currentDialogue.EffectPreset != null && backGroundUIEffect != null)
-        {
-            hasModifiedPreset = true;
-            backGroundUIEffect.LoadPreset(currentDialogue.EffectPreset);
-        }
-
-        answerParent.gameObject.SetActive(false);
         isAsking = false;
         currentDialogueIndex = 0;
 
-        for (int i = answerUIButtons.Count - 1; i >= 0; i--)
+        if (!currentIdentity.DialogueRuntimeDatas.ContainsKey(currentDialogue))
         {
-            Destroy(answerUIButtons[i].gameObject);
+            currentIdentity.DialogueRuntimeDatas.Add(currentDialogue, currentDialogue.GetRuntimeDialogue());
         }
 
-        if (currentDialogue.ReplaceMainDialogue != null && isPNJTalking)
-        {
-            currentPNJ.ChangeMainDialogue(currentDialogue.ReplaceMainDialogue);
-        }
+        ClearAnswers();
+        UpdateEffectPreset();
+        UpdateMainDialogue();
 
-        answerUIButtons.Clear();
         NextLine(0);
 
         if (isPNJTalking)
@@ -225,40 +211,14 @@ public class DialogueView : UIView
 
     private void TryAskQuestion ()
     {
-        isAsking = true;
-
-        if (managerRefs.DialogueManager.SpecialDialogues.Count > 0 && isPNJTalking)
-        {
-            SpecialDialogue specialDialogue = managerRefs.DialogueManager.GetSpecialDialogue(currentPNJ.gameObject);
-            if (specialDialogue != null)
-            {
-                currentSpecialDialogue = specialDialogue;
-                AnswerUIButton answer = Instantiate(answerPrefab, answerParent);
-                answer.Setup(specialDialogue.Answers[0], false);
-                answer.OnAnswerClicked += ChooseAnswer;
-
-                answerUIButtons.Add(answer);
-            }
-        }
-
-        if (currentDialogue.HasQuestion)
-        {
-            for (int i = 0; i < currentDialogue.Answers.Count; i++)
-            {
-                bool isLastAnswer = i >= currentDialogue.Answers.Count -1;
-
-                AnswerUIButton answer = Instantiate(answerPrefab, answerParent);
-                answer.Setup(currentDialogue.Answers[i], isLastAnswer);
-                answer.OnAnswerClicked += ChooseAnswer;
-
-                answerUIButtons.Add(answer);
-            }
-        }
+        SetupSpecialAnswers();
+        SetupDialogueAnswers();
+        UpdateSelection();
 
         if (answerUIButtons.Count > 0)
         {
+            isAsking = true;
             currentDelayAnswerSelect = delayBeforeAnswerSelect;
-
             if (managerRefs.InputManager.IsGamepad)
             {
                 StartCoroutine(SelectButtonAfterFrame(answerUIButtons[0].gameObject));
@@ -276,34 +236,19 @@ public class DialogueView : UIView
         }
     }
 
-    private void SetupNavigation()
-    {
-        for (int i = 0; i < answerUIButtons.Count; i++)
-        {
-            Navigation customNav = new Navigation();
-            customNav.mode = Navigation.Mode.Explicit;
-
-            if (i > 0)
-                customNav.selectOnUp = answerUIButtons[i - 1].Selectable;
-
-            if (i < answerUIButtons.Count - 1)
-                customNav.selectOnDown = answerUIButtons[i + 1].Selectable;
-
-            answerUIButtons[i].Selectable.navigation = customNav;
-        }
-    }
-
-    private void ChooseAnswer (Answer selectedAnswer)
+    private void ChooseAnswer(Answer selectedAnswer)
     {
         if (currentDelayAnswerSelect > 0)
             return;
 
-        for (int i = answerUIButtons.Count - 1; i >= 0; i--)
+        ClearAnswers();
+
+        if (selectedAnswer.Consumable)
         {
-            Destroy(answerUIButtons[i].gameObject);
+            RuntimeDialogueData runtimeDialogueData = currentIdentity.DialogueRuntimeDatas[currentDialogue];
+            runtimeDialogueData.RuntimeAnswers.Remove(selectedAnswer);
         }
 
-        answerUIButtons.Clear();
         if (isPNJTalking && currentSpecialDialogue != null && currentSpecialDialogue.Answers.Contains(selectedAnswer))
         {
             managerRefs.DialogueManager.ConsumeSpecialDialogue(currentSpecialDialogue, currentPNJ.gameObject);
@@ -333,11 +278,12 @@ public class DialogueView : UIView
         }
     }
 
-    public void NextLine (int incrementIndex = 1)
+    public void NextLine(int incrementIndex = 1)
     {
         currentDialogueIndex += incrementIndex;
 
-        if (currentDialogueIndex > currentDialogue.Lines.Count - 1)
+        bool isFinished = currentDialogueIndex > currentDialogue.Lines.Count - 1;
+        if (isFinished)
         {
             if (currentDialogue.HasNextDialogue)
             {
@@ -351,32 +297,56 @@ public class DialogueView : UIView
         }
         else
         {
-            if (currentDialogueIndex >= currentDialogue.Lines.Count - 1)
+            bool isLast = currentDialogueIndex >= currentDialogue.Lines.Count - 1;
+            if (isLast)
             {
                 TryAskQuestion();
             }
 
             dialogueBubbleUI.SetText(currentDialogue.Lines[currentDialogueIndex].Line);
-
-            if (currentEmotion != null)
-            {
-                Destroy(currentEmotion);
-            }
-
-            if (currentDialogue.Lines[currentDialogueIndex].Emotion != null)
-            {
-                currentEmotion = Instantiate(currentDialogue.Lines[currentDialogueIndex].Emotion.EmotionPrefab, portrait.transform);
-            }
+            UpdateEmotion();
+            UpdateClickVisual();
 
             if (currentDialogue.Lines[currentDialogueIndex].Reward.Value != null)
             {
                 currentDialogue.Lines[currentDialogueIndex].Reward.Value.OnGetReward(managerRefs, isPNJTalking ? currentPNJ.gameObject : gameObject);
             }
+        }
+    }
 
-            if (!isAsking)
-                dialogueBubbleUI.SetClickVisual(true);
-            else
-                dialogueBubbleUI.SetClickVisual(false);
+    private void SetupSpecialAnswers()
+    {
+        if (managerRefs.DialogueManager.SpecialDialogues.Count > 0 && isPNJTalking)
+        {
+            SpecialDialogue specialDialogue = managerRefs.DialogueManager.GetSpecialDialogue(currentPNJ.gameObject);
+            if (specialDialogue != null)
+            {
+                currentSpecialDialogue = specialDialogue;
+                AnswerUIButton answer = Instantiate(answerPrefab, answerParent);
+                answer.Setup(specialDialogue.Answers[0], false);
+                answer.OnAnswerClicked += ChooseAnswer;
+
+                answerUIButtons.Add(answer);
+            }
+        }
+    }
+
+    private void SetupDialogueAnswers()
+    {
+        if (currentDialogue.HasQuestion)
+        {
+            RuntimeDialogueData runtimeDialogueData = currentIdentity.DialogueRuntimeDatas[currentDialogue];
+
+            for (int i = 0; i < runtimeDialogueData.RuntimeAnswers.Count; i++)
+            {
+                bool isLastAnswer = i >= runtimeDialogueData.RuntimeAnswers.Count - 1;
+
+                AnswerUIButton answer = Instantiate(answerPrefab, answerParent);
+                answer.Setup(runtimeDialogueData.RuntimeAnswers[i], isLastAnswer);
+                answer.OnAnswerClicked += ChooseAnswer;
+
+                answerUIButtons.Add(answer);
+            }
         }
     }
 
@@ -418,5 +388,84 @@ public class DialogueView : UIView
         }
 
         dialogueBubbles.Clear();
+    }
+
+    private void UpdateMainDialogue()
+    {
+        if (currentDialogue.ReplaceMainDialogue != null && isPNJTalking)
+        {
+            currentPNJ.ChangeMainDialogue(currentDialogue.ReplaceMainDialogue);
+        }
+    }
+
+    private void ClearAnswers()
+    {
+        answerParent.gameObject.SetActive(false);
+
+        for (int i = answerUIButtons.Count - 1; i >= 0; i--)
+        {
+            Destroy(answerUIButtons[i].gameObject);
+        }
+
+        answerUIButtons.Clear();
+    }
+
+    private void UpdateSelection()
+    {
+        if (managerRefs.InputManager.IsGamepad && answerUIButtons.Count > 0)
+        {
+            StartCoroutine(SelectButtonAfterFrame(answerUIButtons[0].gameObject));
+        }
+        else
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    private void UpdateEffectPreset()
+    {
+        if (currentDialogue.EffectPreset != null && backGroundUIEffect != null)
+        {
+            hasModifiedPreset = true;
+            backGroundUIEffect.LoadPreset(currentDialogue.EffectPreset);
+        }
+    }
+
+    private void SetupNavigation()
+    {
+        for (int i = 0; i < answerUIButtons.Count; i++)
+        {
+            Navigation customNav = new Navigation();
+            customNav.mode = Navigation.Mode.Explicit;
+
+            if (i > 0)
+                customNav.selectOnUp = answerUIButtons[i - 1].Selectable;
+
+            if (i < answerUIButtons.Count - 1)
+                customNav.selectOnDown = answerUIButtons[i + 1].Selectable;
+
+            answerUIButtons[i].Selectable.navigation = customNav;
+        }
+    }
+
+    private void UpdateClickVisual()
+    {
+        if (!isAsking)
+            dialogueBubbleUI.SetClickVisual(true);
+        else
+            dialogueBubbleUI.SetClickVisual(false);
+    }
+
+    private void UpdateEmotion()
+    {
+        if (currentEmotion != null)
+        {
+            Destroy(currentEmotion);
+        }
+
+        if (currentDialogue.Lines[currentDialogueIndex].Emotion != null)
+        {
+            currentEmotion = Instantiate(currentDialogue.Lines[currentDialogueIndex].Emotion.EmotionPrefab, portrait.transform);
+        }
     }
 }

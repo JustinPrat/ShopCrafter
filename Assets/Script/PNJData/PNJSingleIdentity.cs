@@ -12,6 +12,7 @@ public class PNJSingleIdentity : IdentityData
 
     public override Identity GetIdentity()
     {
+        identity.DialogueRuntimeDatas.Clear();
         return identity;
     }
 }

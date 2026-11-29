@@ -29,6 +29,11 @@ public class ToggleActivation : MonoBehaviour, IInteractable
     public Action<IInteractable> OnStartInteractEvent { get; set; }
     public Action<IInteractable> OnReleaseInteractEvent { get; set; }
     public bool IsInteracting => false;
+    public bool IsTargeted => isTargeted;
+    public Action<IInteractable> OnInteractRangeEvent { get; set; }
+    public Action<IInteractable> OutInteractRangeEvent { get; set; }
+
+    private bool isTargeted;
 
     protected virtual void Start()
     {
@@ -78,11 +83,13 @@ public class ToggleActivation : MonoBehaviour, IInteractable
     public virtual void OnTargeted(PlayerBrain playerBrain)
     {
         OnTargetedEvent?.Invoke(this);
+        isTargeted = true;
     }
 
     public virtual void UnTargeted(PlayerBrain playerBrain)
     {
         OnUnTargetedEvent?.Invoke(this);
+        isTargeted = false;
     }
 
     public void OnInteractRange(PlayerBrain playerBrain)

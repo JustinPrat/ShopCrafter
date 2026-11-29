@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MinerDialogue2
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: J'aimerais bien gagner de l'argent pour acheter de l'alcool
+  - Line: 'Si tu me donne de l''argent, je peux t''apprendre a faire une radio '
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -72,5 +72,5 @@ MonoBehaviour:
     - rid: 8687090907118043337
       type: {class: MoneyBatch, ns: , asm: Assembly-CSharp}
       data:
-        Amount: 25
+        Amount: 20
         rewardPrefab: {fileID: 0}
