@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   GroundLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 2056
   MaxStepHeight: 0.5
   MaxDownHeight: -0.5
   ToggleDebug: 1

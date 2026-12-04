@@ -126,8 +126,14 @@ public class PNJBrain : WorldViewInteract<DialogueView>
             animator.runtimeAnimatorController = PNJRuntime.Identity.Controller;
         }
 
+        Vector3 shopPos = Vector3.zero;
+        if (NavMesh.SamplePosition(managerRefs.PNJManager.PnjShopStop, out NavMeshHit hit, 5, new NavMeshQueryFilter { agentTypeID = 0, areaMask = 3})) 
+        {
+            shopPos = hit.position;
+        }
+
         Agent.SetVariableValue<Vector3>(OutsidePosVariable, managerRefs.PNJManager.PnjSpawnOutside);
-        Agent.SetVariableValue<Vector3>(ShopPosVariable, managerRefs.PNJManager.PnjShopStop);
+        Agent.SetVariableValue<Vector3>(ShopPosVariable, shopPos);
         Agent.SetVariableValue<float>(ShopDurationVariable, PNJRuntime.ShopStayDuration);
 
         managerRefs.GameEventsManager.questEvents.OnFinishQuest += OnFinishQuest;

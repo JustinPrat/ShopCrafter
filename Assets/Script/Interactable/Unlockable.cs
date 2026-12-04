@@ -1,3 +1,4 @@
+using Alchemy.Inspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,8 +43,12 @@ public class Unlockable : BaseWorldInteract
 
         hasBeenUnlocked = true;
         requiredCost.Value.ResolveCost(managerRefs);
-        physicCollider.enabled = false;
+        Unlock();
+    }
 
+    private void Unlock()
+    {
+        physicCollider.enabled = false;
         if (waitBeforeEnableInteraction <= 0)
         {
             SetInteractLock(false);
@@ -75,4 +80,12 @@ public class Unlockable : BaseWorldInteract
         yield return new WaitForSeconds(waitBeforeEnableInteraction);
         SetInteractLock(false);
     }
+
+#if UNITY_EDITOR
+    [Button, HideInEditMode]
+    public void ForceUnlock()
+    {
+        Unlock();
+    }
+#endif
 }

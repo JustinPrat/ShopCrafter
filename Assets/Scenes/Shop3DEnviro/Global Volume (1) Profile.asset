@@ -43,13 +43,13 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 0
   density:
-    m_OverrideState: 0
-    m_Value: 0.2
+    m_OverrideState: 1
+    m_Value: 0.3
   attenuationDistance:
     m_OverrideState: 0
     m_Value: 128
   enableAPVContribution:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0
   APVContributionWeight:
     m_OverrideState: 0

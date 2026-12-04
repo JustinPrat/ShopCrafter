@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4691642386977900985}
   - component: {fileID: 220056490689951624}
   - component: {fileID: 5686410020408002630}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5248836016667282588}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: BuyPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -209,7 +209,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4918698281812511290}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: UIAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -240,7 +240,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8397408711625929970}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Anchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -275,7 +275,7 @@ GameObject:
   - component: {fileID: 797958540356178465}
   - component: {fileID: 6939433924430090534}
   - component: {fileID: 7608358091598398058}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: SellSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -400,9 +400,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: CanvasWorldSpeech
       objectReference: {fileID: 0}
+    - target: {fileID: 1292607085879020323, guid: 2222885dcb312f5499a0156d94307310, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2707995094152575469, guid: 2222885dcb312f5499a0156d94307310, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4941661059389779910, guid: 2222885dcb312f5499a0156d94307310, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4982104989622420481, guid: 2222885dcb312f5499a0156d94307310, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350489239941909017, guid: 2222885dcb312f5499a0156d94307310, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6627283473332635630, guid: 2222885dcb312f5499a0156d94307310, type: 3}
       propertyPath: interactable.unityReference
@@ -487,6 +503,10 @@ PrefabInstance:
     - target: {fileID: 6700340077211132427, guid: 2222885dcb312f5499a0156d94307310, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9038131343459487466, guid: 2222885dcb312f5499a0156d94307310, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

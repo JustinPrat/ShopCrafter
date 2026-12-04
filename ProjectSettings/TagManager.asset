@@ -16,7 +16,7 @@ TagManager:
   - Player
   - Reward
   - Furniture
-  - 
+  - GroundNoGrass
   - 
   - 
   - 
@@ -43,3 +43,4 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  m_MigratedRenderPipelines: []

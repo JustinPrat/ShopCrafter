@@ -11,7 +11,7 @@ public class TutoMiniGameSelector : MonoBehaviour
     [SerializeField]
     private ManagerRefs managerRefs;
 
-    private void Start()
+    private void Awake()
     {
         OnDeviceChange();
         managerRefs.InputManager.OnInputDeviceChanged += OnDeviceChange;
@@ -20,7 +20,7 @@ public class TutoMiniGameSelector : MonoBehaviour
     private void OnDestroy()
     {
         if (managerRefs.InputManager != null)
-            managerRefs.InputManager.OnInputDeviceChanged += OnDeviceChange;
+            managerRefs.InputManager.OnInputDeviceChanged -= OnDeviceChange;
     }
 
     private void OnDeviceChange()

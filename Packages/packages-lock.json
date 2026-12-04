@@ -7,6 +7,15 @@
       "dependencies": {},
       "hash": "164f9d485d34efc99cda3e99cbf557b1baa810bf"
     },
+    "com.carthagea.strata": {
+      "version": "https://github.com/carthageadev/strata.git#v0.9.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.render-pipelines.universal": "17.0.3"
+      },
+      "hash": "e3a8b760d92ddc6a70d0ed400bca88c17cf5e724"
+    },
     "com.codewriter.triinspector": {
       "version": "https://github.com/codewriter-packages/Tri-Inspector.git",
       "depth": 0,

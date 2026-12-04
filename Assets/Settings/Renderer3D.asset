@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &-5939820127673696979
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -53,8 +53,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 110721822976238059}
   - {fileID: -5939820127673696979}
-  m_RendererFeatureMap: ebe1614fe95c89012d3d4b7c108591ad
-  m_UseNativeRenderPass: 0
+  - {fileID: 2919171511605769566}
+  m_RendererFeatureMap: ebe1614fe95c89012d3d4b7c108591ad5eb5b3fb05fb8228l
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -82,9 +82,10 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
+  m_TileOnlyMode: 0
 --- !u!114 &110721822976238059
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -97,3 +98,23 @@ MonoBehaviour:
   m_Active: 1
   downsampleDepthShader: {fileID: 4800000, guid: cffeaeec0396a2c4dad475266cc8dfeb, type: 3}
   volumetricFogShader: {fileID: 4800000, guid: 08f816187f9af0244a95556ee0cab83f, type: 3}
+--- !u!114 &2919171511605769566
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69f09a742fdd194eb760c24936dab85, type: 3}
+  m_Name: GrassDataRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::GrassDataRendererFeature
+  m_Active: 1
+  heightMapLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  heightMapMat: {fileID: 2100000, guid: 95d63adac2015d142aac17b9b535fd20, type: 2}
+  computeShader: {fileID: 7200000, guid: 6faaeebb3c9e1434a9a262ec25b9c479, type: 3}
+  pathSplatMap: {fileID: 2800000, guid: 1d8a68500cdaf604db355b65bcc80ffe, type: 3}
+  terrainBounds: {x: -256, y: -256, z: 512, w: 512}
