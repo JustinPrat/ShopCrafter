@@ -34,6 +34,11 @@ public class DialogueBubbleUI : MonoBehaviour
         }
     }
 
+    public void SetColor(Color color)
+    {
+        textAnimator.TextComponent.color = color;
+    }
+
     public void Skip()
     {
         textWriter.SkipWriter();

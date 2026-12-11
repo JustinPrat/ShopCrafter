@@ -28,7 +28,7 @@ public class QuestInfoSO : ScriptableObject, IRewardable
     }
 #endif
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver)
     {
         if (giver != null)
         {

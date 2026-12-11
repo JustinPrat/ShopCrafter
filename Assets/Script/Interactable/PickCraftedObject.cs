@@ -1,8 +1,7 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
-public class PickCraftedObject : BaseWorldInteract, IRewardable
+public class PickCraftedObject : BaseWorldInteract
 {
     [SerializeField]
     private CraftedObjectRecipe craftedObjectRecipe;
@@ -64,11 +63,11 @@ public class PickCraftedObject : BaseWorldInteract, IRewardable
     {
         if (isNew)
         {
-            managerRefs.UIManager.ToggleRewardView(true, this);
+            managerRefs.UIManager.ToggleRewardView(true, craftedObjectRecipe);
         }
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
     }
 

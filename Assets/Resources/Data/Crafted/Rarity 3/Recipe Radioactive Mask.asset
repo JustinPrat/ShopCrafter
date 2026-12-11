@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe Radioactive Mask
   m_EditorClassIdentifier: 
+  guid: 1f4a635b582f3444cb391f3ca0a94650
   RequiredTags:
   - Asset: {fileID: 11400000, guid: 2f4299a4e29db5e4cbeb1f383ff416d9, type: 2}
     Amount:
@@ -28,7 +29,6 @@ MonoBehaviour:
   CraftedName: Radioactive Mask
   CraftedDescription: Can filter the worst crap
   CraftedSprite: {fileID: -7430669329385756642, guid: dfb9e93211f917341a9e6ddb6ba3e287, type: 3}
-  BarElementData: {fileID: 0}
   TierList: {fileID: 0}
   BasePrice: 0
   UIEffectPreset: 1

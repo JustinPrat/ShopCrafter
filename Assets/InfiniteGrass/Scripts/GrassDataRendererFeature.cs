@@ -10,20 +10,28 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
     [SerializeField] private LayerMask heightMapLayer;
     [SerializeField] private Material heightMapMat;
     [SerializeField] private ComputeShader computeShader;
-    [SerializeField] private Texture2D pathSplatMap;
-    [SerializeField] private Vector4 terrainBounds = new Vector4(-256f, -256f, 512f, 512f);
 
     private GrassDataPass grassDataPass;
+    private Texture2D _pathSplatMap;
+    private Vector4 _terrainBounds = new Vector4(-256f, -256f, 512f, 512f);
+
+    public void SetSceneData(Texture2D splatMap, Vector4 bounds)
+    {
+        _pathSplatMap = splatMap;
+        _terrainBounds = bounds;
+        grassDataPass?.UpdateSceneData(_pathSplatMap, _terrainBounds);
+    }
 
     public override void Create()
     {
-        grassDataPass = new GrassDataPass(heightMapLayer, heightMapMat, computeShader, pathSplatMap, terrainBounds);
+        grassDataPass?.Dispose();
+        grassDataPass = new GrassDataPass(heightMapLayer, heightMapMat, computeShader, _pathSplatMap, _terrainBounds);
         grassDataPass.renderPassEvent = RenderPassEvent.AfterRenderingPrePasses;
     }
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
     {
-        if (InfiniteGrassRenderer.instance == null || heightMapMat == null || computeShader == null)
+        if (InfiniteGrassRenderer.instance == null || heightMapMat == null || computeShader == null || grassDataPass == null)
             return;
 
         if (renderingData.cameraData.cameraType != CameraType.Game && renderingData.cameraData.cameraType != CameraType.SceneView)
@@ -37,6 +45,7 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
         if (disposing)
         {
             grassDataPass?.Dispose();
+            grassDataPass = null;
         }
     }
 
@@ -97,6 +106,12 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
             shaderTagsList.Add(new ShaderTagId("SRPDefaultUnlit"));
             shaderTagsList.Add(new ShaderTagId("UniversalForward"));
             shaderTagsList.Add(new ShaderTagId("UniversalForwardOnly"));
+        }
+
+        public void UpdateSceneData(Texture2D pathSplatMap, Vector4 terrainBounds)
+        {
+            this.pathSplatMap = pathSplatMap;
+            this.terrainBounds = terrainBounds;
         }
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
@@ -244,22 +259,18 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
 
                     cmd.SetViewProjectionMatrices(data.viewMatrix, data.projectionMatrix);
 
-                    // Height Map
                     cmd.SetRenderTarget(data.heightRT, data.heightDepthRT);
                     cmd.ClearRenderTarget(true, true, Color.black);
                     cmd.DrawRendererList(data.heightRendererList);
 
-                    // Mask Map
                     cmd.SetRenderTarget(data.maskRT);
                     cmd.ClearRenderTarget(true, false, Color.clear);
                     cmd.DrawRendererList(data.maskRendererList);
 
-                    // Color Map
                     cmd.SetRenderTarget(data.colorRT);
                     cmd.ClearRenderTarget(true, false, Color.clear);
                     cmd.DrawRendererList(data.colorRendererList);
 
-                    // Slope Map
                     cmd.SetRenderTarget(data.slopeRT);
                     cmd.ClearRenderTarget(true, false, Color.clear);
                     cmd.DrawRendererList(data.slopeRendererList);
@@ -267,10 +278,8 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
                     cmd.SetGlobalTexture("_GrassColorRT", data.colorRT);
                     cmd.SetGlobalTexture("_GrassSlopeRT", data.slopeRT);
 
-                    // Restauration des matrices de la caméra principale
                     cmd.SetViewProjectionMatrices(data.originalViewMatrix, data.originalProjMatrix);
 
-                    // Compute Shader
                     data.grassPositionsBuffer.SetCounterValue(0);
 
                     cmd.SetComputeMatrixParam(data.computeShader, "_VPMatrix", data.vpMatrix);

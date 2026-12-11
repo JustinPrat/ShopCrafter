@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Sequencer::Sequencer.Actions.MovePositionActionData
   UseUI: 0
   MovementType: 0
-  Movement: {x: 0, y: 1.41, z: -2.502}
+  Movement: {x: 0.11, y: 0.58, z: -1.78}
   MoveCurve:
     serializedVersion: 2
     m_Curve:

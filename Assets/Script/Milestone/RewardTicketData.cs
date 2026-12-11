@@ -34,7 +34,7 @@ public class RewardTicketData : DailyTicketData
             if (!hasUsedTicket)
             {
                 hasUsedTicket = true;
-                data.Reward.Value.OnGetReward(data.Refs);
+                data.Reward.Value.GetReward(data.Refs);
             }
         }
     }

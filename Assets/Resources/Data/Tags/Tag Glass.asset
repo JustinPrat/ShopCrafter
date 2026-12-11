@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tag Glass
   m_EditorClassIdentifier: Assembly-CSharp::TagAsset
   Name: Glass
-  Description: Ajoute 3 de valeur au prochain tag
+  Description: Multiply left by 1 + 0.1 x BaseValue
   Icon: {fileID: 21300000, guid: 7e1f10087de613847997c3e946a14363, type: 3}
   TagOnGaugeColor: {r: 0.6594246, g: 0.852, b: 0.852, a: 1}
   TagOffGaugeColor: {r: 0.4264045, g: 0.55, b: 0.55, a: 1}

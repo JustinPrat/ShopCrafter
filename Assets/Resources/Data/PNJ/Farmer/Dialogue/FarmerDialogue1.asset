@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FarmerDialogue1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Tu veux <color=#FFB500FF><grow>acheter</grow></color> mes objets?
+  - Line: Do you need to <color=#FFB500FF><grow>buy</grow></color> some items ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -23,7 +23,7 @@ MonoBehaviour:
   HasQuestion: 1
   HasNextDialogue: 0
   Answers:
-  - Line: Achat
+  - Line: Buy
     AnswerDialogueData: {fileID: 11400000, guid: 3333e4a80b369254ab1e4fe5c3df9ff2, type: 2}
     Reward:
       mode: 0
@@ -36,7 +36,8 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Discussion
+    Consumable: 0
+  - Line: Discuss
     AnswerDialogueData: {fileID: 11400000, guid: 5a4a246720e32a6489dde95399a85fac, type: 2}
     Reward:
       mode: 0
@@ -49,7 +50,8 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Aurevoir
+    Consumable: 0
+  - Line: Bye
     AnswerDialogueData: {fileID: 11400000, guid: 52c73ba5c81dbc4468613c95dfb47cbd, type: 2}
     Reward:
       mode: 0
@@ -62,6 +64,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

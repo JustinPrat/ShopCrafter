@@ -16,4 +16,5 @@ MonoBehaviour:
     Name: ...
     Description: 
     Portrait: {fileID: 21300000, guid: dc1044098af096944a587803c5bc63ca, type: 3}
-    Dialogue: {fileID: 11400000, guid: 7f58beac8eaa3224582fd14f293c5a85, type: 2}
+    Controller: {fileID: 0}
+    Dialogue: {fileID: 0}

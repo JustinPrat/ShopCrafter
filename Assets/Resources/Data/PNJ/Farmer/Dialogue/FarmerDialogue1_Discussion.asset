@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: FarmerDialogue1_Discussion
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Tu n'est pas le jeune homme qui a d\xE9cider de partir ? "
+  - Line: Aren't you the young man who decided to leave ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Tu as du courage mon petit.
+  - Line: You've got guts, kid.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "A ton \xE2ge, nous avons du fuir la ville, alors y retourner c'est inconcevable pour nous"
+  - Line: At your age, we had to flee the city, so going back there is unthinkable for us.
     Emotion: {fileID: 0}
     Reward:
       mode: 0

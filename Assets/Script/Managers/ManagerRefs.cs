@@ -14,4 +14,5 @@ public class ManagerRefs : ScriptableObject
     public GameMetaDataManager GameMetaDataManager { get; set; }
     public MilestoneManager MilestoneManager { get; set; }
     public PlayerManager PlayerManager { get; set; }
+    public SaveManager SaveManager { get; set; }
 }

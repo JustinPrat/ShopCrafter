@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Item", menuName = "ShopCrafter/Item"), Serializable]
-public class Item : ScriptableObject, IRewardable, ICost
+public class Item : SaveableRewardSO, ICost
 {
 #if UNITY_EDITOR
     [OnValueChanged(nameof(UpdateItemData))]
@@ -15,10 +15,6 @@ public class Item : ScriptableObject, IRewardable, ICost
     public Rarity RarityInfos;
     public Sprite ItemSprite;
     public List<TagValue> Tags;
-
-    [SerializeField]
-    private SpawnedReward rewardPrefab;
-    public SpawnedReward RewardPrefab { get => rewardPrefab; set => rewardPrefab = value; }
 
 #if UNITY_EDITOR
     private void UpdateItemData()
@@ -40,7 +36,7 @@ public class Item : ScriptableObject, IRewardable, ICost
         managerRefs.CraftingManager.ConsumeItem(this);
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver)
+    public override void GetReward(ManagerRefs managerRefs, GameObject giver)
     {
         managerRefs.CraftingManager.AddItem(this);
     }
@@ -55,7 +51,7 @@ public class Item : ScriptableObject, IRewardable, ICost
         };
     }
 
-    public IRewardable.UIDisplayData GetRewardDisplayData()
+    public override IRewardable.UIDisplayData GetRewardDisplayData()
     {
         return new IRewardable.UIDisplayData()
         {

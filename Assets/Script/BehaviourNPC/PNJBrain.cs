@@ -1,5 +1,4 @@
 using Alchemy.Inspector;
-using System;
 using System.Collections.Generic;
 using TMPEffects.TMPEvents;
 using Unity.Behavior;
@@ -328,6 +327,9 @@ public class PNJBrain : WorldViewInteract<DialogueView>
 
     public override bool CanInteract(PlayerBrain playerBrain)
     {
+        if (currentMainDialogue == null)
+            return false;
+
         if (agent.BlackboardReference.GetVariable<State>("ActualState", out BlackboardVariable<State> state))
         {
             Vector3 vectorToPlayer = transform.position - playerBrain.transform.position;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AcceptShop1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Regarde ce que j'ai a vendre<?Shop>
+  - Line: Look what I got.<?Shop>
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -36,6 +36,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 0}
     Reward:
@@ -49,6 +50,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

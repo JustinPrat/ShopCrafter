@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RefuseShop1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: On se revois plus tard
+  - Line: See you later.
     Emotion: {fileID: 0}
     Reward:
       mode: 0

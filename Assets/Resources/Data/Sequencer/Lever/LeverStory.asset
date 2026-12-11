@@ -20,14 +20,14 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "Ce que tu as ramass\xE9,<!wait=0.5> tu dois <jump>...</jump> "
+  - Line: 'It''s the beginning of an adventure, an important adventure <jump>...</jump> '
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: <!delay=0.15><sketchy>Reparer</sketchy> ?
+  - Line: 'But for now, you must repair the openning mecanism '
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -40,6 +40,7 @@ MonoBehaviour:
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 11400000, guid: 2278295be1040a84e98327dc779d11e4, type: 2}
+  ColorText: 1
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 1
   TMPAnimationName: sketchy

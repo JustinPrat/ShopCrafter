@@ -1,5 +1,7 @@
 using Alchemy.Inspector;
 using MackySoft.Choice;
+using OdinSerializer;
+using System;
 using System.Collections.Generic;
 using TNRD;
 using UnityEngine;
@@ -15,9 +17,14 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
     private int currentMilestoneIndex;
     private int currentMilestoneReputation;
     private bool milestoneReady;
+    private int alternativeSpaceIndex = 3;
+    private int daySinceMilestone;
+    private int moneyRequiredAmount;
+
     private List<DailyTicketData.DailyTicketBehavior> milestoneDailyTickets = new List<DailyTicketData.DailyTicketBehavior>();
     private List<DailyTicketData.DailyTicketBehavior> currentDailyTicketsBehavior = new List<DailyTicketData.DailyTicketBehavior>();
     private List<ObjectiveBehavior> currentObjectiveBehaviors = new List<ObjectiveBehavior>();
+    private bool hasSaved;
 
     [ShowInInspector]
     public MilestoneData CurrentMilestone => currentMilestone;
@@ -31,24 +38,99 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
     public List<DailyTicketData.DailyTicketBehavior> MilestoneDailyTickets => milestoneDailyTickets;
     [ShowInInspector]
     public List<ObjectiveBehavior> CurrentObjectiveBehaviors => currentObjectiveBehaviors;
+    [ShowInInspector]
+    public int DaySinceMilestone => daySinceMilestone;
+    public int AlternativeSpaceIndex => alternativeSpaceIndex;
+    public int MoneyRequiredAmount => moneyRequiredAmount;
 
     public void Register(ManagerRefs refs)
     {
         managerRefs.MilestoneManager = this;
     }
 
+    public void SetupAlternativeSpace(int alternativeSpaceIndex)
+    {
+        this.alternativeSpaceIndex = alternativeSpaceIndex;
+    }
+
     public void Init(ManagerRefs refs)
     {
         currentMilestoneIndex = 0;
         currentMilestoneReputation = 0;
-        currentMilestone = milestoneList[currentMilestoneIndex];
 
+        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave += OnMilestoneMoneyGave;
+        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
+        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
+
+        LoadMilestone();
+
+        currentMilestone = milestoneList[currentMilestoneIndex];
         currentMilestone.OnEnterMilestone(currentObjectiveBehaviors);
+        RerollDailyTicket(currentMilestone);
+
         managerRefs.GameEventsManager.milestoneEvents.OnGainReputation += OnGainReputation;
         managerRefs.GameEventsManager.milestoneEvents.OnMilestoneSpecial += OnMilestoneSpecial;
         managerRefs.GameEventsManager.milestoneEvents.OnValidateMilestone += TryValidateMilestone;
         managerRefs.GameEventsManager.dayEvents.OnStartDay += OnStartDay;
     }
+
+    #region SAVE
+    private class MilestoneSave
+    {
+        [OdinSerialize]
+        public int MilestoneIndex;
+        [OdinSerialize]
+        public int CurrentMilestoneReputation;
+        [OdinSerialize]
+        public int DaySinceMilestone;
+        [OdinSerialize]
+        public bool MilestoneReady;
+        [OdinSerialize]
+        public int AlternativeSpaceIndex;
+        [OdinSerialize]
+        public int MoneyRequiredAmount;
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveMilestone();
+    }
+
+    private void SaveMilestone()
+    {
+        if (hasSaved)
+            return;
+
+        hasSaved = true;
+        MilestoneSave save = new MilestoneSave();
+        save.MilestoneIndex = currentMilestoneIndex;
+        save.CurrentMilestoneReputation = currentMilestoneReputation;
+        save.DaySinceMilestone = daySinceMilestone;
+        save.AlternativeSpaceIndex = alternativeSpaceIndex;
+        save.MilestoneReady = milestoneReady;
+        save.MoneyRequiredAmount = moneyRequiredAmount;
+
+        managerRefs.SaveManager.Save<MilestoneSave>("milestone", save);
+    }
+
+    private void LoadMilestone()
+    {
+        MilestoneSave save = managerRefs.SaveManager.Load<MilestoneSave>("milestone");
+        if (save != null)
+        {
+            currentMilestoneIndex = save.MilestoneIndex;
+            currentMilestoneReputation = save.CurrentMilestoneReputation;
+            daySinceMilestone = save.DaySinceMilestone;
+            alternativeSpaceIndex = save.AlternativeSpaceIndex;
+            milestoneReady = save.MilestoneReady;
+            moneyRequiredAmount = save.MoneyRequiredAmount;
+        }
+
+        if (milestoneReady)
+            managerRefs.GameEventsManager.milestoneEvents.MilestoneReady();
+    }
+
+    #endregion
 
     private void OnDestroy()
     {
@@ -58,6 +140,9 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
             managerRefs.GameEventsManager.milestoneEvents.OnMilestoneSpecial -= OnMilestoneSpecial;
             managerRefs.GameEventsManager.milestoneEvents.OnValidateMilestone -= TryValidateMilestone;
             managerRefs.GameEventsManager.dayEvents.OnStartDay -= OnStartDay;
+            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave -= OnMilestoneMoneyGave;
+            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop -= OnMilestoneMoneyRequireStop;
+            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired -= OnMilestoneMoneyRequired;
         }
     }
 
@@ -75,7 +160,7 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         foreach (SerializableInterface<IRewardable> reward in currentMilestone.CompleteRewards)
         {
             if (reward != null)
-                reward.Value.OnGetReward(managerRefs);
+                reward.Value.GetReward(managerRefs);
         }
     }
 
@@ -83,6 +168,7 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
     {
         milestoneReady = false;
         currentMilestoneReputation = 0;
+        daySinceMilestone = 0;
 
         currentMilestoneIndex++;
         currentMilestone.OnExitMilestone(currentObjectiveBehaviors);
@@ -151,8 +237,24 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         managerRefs.GameEventsManager.milestoneEvents.MilestoneReady();
     }
 
+    private void OnMilestoneMoneyRequired(int amount)
+    {
+        moneyRequiredAmount = amount;
+    }
+
+    private void OnMilestoneMoneyGave(int amount)
+    {
+        moneyRequiredAmount -= amount;
+    }
+
+    private void OnMilestoneMoneyRequireStop()
+    {
+        moneyRequiredAmount = 0;
+    }
+
     private void OnStartDay()
     {
+        daySinceMilestone++;
         RerollDailyTicket(currentMilestone);
     }
 

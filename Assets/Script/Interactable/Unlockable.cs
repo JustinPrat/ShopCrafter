@@ -5,6 +5,7 @@ using System.Linq;
 using TNRD;
 using UnityEngine;
 
+[RequireComponent(typeof(UniqueId))]
 public class Unlockable : BaseWorldInteract
 {
     [SerializeField]
@@ -16,19 +17,20 @@ public class Unlockable : BaseWorldInteract
     [SerializeField]
     private float waitBeforeEnableInteraction = 0;
 
+    private UniqueId UniqueIdComponent => uniqueId != null ? uniqueId : (uniqueId = GetComponent<UniqueId>());
+    public string ID => UniqueIdComponent != null ? UniqueIdComponent.Id : string.Empty;
+    private UniqueId uniqueId;
+
+    public SerializableInterface<ICost> RequiredCost => requiredCost;
+    public bool HasBeenUnlocked => hasBeenUnlocked;
+
     private bool hasBeenUnlocked;
     private List<IInteractable> interactables;
-    public SerializableInterface<ICost> RequiredCost => requiredCost;
 
     private void Start()
     {
-        interactables = GetComponentsInChildren<IInteractable>().ToList();
-        if (interactables.Contains(this))
-        {
-            interactables.Remove(this);
-        }
-
-        SetInteractLock(true);
+        UpdateInteractables();
+        SetInteractLock(!hasBeenUnlocked);
     }
 
     public override bool CanInteract(PlayerBrain playerBrain)
@@ -62,6 +64,27 @@ public class Unlockable : BaseWorldInteract
             sequenceOnUnlocked.StartSequence();
 
         OnStartInteractEvent?.Invoke(this);
+    }
+
+    public void LoadUnlock()
+    {
+        UpdateInteractables();
+
+        hasBeenUnlocked = true;
+        physicCollider.enabled = false;
+        SetInteractLock(false);
+
+        if (sequenceOnUnlocked != null)
+            sequenceOnUnlocked.SkipSequence();
+    }
+
+    private void UpdateInteractables()
+    {
+        interactables = GetComponentsInChildren<IInteractable>().ToList();
+        if (interactables.Contains(this))
+        {
+            interactables.Remove(this);
+        }
     }
 
     private void SetInteractLock(bool locking)

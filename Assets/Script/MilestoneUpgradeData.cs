@@ -13,7 +13,7 @@ public class MilestoneUpgradeData : IRewardable
         };
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
         managerRefs.GameEventsManager.milestoneEvents.MilestoneUpgrade();
     }

@@ -56,7 +56,8 @@ namespace Sequencer.Actions
 
             public override void SetExecuteBaseValue()
             {
-                renderer.material.SetFloat(data.FloatPropertyName, data.KeepBaseValueAtEnd ? baseValue : data.Target);
+                if (data.UseExecuteValue)
+                    renderer.material.SetFloat(data.FloatPropertyName, data.KeepBaseValueAtEnd ? baseValue : data.Target);
             }
 
             public override void Stop()

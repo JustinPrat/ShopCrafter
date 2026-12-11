@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Special1Dialogue1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> j'ai besoin d'aide ...
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> I need help...
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "<!delay=0.025>M'aiderais-tu \xE0 prot\xE9ger ma <color=#E8FF00FF>cr\xE9ation</color> ?"
+  - Line: <!delay=0.025>Would you help me protect my <color=#E8FF00FF>creation</color> ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -43,6 +43,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 11400000, guid: aee125867f641e2489cceb6abdf12103, type: 2}
     Reward:
@@ -56,6 +57,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

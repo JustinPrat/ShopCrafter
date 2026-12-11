@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5039e4ab4091d7840b98719334bfcc21, type: 3}
+  m_Name: Mysterious1Base
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  Lines:
+  - Line: ...
+    Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+  HasQuestion: 1
+  HasNextDialogue: 0
+  Answers:
+  - Line: Where are we ?
+    AnswerDialogueData: {fileID: 11400000, guid: 6e9d90c564897c4408a9e343a3d38ca9, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    Consumable: 0
+  - Line: Who are you ?
+    AnswerDialogueData: {fileID: 11400000, guid: 5c8ba5d2c5e32cc4ab0b3039a0df3400, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    Consumable: 0
+  - Line: Let me out
+    AnswerDialogueData: {fileID: 11400000, guid: c5298dfb6fcff3247937a5715413306a, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    Consumable: 0
+  - Line: Bye
+    AnswerDialogueData: {fileID: 11400000, guid: ff8c7e2966631264da6c8b1f11cab542, type: 2}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    ReplaceMainDialogue: {fileID: 0}
+    Cost:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
+    Consumable: 0
+  NextDialogue: {fileID: 0}
+  ReplaceMainDialogue: {fileID: 0}
+  EffectPreset: {fileID: 11400000, guid: 2278295be1040a84e98327dc779d11e4, type: 2}
+  ColorText: 1
+  TMPAnimDatabase: {fileID: 0}
+  tmpType: 0
+  TMPAnimationName: 
+  TMPEventName: 0
+  TMPColor: {r: 1, g: 1, b: 1, a: 1}
+  TMPIconName: 
+  preview: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

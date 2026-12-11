@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Wood Log
   m_EditorClassIdentifier: 
+  guid: fd00177cceac4b84995aa624462104c5
+  spawnedReward: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}
   ItemName: Wood Log
   Type: 1
   RarityInfos: {fileID: 11400000, guid: 74cc34a58f8e6b74987cb6e2be2b9a65, type: 2}
@@ -20,4 +22,3 @@ MonoBehaviour:
   - Asset: {fileID: 11400000, guid: a366667dab875104197ad209b41ec9c5, type: 2}
     Amount:
       BaseValue: 5
-  rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

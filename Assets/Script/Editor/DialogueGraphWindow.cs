@@ -1200,6 +1200,12 @@ public class DialogueGraphWindow : EditorWindow
             EditorGUILayout.PropertyField(effectProp);
         }
 
+        SerializedProperty textColor = selectedSerializedObject.FindProperty("ColorText");
+        if (textColor != null)
+        {
+            EditorGUILayout.PropertyField(textColor);
+        }
+
         if (EditorGUI.EndChangeCheck())
         {
             selectedSerializedObject.ApplyModifiedProperties();

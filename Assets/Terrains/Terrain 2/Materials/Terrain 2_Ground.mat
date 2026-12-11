@@ -69,6 +69,7 @@ Material:
     - _Macro: 0.5
     - _SlopeLayer: 3
     - _StrataCodes: 2
+    - _TexelsPerMetre: 16
     m_Colors:
     - _Class0: {r: 1, g: 0, b: 1, a: 3}
     - _Class1: {r: 1, g: 0, b: 0, a: 0}

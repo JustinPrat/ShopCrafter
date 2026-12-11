@@ -17,4 +17,4 @@ MonoBehaviour:
     Description: bip bip
     Portrait: {fileID: 21300000, guid: c573e691eaa09274091716f88d1be2cf, type: 3}
     Controller: {fileID: 0}
-    Dialogue: {fileID: 11400000, guid: d968518d5750e34409f0b413856cd05c, type: 2}
+    Dialogue: {fileID: 0}

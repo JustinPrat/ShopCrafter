@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Branch
   m_EditorClassIdentifier: 
+  guid: 6c55e09e6dabcfb4994fbddd0e6fea56
+  spawnedReward: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}
   ItemName: Branch
   Type: 1
   RarityInfos: {fileID: 11400000, guid: 7072c47d6085c6b41a0b74cf83d83349, type: 2}
@@ -20,4 +22,3 @@ MonoBehaviour:
   - Asset: {fileID: 11400000, guid: a366667dab875104197ad209b41ec9c5, type: 2}
     Amount:
       BaseValue: 2
-  rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

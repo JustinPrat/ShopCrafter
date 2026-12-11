@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Special1Dialogue1Rep3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> tu veux bien m'aider finalement ?
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> so you've decided to help me after all ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -36,6 +36,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Aurevoir
     AnswerDialogueData: {fileID: 11400000, guid: aee125867f641e2489cceb6abdf12103, type: 2}
     Reward:
@@ -49,6 +50,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

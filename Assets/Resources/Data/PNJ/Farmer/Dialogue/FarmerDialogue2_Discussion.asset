@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: FarmerDialogue2_Discussion
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Il m'a l'air bien plus en forme que quand tu l'as acheter ce train
+  - Line: That train looks way better than when you first bought it.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "Tu as bien travaill\xE9,<!wait=0.5> il a fier allure"
+  - Line: Nice work,<!wait=0.5> it looks awesome!
     Emotion: {fileID: 0}
     Reward:
       mode: 0

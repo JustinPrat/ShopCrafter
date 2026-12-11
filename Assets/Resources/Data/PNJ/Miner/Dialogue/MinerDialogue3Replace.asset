@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MinerDialogue3Replace
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <grow>Merci, l'ennuie ne me fais plus peur maintenant</grow>
+  - Line: <grow>Thanks, I'll finally stop banging my head all the time.</grow>
     Emotion: {fileID: 0}
     Reward:
       mode: 0

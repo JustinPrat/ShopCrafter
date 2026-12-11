@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Cheap Battery
   m_EditorClassIdentifier: 
+  guid: 7fd7ea6273deeff469f374d13ca7f01d
+  spawnedReward: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}
   ItemName: Cheap Battery
   Type: 2
   RarityInfos: {fileID: 11400000, guid: 7072c47d6085c6b41a0b74cf83d83349, type: 2}
@@ -20,4 +22,3 @@ MonoBehaviour:
   - Asset: {fileID: 11400000, guid: 23960009bc042b64a85f33d458de6005, type: 2}
     Amount:
       BaseValue: 3
-  rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

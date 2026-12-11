@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FarmerDialogue3_Troc
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Troc avec moi !
+  - Line: Come trade with me !
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -36,7 +36,8 @@ MonoBehaviour:
       unityReference: {fileID: 11400000, guid: 7fd7ea6273deeff469f374d13ca7f01d, type: 2}
       rawReference:
         rid: -2
-  - Line: 2 Piece of cloth
+    Consumable: 0
+  - Line: 2 pieces of cloth
     AnswerDialogueData: {fileID: 11400000, guid: 489a27ce5f3cdf744b70f1360816fdf0, type: 2}
     Reward:
       mode: 1
@@ -49,7 +50,8 @@ MonoBehaviour:
       unityReference: {fileID: 11400000, guid: 6c55e09e6dabcfb4994fbddd0e6fea56, type: 2}
       rawReference:
         rid: -2
-  - Line: Aurevoir
+    Consumable: 0
+  - Line: Bye
     AnswerDialogueData: {fileID: 11400000, guid: 52c73ba5c81dbc4468613c95dfb47cbd, type: 2}
     Reward:
       mode: 0
@@ -62,6 +64,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

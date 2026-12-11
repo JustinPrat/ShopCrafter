@@ -484,12 +484,14 @@ public class UIManager : MonoBehaviour, IInitializableManager
                 dialogueViewInstance.Setup(firstData, identity);
                 managerRefs.InputManager.SetActionType(false, false, true);
                 managerRefs.InputManager.Actions.UI.Submit.Enable();
+                managerRefs.InputManager.Actions.UI.Cancel.Enable();
             }
             else
             {
                 Time.timeScale = 1f;
                 managerRefs.InputManager.SetActionType(true, true, true);
                 managerRefs.InputManager.Actions.UI.Submit.Disable();
+                managerRefs.InputManager.Actions.UI.Cancel.Disable();
                 OnViewClosed?.Invoke(dialogueViewInstance);
             }
         });

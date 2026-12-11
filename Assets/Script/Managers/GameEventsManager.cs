@@ -20,6 +20,9 @@ public class GameEventsManager : MonoBehaviour, IInitializableManager
     public Action<PNJBrain, DialogueData> OnPNJTalked;
     public Action<SpecialDialogue> OnSpecialDialogueUsed;
     public Action OnUnlockPriceVariation;
+    public Action OnRequestSceneLoad;
+    public Action<SpawnedReward> OnRewardSpawned;
+    public Action<SpawnedReward> OnRewardDestroyed;
 
     #endregion
 

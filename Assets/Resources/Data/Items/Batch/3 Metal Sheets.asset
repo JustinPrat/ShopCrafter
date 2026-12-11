@@ -15,3 +15,4 @@ MonoBehaviour:
   ItemBatch:
     Amount: 3
     Item: {fileID: 11400000, guid: 9185898ddcea4b34b9f013557a354eea, type: 2}
+    rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

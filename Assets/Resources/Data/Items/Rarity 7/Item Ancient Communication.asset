@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Ancient Communication
   m_EditorClassIdentifier: 
+  guid: 6ec213f4735094146b824beb3139cd51
+  spawnedReward: {fileID: 0}
   ItemName: Ancient Communication
   Type: 2
   RarityInfos: {fileID: 11400000, guid: a734a5109dbe08d43995de780cdb88af, type: 2}

@@ -25,6 +25,7 @@ public class DialogueData : ScriptableObject
     public DialogueData NextDialogue;
     public DialogueData ReplaceMainDialogue;
     public UIEffectPreset EffectPreset;
+    public ColorType ColorText;
     public RuntimeDialogueData GetRuntimeDialogue() { return new RuntimeDialogueData(this); }
 
 #if UNITY_EDITOR

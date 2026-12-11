@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Special1DialogueAurevoir
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> aurevoir
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> goodbye.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -36,6 +36,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 0}
     Reward:
@@ -49,6 +50,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

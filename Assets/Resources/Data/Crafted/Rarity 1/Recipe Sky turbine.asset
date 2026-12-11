@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe Sky turbine
   m_EditorClassIdentifier: Assembly-CSharp::CraftedObjectRecipe
+  guid: e7ff3066b7daf6c47a2d38f196f31c9a
   RequiredTags:
   - Asset: {fileID: 11400000, guid: 23960009bc042b64a85f33d458de6005, type: 2}
     Amount:

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe Solar diffuse lamp
   m_EditorClassIdentifier: Assembly-CSharp::CraftedObjectRecipe
+  guid: 361929170da6ed844b81119b2b695137
   RequiredTags:
   - Asset: {fileID: 11400000, guid: 2f4299a4e29db5e4cbeb1f383ff416d9, type: 2}
     Amount:

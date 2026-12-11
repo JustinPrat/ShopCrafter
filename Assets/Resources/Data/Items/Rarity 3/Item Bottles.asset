@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Bottles
   m_EditorClassIdentifier: 
+  guid: 68bfe6b48ba806741989188c83405a05
+  spawnedReward: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}
   ItemName: Bottles
   Type: 2
   RarityInfos: {fileID: 11400000, guid: 3391d365a19380d4cae9dea6d01b21ea, type: 2}
@@ -20,4 +22,3 @@ MonoBehaviour:
   - Asset: {fileID: 11400000, guid: 912934c4c75fecb4d9d1d36e6c83aebc, type: 2}
     Amount:
       BaseValue: 2
-  rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

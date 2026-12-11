@@ -18,6 +18,8 @@ public class MilestoneData : ScriptableObject
     [InlineEditor]
     public List<ObjectiveData> Objectives;
     public List<DailyTicketWeighted> DailyTicketDatasPool;
+    public List<NightNarrative> NightNarratives;
+    public ManagerRefs Refs;
 
     public List<SerializableInterface<IRewardable>> CompleteRewards;
 
@@ -30,13 +32,23 @@ public class MilestoneData : ScriptableObject
         public int WeightPercentChance;
     }
 
+    [Serializable]
+    public struct NightNarrative
+    {
+        public int DayIndex;
+
+        public bool AlternativeSpace;
+
+        public int AlternativeSceneIndex;
+        public DialogueData DialogueData;
+        public IdentityData IdentityData;
+    }
+
     public DailyTicketData PoolDailyTicket()
     {
         IWeightedSelector<DailyTicketWeighted> weightedSelector = DailyTicketDatasPool.ToWeightedSelector(item => item.WeightPercentChance);
         return weightedSelector.SelectItemWithUnityRandom().DailyTicketData;
     }
-
-    public ManagerRefs Refs;
 
     public void OnEnterMilestone(List<ObjectiveBehavior> objectiveBehaviors)
     {
@@ -56,5 +68,20 @@ public class MilestoneData : ScriptableObject
         {
             objective.OnStopObjective();
         }
+    }
+
+    public bool TryGetNightNarrative(int dayIndex, out NightNarrative nightNarrative)
+    {
+        foreach (NightNarrative night in NightNarratives)
+        {
+            if (night.DayIndex == dayIndex)
+            {
+                nightNarrative = night;
+                return true;
+            }
+        }
+
+        nightNarrative = new NightNarrative();
+        return false;
     }
 }

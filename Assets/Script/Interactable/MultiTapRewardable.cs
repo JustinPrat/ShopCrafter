@@ -28,18 +28,18 @@ public class MultiTapRewardable : PickRewardable
 
         numberHit = 0;
         isInteracting = true;
-        managerRefs.InputManager.Actions.UI.Submit.performed += SubmitPerformed;
+        managerRefs.InputManager.Actions.Player.Tap.performed += TapPerformed;
 
         OnStartInteractEvent?.Invoke(this);
     }
 
     protected override void OnDestroy()
     {
-        managerRefs.InputManager.Actions.UI.Submit.performed -= SubmitPerformed;
+        managerRefs.InputManager.Actions.UI.Submit.performed -= TapPerformed;
         base.OnDestroy();
     }
 
-    private void SubmitPerformed(InputAction.CallbackContext context)
+    private void TapPerformed(InputAction.CallbackContext context)
     {
         numberHit++;
 
@@ -54,7 +54,7 @@ public class MultiTapRewardable : PickRewardable
         if (!isInteracting)
             return;
 
-        managerRefs.InputManager.Actions.UI.Submit.performed -= SubmitPerformed;
+        managerRefs.InputManager.Actions.UI.Submit.performed -= TapPerformed;
 
         isInteracting = false;
         SpawnReward(managerRefs.PlayerManager.PlayerBrain);

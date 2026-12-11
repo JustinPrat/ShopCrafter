@@ -37,9 +37,9 @@ public class ItemBatchData : ScriptableObject, ICost, IRewardable
         ItemBatch.ResolveCost(managerRefs);
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
-        ItemBatch.OnGetReward(managerRefs, giver);
+        ItemBatch.GetReward(managerRefs, giver);
     }
 
     public ICost.UIDisplayData GetCostDisplayData()
@@ -72,7 +72,7 @@ public class ItemBatch : ICost, IRewardable
         managerRefs.CraftingManager.ConsumeItem(Item, Amount);
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver)
     {
         managerRefs.CraftingManager.AddItem(Item, Amount);
     }

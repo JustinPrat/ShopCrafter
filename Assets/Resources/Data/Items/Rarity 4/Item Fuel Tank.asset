@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2dfa89c3f5c7148b6b9059a6dad615, type: 3}
   m_Name: Item Fuel Tank
   m_EditorClassIdentifier: 
+  guid: 659f60dee8ca0c74f99bb86f3f52ef8f
+  spawnedReward: {fileID: 0}
   ItemName: Fuel Tank
   Type: 1
   RarityInfos: {fileID: 11400000, guid: 5928cb528b29a434496c95bbe333bb38, type: 2}
@@ -20,4 +22,3 @@ MonoBehaviour:
   - Asset: {fileID: 11400000, guid: 9e040654e15ac164687f3c911654df76, type: 2}
     Amount:
       BaseValue: 6
-  rewardPrefab: {fileID: 3518631551006526312, guid: 4f59ff44cc804384a9e61dcd53937eba, type: 3}

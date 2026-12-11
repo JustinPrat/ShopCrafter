@@ -21,15 +21,19 @@ public class AutoFlip : MonoBehaviour {
         if (AutoStartFlip)
             StartFlipping();
 
-        // On écoute OnFlip et OnAbortFlip pour s'assurer de bien débloquer l'UI
         ControledBook.OnFlip.AddListener(new UnityEngine.Events.UnityAction(PageFlipped));
         ControledBook.OnAbortFlip.AddListener(new UnityEngine.Events.UnityAction(PageFlipped));
+    }
+
+    private void OnDisable()
+    {
+        ControledBook.interactable = true;
     }
 
     void PageFlipped()
     {
         isFlipping = false;
-        ControledBook.interactable = true; // On rend la main au joueur
+        ControledBook.interactable = true;
     }
 
     public void StartFlipping()
@@ -104,8 +108,6 @@ public class AutoFlip : MonoBehaviour {
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / duration);
             float x = Mathf.Lerp(startX, endX, t);
-
-            // On reprend la courbe parabolique d'origine
             float y = (-h / (xl * xl)) * (x - xc) * (x - xc);
 
             ControledBook.UpdateBookRTLToPoint(new Vector3(x, y, 0));
@@ -129,8 +131,6 @@ public class AutoFlip : MonoBehaviour {
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / duration);
             float x = Mathf.Lerp(startX, endX, t);
-
-            // On reprend la courbe parabolique d'origine
             float y = (-h / (xl * xl)) * (x - xc) * (x - xc);
 
             y += 0.01f;

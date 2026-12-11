@@ -17,6 +17,7 @@ public class MoneyGiverInteract : BaseWorldInteract
 
     private void Start()
     {
+        OnMilestoneMoneyRequired(managerRefs.MilestoneManager.MoneyRequiredAmount);
         managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
         managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
     }

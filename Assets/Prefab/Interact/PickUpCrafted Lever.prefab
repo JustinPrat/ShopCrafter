@@ -58,6 +58,7 @@ MonoBehaviour:
   - rid: 8687091046207717495
   - rid: 8687091067510325394
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -378,7 +379,7 @@ PrefabInstance:
     - target: {fileID: 8499125899326644511, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
       propertyPath: rewardPrefab
       value: 
-      objectReference: {fileID: 9085737141621943141}
+      objectReference: {fileID: 5402524020301008355}
     - target: {fileID: 8499125899326644511, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
       propertyPath: onPickSequencer
       value: 
@@ -391,11 +392,11 @@ PrefabInstance:
       addedObject: {fileID: 8009685312805515387}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4703913702591086680, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1950517469057952409}
+      insertIndex: 2
+      addedObject: {fileID: 5402524020301008355}
     - targetCorrespondingSourceObject: {fileID: 4703913702591086680, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9085737141621943141}
+      addedObject: {fileID: 1950517469057952409}
     - targetCorrespondingSourceObject: {fileID: 4703913702591086680, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1191135488394867273}
@@ -405,6 +406,27 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4703913702591086680, guid: 3d19149adeef53e4aa0822dfe4a0499b, type: 3}
   m_PrefabInstance: {fileID: 7055549381250109673}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5402524020301008355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2354802410157445297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f30aeb31ce22547802b1a4d5da6f82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableSpawnedReward
+  managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
+  rb: {fileID: 1191135488394867273}
+  col: {fileID: 7108672708006585517}
+  spriteRenderer: {fileID: 0}
+  sequenceSpawn: {fileID: 0}
+  touchGroundSequence: {fileID: 0}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 2056
 --- !u!114 &1950517469057952409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,26 +447,6 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!114 &9085737141621943141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2354802410157445297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0746485eaaef3d948a31b7571831fe4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnedReward
-  rb: {fileID: 1191135488394867273}
-  col: {fileID: 7108672708006585517}
-  spriteRenderer: {fileID: 0}
-  sequenceSpawn: {fileID: 0}
-  touchGroundSequence: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!54 &1191135488394867273
 Rigidbody:
   m_ObjectHideFlags: 0

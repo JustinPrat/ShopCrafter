@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FarmerDialogue1_Base
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Salut, jeune homme
+  - Line: Hi, young men.
     Emotion: {fileID: 0}
     Reward:
       mode: 0

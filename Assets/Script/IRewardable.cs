@@ -1,9 +1,8 @@
 using UnityEngine;
-
 public interface IRewardable
 {
     public SpawnedReward RewardPrefab { get; set; }
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null);
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null);
     public UIDisplayData GetRewardDisplayData();
 
     public class UIDisplayData

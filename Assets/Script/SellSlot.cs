@@ -21,7 +21,15 @@ public class SellSlot : CraftedItemReceiver
 
     private void Start()
     {
-        managerRefs.SellManager.OnItemRemoved(this);
+        managerRefs.SellManager.RegisterSlot(this, HasHeldItem);
+    }
+
+    protected override void OnDestroy()
+    {
+        if (managerRefs.SellManager != null)
+            managerRefs.SellManager.UnregisterSlot(this);
+
+        base.OnDestroy();
     }
 
     public void SetBuyLock(bool isBuyLocked)

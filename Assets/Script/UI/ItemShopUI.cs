@@ -21,56 +21,181 @@ public class ItemShopUI : MonoBehaviour
     private AdvancedButton buttonBuy;
 
     [SerializeField]
-    private CanvasGroup buttonCanvasGroup;
+    private ManagerRefs managerRefs;
+
+    [SerializeField] 
+    private GameObject validateArrow;
 
     [SerializeField]
-    private ManagerRefs managerRefs;
+    private GameObject arrowIcon;
+
+    [SerializeField]
+    private GameObject lockIcon;
+
+    [SerializeField]
+    private Sequencer.Sequencer normalSequence;
+
+    [SerializeField]
+    private Sequencer.Sequencer highlightSequence;
+
+    [SerializeField]
+    private Sequencer.Sequencer notClickableNormal;
+
+    [SerializeField]
+    private Sequencer.Sequencer notClickableHighlighted;
 
     public Action<SellingItem, ItemShopUI> OnItemBuy;
     public AdvancedButton BuyButton => buttonBuy;
-    
-    private SellingItem currentSellingItem;
 
-    public void Setup (SellingItem sellingItem)
+    private SellingItem currentSellingItem;
+    private Sequencer.Sequencer activeSequence;
+    private bool clickable;
+    private bool isFocused;
+
+    private void Awake()
+    {
+        if (managerRefs.GameEventsManager != null)
+        {
+            managerRefs.GameEventsManager.OnMoneyUpdated += OnMoneyUpdated;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (currentSellingItem.item != null)
+        {
+            UpdateItemState(true);
+        }
+    }
+
+    public void Setup(SellingItem sellingItem)
     {
         currentSellingItem = sellingItem;
+        isFocused = false;
+        activeSequence = null;
+
         itemName.text = currentSellingItem.item.name;
         itemImage.sprite = currentSellingItem.item.ItemSprite;
         itemPrice.text = currentSellingItem.priceEach.ToString();
         itemNumber.text = "X" + currentSellingItem.amount.ToString();
 
-        if (managerRefs.SellManager.CoinAmount < currentSellingItem.priceEach)
-        {
-            DisableItemButton();
-        }
-
+        buttonBuy.OnLeftClick.RemoveListener(OnItemClick);
         buttonBuy.OnLeftClick.AddListener(OnItemClick);
+
+        buttonBuy.OnSelected -= OnSelected;
+        buttonBuy.OnSelected += OnSelected;
+        buttonBuy.OnDeselected -= OnDeselected;
+        buttonBuy.OnDeselected += OnDeselected;
+
+        UpdateItemState(true);
     }
 
-    private void OnItemClick (AdvancedButton button)
+    public void OnTransitionNormal()
     {
-        OnItemBuy?.Invoke(currentSellingItem, this);
+        isFocused = false;
+        RefreshSequence();
     }
 
-    public void RemoveItemBought ()
+    public void OnTransitionHighlighted()
+    {
+        isFocused = true;
+        RefreshSequence();
+    }
+
+    private void OnSelected(AdvancedButton button)
+    {
+        validateArrow.gameObject.SetActive(true);
+        isFocused = true;
+        RefreshSequence();
+    }
+
+    private void OnDeselected(AdvancedButton button)
+    {
+        validateArrow.gameObject.SetActive(false);
+        isFocused = false;
+        RefreshSequence();
+    }
+
+    private void OnItemClick(AdvancedButton button)
+    {
+        if (clickable)
+        {
+            OnItemBuy?.Invoke(currentSellingItem, this);
+        }
+    }
+
+    public void RemoveItemBought()
     {
         currentSellingItem.amount -= 1;
         itemNumber.text = "X" + currentSellingItem.amount.ToString();
+        UpdateItemState();
+    }
 
-        if (currentSellingItem.amount <= 0)
+    public void UpdateCoinAmount()
+    {
+        UpdateItemState();
+    }
+
+    private void OnMoneyUpdated(int newAmount)
+    {
+        UpdateItemState();
+    }
+
+    private void UpdateItemState(bool force = false)
+    {
+        if (currentSellingItem.item == null)
         {
-            DisableItemButton();
+            return;
+        }
+
+        clickable = managerRefs.SellManager.CoinAmount >= currentSellingItem.priceEach && currentSellingItem.amount > 0;
+
+        if (arrowIcon != null)
+        {
+            arrowIcon.SetActive(clickable);
+        }
+
+        if (lockIcon != null)
+        {
+            lockIcon.SetActive(!clickable);
+        }
+
+        RefreshSequence(force);
+    }
+
+    private void RefreshSequence(bool force = false)
+    {
+        Sequencer.Sequencer targetSequence = clickable
+            ? (isFocused ? highlightSequence : normalSequence)
+            : (isFocused ? notClickableHighlighted : notClickableNormal);
+
+        if (!force && targetSequence == activeSequence)
+        {
+            return;
+        }
+
+        if (activeSequence != null)
+        {
+            activeSequence.StopSequence();
+        }
+
+        activeSequence = targetSequence;
+
+        if (activeSequence != null)
+        {
+            activeSequence.StartSequence();
         }
     }
 
-    private void DisableItemButton ()
+    private void OnDestroy()
     {
-        buttonCanvasGroup.alpha = 0.5f;
-        buttonBuy.enabled = false;
-    }
+        buttonBuy.OnLeftClick.RemoveAllListeners();
+        if (managerRefs.GameEventsManager != null)
+        {
+            managerRefs.GameEventsManager.OnMoneyUpdated -= OnMoneyUpdated;
+        }
 
-    public void UpdateCoinAmount ()
-    {
-        buttonCanvasGroup.alpha = managerRefs.SellManager.CoinAmount >= currentSellingItem.priceEach && currentSellingItem.amount > 0 ? 1f : 0.5f;
+        buttonBuy.OnSelected -= OnSelected;
+        buttonBuy.OnDeselected -= OnDeselected;
     }
 }

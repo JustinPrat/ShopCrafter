@@ -1,8 +1,10 @@
+using OdinSerializer;
 using System;
 
 [Serializable]
 public abstract class StatModifier
 {
+    [OdinSerialize]
     public float Value;
     public StatModifier()
     {

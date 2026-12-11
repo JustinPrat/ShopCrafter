@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe Map
   m_EditorClassIdentifier: 
+  guid: 5109392d538a50742966c03163810085
   RequiredTags:
   - Asset: {fileID: 11400000, guid: a366667dab875104197ad209b41ec9c5, type: 2}
     Amount:
@@ -22,7 +23,6 @@ MonoBehaviour:
   CraftedName: Map
   CraftedDescription: Is there treasure ?
   CraftedSprite: {fileID: 21300000, guid: 6d39030dfc1979445a4c2a01022ce0de, type: 3}
-  BarElementData: {fileID: 0}
   TierList: {fileID: 0}
   BasePrice: 0
   UIEffectPreset: 1

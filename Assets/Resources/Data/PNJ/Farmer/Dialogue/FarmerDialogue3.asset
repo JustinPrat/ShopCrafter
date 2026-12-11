@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: FarmerDialogue3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Troc sans trac !
+  - Line: Trade with no shade !
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "Oublie la monnaie, moi je troc mon bric \xE0 brac"
+  - Line: Forget the cash, I trade my stash !
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -43,6 +43,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Aurevoir
     AnswerDialogueData: {fileID: 11400000, guid: 52c73ba5c81dbc4468613c95dfb47cbd, type: 2}
     Reward:
@@ -56,6 +57,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

@@ -122,7 +122,7 @@ public partial class QuestManager : MonoBehaviour, IInitializableManager
         {
             if (reward.Value != null)
             {
-                reward.Value.OnGetReward(managerRefs);
+                reward.Value.GetReward(managerRefs);
             }
         }
     }

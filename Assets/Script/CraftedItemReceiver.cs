@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(UniqueId))]
 public class CraftedItemReceiver : BaseWorldInteract
 {
     [SerializeField]
@@ -10,6 +11,10 @@ public class CraftedItemReceiver : BaseWorldInteract
 
     [SerializeField]
     protected Transform UIStatAnchor;
+
+    private UniqueId uniqueId;
+    private UniqueId UniqueIdComponent => uniqueId != null ? uniqueId : (uniqueId = GetComponent<UniqueId>());
+    public string ReceiverId => UniqueIdComponent != null ? UniqueIdComponent.Id : string.Empty;
 
     protected CraftedObject heldObject;
     public CraftedObject HeldObject => heldObject;

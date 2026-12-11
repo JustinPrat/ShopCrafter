@@ -1,6 +1,7 @@
+using Alchemy.Serialization;
+using OdinSerializer;
 using System.Collections.Generic;
 using UnityEngine;
-using Alchemy.Serialization;
 
 [AlchemySerialize]
 public partial class CraftingManager : MonoBehaviour, IInitializableManager
@@ -27,6 +28,7 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
 
     private List<CraftedObjectRecipe> craftedRecipes = new List<CraftedObjectRecipe>();
     private List<CraftedObjectRecipe> blueprintRecipes = new List<CraftedObjectRecipe>();
+    private bool hasSaved;
 
     public Dictionary<Item, int> ItemInventory => itemInventory;
     public RarityHierarchy RarityHierarchy => rarityHierarchy;
@@ -36,6 +38,12 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
     public List<CraftedObjectRecipe> BlueprintRecipes => blueprintRecipes;
     public CraftedObjectPool CurrentCraftedObjectPool => currentCraftedObjectPool;
 
+    private class CraftingSave
+    {
+        [OdinSerialize]
+        public Dictionary<Item, int> ItemInventory = new Dictionary<Item, int>();
+    }
+
     public void Register(ManagerRefs refs)
     {
         managerRefs.CraftingManager = this;
@@ -43,7 +51,41 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
 
     public void Init(ManagerRefs refs)
     {
+        LoadInventory();
     }
+
+    #region SAVE
+
+    private void OnApplicationQuit()
+    {
+        SaveInventory();
+    }
+
+    private void SaveInventory()
+    {
+        if (hasSaved)
+            return;
+
+        hasSaved = true;
+        CraftingSave save = new CraftingSave();
+        foreach (KeyValuePair<Item, int> inventorySlot in itemInventory)
+        {
+            save.ItemInventory.Add(inventorySlot.Key, inventorySlot.Value);
+        }
+
+        managerRefs.SaveManager.Save<CraftingSave>("crafting", save);
+    }
+
+    private void LoadInventory()
+    {
+        CraftingSave craftingSave = managerRefs.SaveManager.Load<CraftingSave>("crafting");
+        if (craftingSave != null && craftingSave.ItemInventory.Count > 0)
+        {
+            itemInventory = new Dictionary<Item, int>(craftingSave.ItemInventory);
+        }
+    }
+
+    #endregion
 
     public void ConsumeItems (List<Item> items)
     {

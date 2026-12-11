@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FarmerDialogue3_Troc_Accept
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: Merci, tu troc comme un vrai troqueur !
+  - Line: Thanks, you barter like a true pro !
     Emotion: {fileID: 0}
     Reward:
       mode: 0

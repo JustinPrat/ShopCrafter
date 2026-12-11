@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cf795fa0ff20254981bf6948ab4ec9a, type: 3}
+  m_Name: LeverSpawnable
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableRewardSO
+  guid: 7c604c3c281b88e4898549e4f8d3f648
+  spawnedReward: {fileID: 5402524020301008355, guid: 84bd3b4dbab85e24b8d045041db64e96, type: 3}

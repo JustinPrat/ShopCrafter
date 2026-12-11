@@ -1,10 +1,16 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class ExitEndDay : BaseWorldInteract
 {
     [SerializeField]
     private GameObject outObject;
+
+    [SerializeField]
+    private Sequencer.Sequencer alternativeSpaceSequencer;
+
+    [SerializeField]
+    private Sequencer.Sequencer dialogueSetupSequencer;
 
     private bool canInteract;
 
@@ -51,7 +57,40 @@ public class ExitEndDay : BaseWorldInteract
 
     public override void StartInteract(PlayerBrain playerBrain)
     {
-        managerRefs.UIManager.ToggleEndDayView(true);
+        if (managerRefs.MilestoneManager.CurrentMilestone.TryGetNightNarrative(managerRefs.MilestoneManager.DaySinceMilestone, out MilestoneData.NightNarrative narrative))
+        {
+            if (narrative.AlternativeSpace)
+            {
+                managerRefs.PNJManager.StartDay();
+                managerRefs.MilestoneManager.SetupAlternativeSpace(narrative.AlternativeSceneIndex);
+                alternativeSpaceSequencer.StartSequence();
+            }
+            else
+            {
+                StartCoroutine(DialogueNight(narrative));
+            }
+        }
+        else
+        {
+            managerRefs.UIManager.ToggleEndDayView(true);
+        }
+
         base.StartInteract(playerBrain);
+    }
+
+    private IEnumerator DialogueNight(MilestoneData.NightNarrative narrative)
+    {
+        if (dialogueSetupSequencer != null)
+            yield return dialogueSetupSequencer.ExecuteSequence();
+
+        managerRefs.UIManager.ToggleDialogueDataView(true, narrative.DialogueData, narrative.IdentityData.GetIdentity());
+        yield return null;
+
+        while (managerRefs.UIManager.DialogueView.ActiveState)
+        {
+            yield return null;
+        }
+
+        managerRefs.UIManager.ToggleEndDayView(true);
     }
 }

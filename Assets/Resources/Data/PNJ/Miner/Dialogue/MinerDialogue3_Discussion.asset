@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: MinerDialogue3_Discussion
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Depuis qu'on utilise les reflets de soleil concentr\xE9"
+  - Line: Ever since we started using concentrated sunlight reflections,
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "On a plus besoin de creuser ! La lumi\xE8re concentr\xE9 peut venir a bout de n'importe quel roche "
+  - Line: we don't even need to dig anymore! Concentrated light can cut through any rock.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Enfin presque ...
+  - Line: Well, almost...
     Emotion: {fileID: 0}
     Reward:
       mode: 0

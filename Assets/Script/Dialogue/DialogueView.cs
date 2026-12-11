@@ -10,6 +10,9 @@ using UnityEngine.UI;
 
 public class DialogueView : UIView
 {
+    [SerializeField]
+    private ColorRegistery colorRegistery;
+
     [SerializeField] 
     private TextMeshProUGUI textName;
 
@@ -262,7 +265,7 @@ public class DialogueView : UIView
         currentDialogue = selectedAnswer.AnswerDialogueData;
         if (selectedAnswer.Reward.Value != null)
         {
-            selectedAnswer.Reward.Value.OnGetReward(managerRefs, isPNJTalking ? currentPNJ.gameObject : gameObject);
+            selectedAnswer.Reward.Value.GetReward(managerRefs, isPNJTalking ? currentPNJ.gameObject : gameObject);
         }
 
         inQuestionAnim.StopSequence();
@@ -309,7 +312,7 @@ public class DialogueView : UIView
 
             if (currentDialogue.Lines[currentDialogueIndex].Reward.Value != null)
             {
-                currentDialogue.Lines[currentDialogueIndex].Reward.Value.OnGetReward(managerRefs, isPNJTalking ? currentPNJ.gameObject : gameObject);
+                currentDialogue.Lines[currentDialogueIndex].Reward.Value.GetReward(managerRefs, isPNJTalking ? currentPNJ.gameObject : gameObject);
             }
         }
     }
@@ -428,6 +431,11 @@ public class DialogueView : UIView
         {
             hasModifiedPreset = true;
             backGroundUIEffect.LoadPreset(currentDialogue.EffectPreset);
+        }
+
+        if (colorRegistery != null)
+        {
+            dialogueBubbleUI.SetColor(colorRegistery.ColorMap[currentDialogue.ColorText]);
         }
     }
 

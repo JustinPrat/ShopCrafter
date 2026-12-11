@@ -159,6 +159,14 @@ public class EncyclopedieView : UIView
         {
             Destroy(book.RightNextLayout.transform.GetChild(i).gameObject);
         }
+
+        for (int i = pageItemUI.Count - 1; i >= 0; i--)
+        {
+            PageUI pageUI = pageItemUI[i];
+            Destroy(pageUI.gameObject);
+        }
+
+        pageItemUI.Clear();
     }
 
     private void UpdateBook (int farLeftIndex, Transform farLeft, Transform left, Transform right = default, Transform farRight = default)

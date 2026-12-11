@@ -101,7 +101,7 @@ MonoBehaviour:
   touchGroundSequence: {fileID: -8994488451234892914}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 1032
+    m_Bits: 3080
 --- !u!114 &-8994488451234892914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,7 +237,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8090777089527998292
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -294,3 +294,4 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []

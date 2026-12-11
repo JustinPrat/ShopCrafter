@@ -18,61 +18,25 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.0020446777
-      inSlope: 1.2626833
-      outSlope: 1.2626833
+      value: 0
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.17827341
-    - serializedVersion: 3
-      time: 0.55512315
-      value: 1.0239111
-      inSlope: 2.2423959
-      outSlope: 2.2423959
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.10863299
-      outWeight: 0.30800325
-    - serializedVersion: 3
-      time: 0.691008
-      value: 0.977863
-      inSlope: 0.059573784
-      outSlope: 0.059573784
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.77243817
-      value: 1.01516
-      inSlope: 0.09125225
-      outSlope: 0.09125225
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.86597204
-      value: 0.9893896
-      inSlope: -0.09817675
-      outSlope: -0.09817675
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0.079165585
-      outSlope: 0.079165585
-      tangentMode: 34
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   Duration: 0.3
   UseExecuteValue: 1
-  ExecuteValue: {x: 0.5, y: 0.5, z: 0.5}
+  ExecuteValue: {x: 0.8, y: 0.8, z: 0.8}

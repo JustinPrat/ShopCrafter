@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: ScientistDialogue2
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: J'ai besoin <!delay=0.15>hmm de <!wait=0.5><!delay=0.05>3 cobailles
+  - Line: I need <!delay=0.15>hmm, about <!wait=0.5><!delay=0.05>3 test subjects.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: '<!delay=0.15>Tu peux ?<!wait=0.5><!delay=0.05> Me les trouver ? '
+  - Line: <!delay=0.15>Could you?<!wait=0.5><!delay=0.05> Find them for me?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -43,6 +43,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 11400000, guid: 0c65fcc457055b74cb29af152fe7ea66, type: 2}
     Reward:
@@ -56,9 +57,11 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}
+  ColorText: 0
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 3
   TMPAnimationName: shake

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class StartDayToggle : ToggleActivation
 {
@@ -35,14 +34,24 @@ public class StartDayToggle : ToggleActivation
         return false;
     }
 
-    public override void StartInteract(PlayerBrain playerBrain)
+    public override void Toggle()
     {
-        if (!activeState)
-        {
-            managerRefs.PNJManager.StartAfternoon();
-            managerRefs.UIManager.ToggleStartDayView(true);
-        }
+        base.Toggle();
 
-        base.StartInteract(playerBrain);
+        if (activeState)
+            StartDay(true);
+    }
+
+    public override void SetState(bool active)
+    {
+        base.SetState(active);
+    }
+
+    private void StartDay(bool useView = true)
+    {
+        managerRefs.PNJManager.StartAfternoon();
+
+        if (useView)
+            managerRefs.UIManager.ToggleStartDayView(true);
     }
 }

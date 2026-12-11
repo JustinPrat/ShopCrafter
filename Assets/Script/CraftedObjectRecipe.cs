@@ -1,5 +1,4 @@
 using Alchemy.Inspector;
-using Coffee.UIEffects;
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -14,7 +13,7 @@ public enum ECraftedType
 
 [CreateAssetMenu(fileName = "CraftedObjectRecipe", menuName = "ShopCrafter/CraftedObjectRecipe")]
 [Serializable]
-public class CraftedObjectRecipe : ScriptableObject, IRewardable, ICost
+public class CraftedObjectRecipe : IdentifiableSO, IRewardable, ICost
 {
     public List<TagValue> RequiredTags;
     public ECraftedType CraftedType;
@@ -65,7 +64,7 @@ public class CraftedObjectRecipe : ScriptableObject, IRewardable, ICost
         };
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver)
     {
         if (!managerRefs.CraftingManager.HasBlueprint(this))
             managerRefs.UIManager.ToggleRewardView(true, this, UIEffectPreset);
@@ -82,42 +81,5 @@ public class CraftedObjectRecipe : ScriptableObject, IRewardable, ICost
             Icon = CraftedSprite,
             HighlightColor = Rarity.RarityColor
         };
-    }
-}
-
-[Serializable]
-public class CraftedObjectData
-{
-    [ReadOnly, SerializeField]
-    private CraftedObjectRecipe craftedObjectRecipe;
-    private ManagerRefs managerRefs;
-    private ModifiableValue price = new ModifiableValue();
-    private bool isNew;
-    public CraftedObjectRecipe CraftedObjectRecipe => craftedObjectRecipe;
-    public Rarity Rarity => craftedObjectRecipe.Rarity;
-    public bool IsNew => isNew;
-    public ModifiableValue PriceModifiableValue => price;
-
-
-
-    public CraftedObjectData (CraftedObjectRecipe craftedObjectRecipe, ManagerRefs managerRefs, bool isNew)
-    {
-        this.craftedObjectRecipe = craftedObjectRecipe;
-        this.managerRefs = managerRefs;
-        this.isNew = isNew;
-    }
-
-    public int GetPrice()
-    {
-        price.BaseValue = craftedObjectRecipe.BasePrice * (managerRefs.SellManager.PriceVariations[craftedObjectRecipe.CraftedType].currentPricePercent / 100f);
-        return price.Value;
-    }
-
-    public void AddPriceModifier(StatModifier modifier)
-    {
-        if (modifier != null)
-        {
-            price.AddModifier(modifier);
-        }
     }
 }

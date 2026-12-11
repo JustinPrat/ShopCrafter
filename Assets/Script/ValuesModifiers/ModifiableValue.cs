@@ -1,12 +1,15 @@
+using Alchemy.Inspector;
+using OdinSerializer;
 using System;
 using System.Collections.Generic;
 
 [Serializable]
 public class ModifiableValue
 {
+    [OdinSerialize]
     public float BaseValue;
 
-    [NonSerialized]
+    [OdinSerialize, HideInEditMode]
     public List<StatModifier> StatModifiers = new List<StatModifier>();
 
     public int Value { get { return (int)CalculateFinalValue(); } }

@@ -3,6 +3,7 @@ using TNRD;
 using Unity.Cinemachine;
 using UnityEngine;
 
+[RequireComponent(typeof(UniqueId))]
 public class PickRewardable : BaseWorldInteract
 {
     [SerializeField]
@@ -13,6 +14,17 @@ public class PickRewardable : BaseWorldInteract
 
     [SerializeField]
     protected RewardSpawner rewardSpawner;
+
+    [SerializeField]
+    protected bool shouldDestroy = true;
+
+    private UniqueId uniqueId;
+    private UniqueId UniqueIdComponent => uniqueId != null ? uniqueId : (uniqueId = GetComponent<UniqueId>());
+    public string ID => UniqueIdComponent != null ? UniqueIdComponent.Id : string.Empty;
+    public bool ShouldDestroy => shouldDestroy;
+
+    protected bool hasOpened;
+    public bool HasOpened => hasOpened;
 
     protected List<IRewardable> rewards = new List<IRewardable>();
 
@@ -46,7 +58,10 @@ public class PickRewardable : BaseWorldInteract
 
         base.StartInteract(playerBrain);
         cinemachineImpulseSource.GenerateImpulse(0.2f);
-        Destroy(gameObject);
+        hasOpened = true;
+
+        if (shouldDestroy)
+            Destroy(gameObject);
     }
 
     protected void SpawnReward(PlayerBrain player)
@@ -59,8 +74,8 @@ public class PickRewardable : BaseWorldInteract
             if (displayData != null && displayData.DisplayAbovePlayer)
                 player.QueueNextRewardUI(reward);
 
-            reward.OnGetReward(managerRefs, gameObject);
-            rewardSpawner.Spawn(reward);
+            reward.GetReward(managerRefs, gameObject);
+            SpawnedReward spawnedReward = rewardSpawner.Spawn(reward);
         }
     }
 }

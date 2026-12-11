@@ -20,9 +20,9 @@ public class MoneyBatchData : ScriptableObject, ICost, IRewardable
         MoneyBatch.ResolveCost(managerRefs);
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
-        MoneyBatch.OnGetReward(managerRefs, giver);
+        MoneyBatch.GetReward(managerRefs, giver);
     }
 
     public ICost.UIDisplayData GetCostDisplayData()
@@ -69,7 +69,7 @@ public class MoneyBatch : ICost, IRewardable
         };
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
         managerRefs.SellManager.GainMoney(Amount);
     }

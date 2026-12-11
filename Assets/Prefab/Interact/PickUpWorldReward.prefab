@@ -49,6 +49,7 @@ MonoBehaviour:
   - rid: 8687091404247400577
   - rid: 8687091404247400580
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -277,6 +278,7 @@ MonoBehaviour:
   - rid: 8687091404247400601
   - rid: 8687091404247400581
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -338,6 +340,7 @@ GameObject:
   - component: {fileID: 7524284096749496474}
   - component: {fileID: 1759660587859659547}
   - component: {fileID: 5628757114367470078}
+  - component: {fileID: 2452974281183134703}
   m_Layer: 9
   m_Name: PickUpWorldReward
   m_TagString: Untagged
@@ -387,6 +390,7 @@ MonoBehaviour:
   rewardsSerialized: []
   cinemachineImpulseSource: {fileID: 5628757114367470078}
   rewardSpawner: {fileID: 7524284096749496474}
+  shouldDestroy: 1
   onStartMultiTap: {fileID: 2502301304069725240}
   requiredHit: 10
   onTap: {fileID: 3434998447673730106}
@@ -483,6 +487,20 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0.2, y: 0, z: 0}
+--- !u!114 &2452974281183134703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170141662892066854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60cb1596a7748bc4a97350eb7480073d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueId
+  id: 
+  unityObjectId: 
 --- !u!1 &5275155989517712906
 GameObject:
   m_ObjectHideFlags: 0
@@ -3034,6 +3052,7 @@ MonoBehaviour:
   actions:
   - rid: 4317222881448165719
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -3060,6 +3079,7 @@ MonoBehaviour:
   actions:
   - rid: 4317222881448165730
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -7977,6 +7997,7 @@ MonoBehaviour:
   - rid: 8687091404247400592
   - rid: 8687091404247400593
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:

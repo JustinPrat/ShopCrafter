@@ -1,6 +1,8 @@
+using System;
 using TriInspector;
 using UnityEngine;
 
+[Serializable]
 public class CraftedObject : BaseWorldInteract, IRewardable
 {
     [ReadOnly, SerializeField]
@@ -27,7 +29,7 @@ public class CraftedObject : BaseWorldInteract, IRewardable
         return false;
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
     }
 

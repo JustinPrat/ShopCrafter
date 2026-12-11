@@ -21,6 +21,18 @@ MonoBehaviour:
   DailyTicketDatasPool:
   - DailyTicketData: {fileID: 11400000, guid: c5e8eab5668e27a49bf6a465df731559, type: 2}
     WeightPercentChance: 100
+  NightNarratives:
+  - DayIndex: 0
+    AlternativeSpace: 1
+    AlternativeSceneIndex: 3
+    DialogueData: {fileID: 0}
+    IdentityData: {fileID: 0}
+  - DayIndex: 1
+    AlternativeSpace: 0
+    AlternativeSceneIndex: 0
+    DialogueData: {fileID: 11400000, guid: a79dce10f7a0b3d45b207d8d5c3e999b, type: 2}
+    IdentityData: {fileID: 11400000, guid: 4d4450d61e1d8fa45963cc92ede1b341, type: 2}
+  Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   CompleteRewards:
   - mode: 1
     unityReference: {fileID: 0}
@@ -34,7 +46,6 @@ MonoBehaviour:
     unityReference: {fileID: 11400000, guid: e644a50764530bc42b70a3b853f0d73d, type: 2}
     rawReference:
       rid: -2
-  Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   references:
     version: 2
     RefIds:

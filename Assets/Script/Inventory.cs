@@ -1,3 +1,4 @@
+using OdinSerializer;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,10 +21,17 @@ public class Inventory : MonoBehaviour
 
     private Dictionary<int, CraftedObjectData> craftedInventory = new Dictionary<int, CraftedObjectData>();
     private int selectedInventoryIndex;
+    private bool hasSaved;
 
     public CraftedObject HeldObject { get; set; }
     public bool HasItem => HeldObject != null;
     public Transform ObjectHoldAnchor => objectHoldAnchor;
+
+    private class InventorySave
+    {
+        [OdinSerialize]
+        public List<CraftedObjectData> Inventory = new List<CraftedObjectData>();
+    }
 
     private void Awake()
     {
@@ -31,12 +39,16 @@ public class Inventory : MonoBehaviour
         {
             craftedInventory.Add(i, null);
         }
+
+        LoadInventory();
+        managerRefs.GameEventsManager.OnRequestSceneLoad += OnRequestSceneLoad;
     }
 
     private void Start()
     {
         managerRefs.InputManager.Actions.Player.Inventory.performed += OnSelectInventoryPerformed;
         managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexClick += OnSelectedInventoryIndexClick;
+
         managerRefs.UIManager.ToggleInventoryUI(true);
         StartCoroutine(InitUI());
     }
@@ -52,7 +64,54 @@ public class Inventory : MonoBehaviour
     {
         managerRefs.InputManager.Actions.Player.Inventory.performed -= OnSelectInventoryPerformed;
         managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexClick -= OnSelectedInventoryIndexClick;
+        managerRefs.GameEventsManager.OnRequestSceneLoad -= OnRequestSceneLoad;
     }
+
+    #region SAVE
+
+    private void OnApplicationQuit()
+    {
+        SaveInventory();
+    }
+
+    private void OnRequestSceneLoad()
+    {
+        SaveInventory();
+    }
+
+    private void SaveInventory()
+    {
+        if (hasSaved)
+            return;
+
+        hasSaved = true;
+        InventorySave save = new InventorySave();
+        foreach (KeyValuePair<int, CraftedObjectData> inventorySlot in craftedInventory)
+        {
+            save.Inventory.Add(inventorySlot.Value);
+        }
+
+        managerRefs.SaveManager.Save<InventorySave>("inventory", save);
+    }
+
+    private void LoadInventory()
+    {
+        InventorySave inventorySave = managerRefs.SaveManager.Load<InventorySave>("inventory");
+        if (inventorySave != null && inventorySave.Inventory.Count > 0)
+        {
+            for (int i = 0; i < craftedInventory.Count; i++)
+            {
+                if (i >= inventorySave.Inventory.Count)
+                    return;
+
+                craftedInventory[i] = inventorySave.Inventory[i];
+            }
+        }
+
+        TrySelectInventorySlot(selectedInventoryIndex);
+    }
+
+    #endregion
 
     private void OnSelectedInventoryIndexClick(int index)
     {

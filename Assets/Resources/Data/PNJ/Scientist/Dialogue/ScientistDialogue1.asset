@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ScientistDialogue1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "J'ai besoin de mat\xE9riel pour mes experiences"
+  - Line: I need some materials for my experiments.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -36,6 +36,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: 13174609967054942
+    Consumable: 0
   - Line: 4 Branches
     AnswerDialogueData: {fileID: 0}
     Reward:
@@ -49,6 +50,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: 13174609967054948
+    Consumable: 0
   - Line: Aurevoir
     AnswerDialogueData: {fileID: 11400000, guid: 52c73ba5c81dbc4468613c95dfb47cbd, type: 2}
     Reward:
@@ -62,9 +64,11 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}
+  ColorText: 0
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 3
   TMPAnimationName: shake

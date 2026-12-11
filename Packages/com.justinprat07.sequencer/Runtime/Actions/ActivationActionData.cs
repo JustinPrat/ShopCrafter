@@ -33,6 +33,7 @@ namespace Sequencer.Actions
 
             public override void Stop()
             {
+                owner.SetActive(data.IsActive);
             }
 
             public override void SetExecuteBaseValue()

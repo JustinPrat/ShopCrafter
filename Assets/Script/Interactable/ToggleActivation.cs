@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
+[RequireComponent(typeof(UniqueId))]
 public class ToggleActivation : MonoBehaviour, IInteractable
 {
     public UnityEvent OnToggleOn;
@@ -33,11 +34,17 @@ public class ToggleActivation : MonoBehaviour, IInteractable
     public Action<IInteractable> OnInteractRangeEvent { get; set; }
     public Action<IInteractable> OutInteractRangeEvent { get; set; }
 
+    private UniqueId UniqueIdComponent => uniqueId != null ? uniqueId : (uniqueId = GetComponent<UniqueId>());
+    public string ID => UniqueIdComponent != null ? UniqueIdComponent.Id : string.Empty;
+    private UniqueId uniqueId;
+
     private bool isTargeted;
+    private bool isSetupped;
 
     protected virtual void Start()
     {
-        CallEvents();
+        if (!isSetupped)
+            CallEvents();
     }
 
     protected virtual void OnDestroy()
@@ -45,13 +52,13 @@ public class ToggleActivation : MonoBehaviour, IInteractable
         OnDestroyEvent?.Invoke(this);
     }
 
-    public void Toggle()
+    public virtual void Toggle()
     {
         activeState = !activeState;
         CallEvents();
     }
 
-    public void SetState(bool active)
+    public virtual void SetState(bool active)
     {
         activeState = active;
         CallEvents();
@@ -59,6 +66,8 @@ public class ToggleActivation : MonoBehaviour, IInteractable
 
     protected void CallEvents()
     {
+        isSetupped = true;
+
         if (activeState)
         {
             OnToggleOn?.Invoke();

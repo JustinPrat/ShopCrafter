@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tag Metal
   m_EditorClassIdentifier: Assembly-CSharp::TagAsset
   Name: Metal
-  Description: Add value to left and right tags
+  Description: Multiply right by 1.5
   Icon: {fileID: 21300000, guid: 16f4d9ff502bd2a4aa7d34296c6c16f4, type: 3}
   TagOnGaugeColor: {r: 0.44313726, g: 0.5294118, b: 0.57254905, a: 1}
   TagOffGaugeColor: {r: 0.20943926, g: 0.24981311, b: 0.27, a: 1}

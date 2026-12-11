@@ -31,6 +31,22 @@ Material:
         m_Texture: {fileID: -8279850803621723661, guid: a74538494f7a5d1418343487873fbf75, type: 2}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _GroundAlbedo:
+        m_Texture: {fileID: -7586008897899283244, guid: a74538494f7a5d1418343487873fbf75, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundNormal:
+        m_Texture: {fileID: -2669854728316980055, guid: a74538494f7a5d1418343487873fbf75, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundORM:
+        m_Texture: {fileID: 7010057140241542246, guid: a74538494f7a5d1418343487873fbf75, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseMap:
+        m_Texture: {fileID: 2800000, guid: 0affab5a33306974fa49172aaa27425d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _WallAlbedo:
         m_Texture: {fileID: -3414666710907334429, guid: a74538494f7a5d1418343487873fbf75, type: 2}
         m_Scale: {x: 1, y: 1}
@@ -46,7 +62,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Brightness: 1
+    - _Macro: 0.5
+    - _RockStamp: 0
     - _StrataCodes: 2
+    - _TexelsPerMetre: 16
     m_Colors:
     - _CopingDark: {r: 0.35999998, g: 0.31999996, b: 0.23999995, a: 1}
     - _CopingLight: {r: 0.53999996, g: 0.49, b: 0.36999997, a: 1}

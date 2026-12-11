@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe Dynamite
   m_EditorClassIdentifier: Assembly-CSharp::CraftedObjectRecipe
+  guid: 3af0a068ecd143c4f90168b0eba914ae
   RequiredTags: []
   CraftedType: 0
   Rarity: {fileID: 11400000, guid: a734a5109dbe08d43995de780cdb88af, type: 2}
@@ -19,7 +20,6 @@ MonoBehaviour:
   CraftedName: Dynamite
   CraftedDescription: Destroy matter
   CraftedSprite: {fileID: 21300000, guid: 79e657ad5c3e3f747a24b3abd9ccc181, type: 3}
-  BarElementData: {fileID: 11400000, guid: 1e40d21c8ab2c6c40a0b276ac8076c75, type: 2}
   TierList: {fileID: 11400000, guid: 516006cbbbfbd2f4c84ae9fcd4fcd338, type: 2}
   BasePrice: 0
   UIEffectPreset: 1

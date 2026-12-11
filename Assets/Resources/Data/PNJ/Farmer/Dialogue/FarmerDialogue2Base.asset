@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: FarmerDialogue2Base
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Je reviens du moulin aero support\xE9, il tourne a plein r\xE9gime en ce moment."
+  - Line: "I just got back from the aero-supported mill\u2014it's running at full capacity right now."
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "Tu le verrais troner fi\xE8rement dans la vall\xE9e,<!wait=1> je divague."
+  - Line: You should see it standing proudly in the valley.
     Emotion: {fileID: 0}
     Reward:
       mode: 0

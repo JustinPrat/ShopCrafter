@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: ScientistDialogue2 No
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "J'esp\xE8re que tu changeras d'avis"
+  - Line: I hope you'll change your mind.
     Emotion: {fileID: 0}
+    Reward:
+      mode: 0
+      unityReference: {fileID: 0}
+      rawReference:
+        rid: -2
   HasQuestion: 0
   HasNextDialogue: 0
   Answers:
@@ -31,6 +36,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 0}
     Reward:
@@ -44,8 +50,11 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 11400000, guid: 63e77aee21fdf8e4398629bba7e1e943, type: 2}
   ReplaceMainDialogue: {fileID: 0}
+  EffectPreset: {fileID: 0}
+  ColorText: 0
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 3
   TMPAnimationName: shake

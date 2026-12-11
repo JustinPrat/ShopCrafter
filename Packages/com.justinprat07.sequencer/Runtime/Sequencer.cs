@@ -15,12 +15,24 @@ namespace Sequencer
         [SerializeField]
         private PlayMode playMode;
 
+        [SerializeField]
+        private string id;
+
         private Coroutine currentCoroutine;
+        private bool hasLoadedBehavior;
 
         public List<Action> Actions => actions;
+        public string ID => id;
 
         private void Awake()
         {
+            if (!hasLoadedBehavior)
+                LoadBehavior();
+        }
+
+        private void LoadBehavior()
+        {
+            hasLoadedBehavior = true;
             foreach (Action action in actions)
             {
                 action.Behavior = action.Setup(action.ChangeTarget && action.Target != null ? action.Target : gameObject);
@@ -80,6 +92,9 @@ namespace Sequencer
 
         public void SkipSequence()
         {
+            if (!hasLoadedBehavior)
+                LoadBehavior();
+
             foreach (Action action in actions)
             {
                 action.Behavior.SetExecuteBaseValue();

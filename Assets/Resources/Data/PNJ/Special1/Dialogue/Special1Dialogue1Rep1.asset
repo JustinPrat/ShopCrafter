@@ -13,28 +13,28 @@ MonoBehaviour:
   m_Name: Special1Dialogue1Rep1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> tu es bien curieux.
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> you're quite curious.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "<!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> j'aimerais d\xE9fendre ma patrie contre ces abominations."
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> I want to defend my homeland against these abominations.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: "<!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025>je ne me suis pas engag\xE9<!wait=0.5> pour fabriquer des m\xE9dicaments."
+  - Line: <!delay=0.15>Mmmmh,<!wait=0.5><!delay=0.025> I didn't sign up<!wait=0.5> to make medicine.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: <!delay=0.025>Quoi de mieux que vaincre<!delay=0.15> le feu, <!wait=0.5>par le <shake>feu</shake> ?
+  - Line: <!delay=0.025>What better way to fight<!delay=0.15> fire, <!wait=0.5>than with <shake>fire</shake> ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -57,6 +57,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Aurevoir
     AnswerDialogueData: {fileID: 11400000, guid: aee125867f641e2489cceb6abdf12103, type: 2}
     Reward:
@@ -70,6 +71,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}

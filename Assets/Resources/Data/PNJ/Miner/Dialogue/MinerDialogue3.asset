@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: MinerDialogue3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   Lines:
-  - Line: "Apr\xE8s une journ\xE9e \xE0 la mine, rien de tel qu'un livre"
+  - Line: I don't see a thing in the mines, I need some kind of light.
     Emotion: {fileID: 0}
     Reward:
       mode: 0
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
-  - Line: Tu en aurais un pour moi ?
+  - Line: Do you have any for me ?
     Emotion: {fileID: 0}
     Reward:
       mode: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
   HasQuestion: 1
   HasNextDialogue: 0
   Answers:
-  - Line: Give book
+  - Line: Give flashlight
     AnswerDialogueData: {fileID: 0}
     Reward:
       mode: 1
@@ -40,9 +40,10 @@ MonoBehaviour:
     ReplaceMainDialogue: {fileID: 11400000, guid: 2b371a141a07fac4aa753d91c5dae5ff, type: 2}
     Cost:
       mode: 0
-      unityReference: {fileID: 11400000, guid: 4f22512f7caed24418f4c5704f52155c, type: 2}
+      unityReference: {fileID: 11400000, guid: e744b59ad162d904abeaf4791a7d707a, type: 2}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Discussion
     AnswerDialogueData: {fileID: 11400000, guid: 2b533b4fddba8df4d8afe0f379233aba, type: 2}
     Reward:
@@ -56,6 +57,7 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   - Line: Non
     AnswerDialogueData: {fileID: 11400000, guid: 52c73ba5c81dbc4468613c95dfb47cbd, type: 2}
     Reward:
@@ -69,9 +71,11 @@ MonoBehaviour:
       unityReference: {fileID: 0}
       rawReference:
         rid: -2
+    Consumable: 0
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
   EffectPreset: {fileID: 0}
+  ColorText: 0
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 0
   TMPAnimationName: shake
@@ -87,5 +91,5 @@ MonoBehaviour:
     - rid: 8687090907118043338
       type: {class: MoneyBatch, ns: , asm: Assembly-CSharp}
       data:
-        Amount: 15
+        Amount: 10
         rewardPrefab: {fileID: 0}

@@ -132,6 +132,23 @@ public partial class SellManager : MonoBehaviour, IInitializableManager
         }
     }
 
+    public void RegisterSlot(SellSlot sellSlot, bool isSelling)
+    {
+        if (isSelling)
+            SellingSlots.Add(sellSlot);
+        else
+            SellSlots.Add(sellSlot);
+    }
+
+    public void UnregisterSlot(SellSlot sellSlot)
+    {
+        if (SellingSlots.Contains(sellSlot) || sellSlot == null)
+            SellingSlots.Remove(sellSlot);
+
+        if (SellSlots.Contains(sellSlot) || sellSlot == null)
+            SellSlots.Remove(sellSlot);
+    }
+
     public void OnItemRemoved (SellSlot sellSlot)
     {
         SellSlots.Add(sellSlot);

@@ -32,7 +32,7 @@ MonoBehaviour:
   Answers: []
   NextDialogue: {fileID: 0}
   ReplaceMainDialogue: {fileID: 0}
-  EffectPreset: {fileID: 11400000, guid: 77fd2296a00fbf04594eeb62bdf540c2, type: 2}
+  EffectPreset: {fileID: 0}
   TMPAnimDatabase: {fileID: 11400000, guid: b4a1fa620b9ff844e900a530039a568d, type: 2}
   tmpType: 0
   TMPAnimationName: grow

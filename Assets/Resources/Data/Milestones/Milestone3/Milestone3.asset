@@ -24,12 +24,18 @@ MonoBehaviour:
     WeightPercentChance: 80
   - DailyTicketData: {fileID: 11400000, guid: 8ce3882f65f457148b53828e70aa5d07, type: 2}
     WeightPercentChance: 20
+  NightNarratives:
+  - DayIndex: 0
+    AlternativeSpace: 1
+    AlternativeSceneIndex: 4
+    DialogueData: {fileID: 0}
+    IdentityData: {fileID: 0}
+  Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   CompleteRewards:
   - mode: 1
     unityReference: {fileID: 0}
     rawReference:
       rid: 8687090951393640606
-  Refs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   references:
     version: 2
     RefIds:

@@ -17,7 +17,7 @@ public class SpecialClear : IRewardable
         };
     }
 
-    public void OnGetReward(ManagerRefs managerRefs, GameObject giver = null)
+    public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
         PNJBrain pnjBrain = giver.GetComponent<PNJBrain>();
 

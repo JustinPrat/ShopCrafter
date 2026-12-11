@@ -9,12 +9,23 @@ public class PlayerInsideZone : MonoBehaviour
     [ReadOnly, SerializeField]
     private bool isInside;
 
+    [SerializeField]
+    private Sequencer.Sequencer sequencerIN;
+    [SerializeField]
+    private Sequencer.Sequencer sequencerOUT;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.GetComponent<PlayerBrain>())
         {
             isInside = true;
             managerRefs.GameEventsManager.playerEvents.PlayerZoneTrain(true);
+
+            if (sequencerOUT != null)
+                sequencerOUT.StopSequence();
+
+            if (sequencerIN != null)
+                sequencerIN.StartSequence();
         }
     }
 
@@ -24,6 +35,12 @@ public class PlayerInsideZone : MonoBehaviour
         {
             isInside = false;
             managerRefs.GameEventsManager.playerEvents.PlayerZoneTrain(false);
+
+            if (sequencerIN != null)
+                sequencerIN.StopSequence();
+
+            if (sequencerOUT != null)
+                sequencerOUT.StartSequence();
         }
     }
 }

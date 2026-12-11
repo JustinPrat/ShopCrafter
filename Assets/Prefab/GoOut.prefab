@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 2079381816084060677}
   - component: {fileID: 4015934041836575419}
   - component: {fileID: 6740794622350736028}
+  - component: {fileID: 6979848162740454104}
   m_Layer: 0
   m_Name: GoOut
   m_TagString: Untagged
@@ -136,10 +137,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f01fad1017140428a98c8b4459f9e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitEndDay
+  physicCollider: {fileID: 0}
   managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   interactText: NEXT DAY
   outObject: {fileID: 2163782377136408123}
-  collider: {fileID: 6740794622350736028}
 --- !u!65 &6740794622350736028
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -161,3 +162,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6979848162740454104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4871639908709196098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d8f78e0cddc7746a13a02e22fe76e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sequencer::Sequencer.Sequencer
+  actions: []
+  playMode: 0
+  references:
+    version: 2
+    RefIds: []

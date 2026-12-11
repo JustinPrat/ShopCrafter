@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbab4d6693694034a93364bff957668d, type: 3}
   m_Name: Recipe C4
   m_EditorClassIdentifier: 
+  guid: 708e687600c29c54c826d364d454651d
   RequiredTags:
   - Asset: {fileID: 11400000, guid: fa7bde099dc17694cb3555f61ea9c47f, type: 2}
     Amount:
@@ -25,7 +26,6 @@ MonoBehaviour:
   CraftedName: C4
   CraftedDescription: Goes BOOM !
   CraftedSprite: {fileID: 1346743301010303052, guid: dfb9e93211f917341a9e6ddb6ba3e287, type: 3}
-  BarElementData: {fileID: 0}
   TierList: {fileID: 0}
   BasePrice: 0
   UIEffectPreset: 1
