@@ -331,7 +331,7 @@ MonoBehaviour:
   wallOrm: {fileID: -4672399509751987617}
   edgeAlbedo: {fileID: -6365735216744811889}
   edgeTable: {fileID: -8279850803621723661}
-  buildStamp: 539
+  buildStamp: 559
 --- !u!187 &7010057140241542246
 Texture2DArray:
   m_ObjectHideFlags: 0

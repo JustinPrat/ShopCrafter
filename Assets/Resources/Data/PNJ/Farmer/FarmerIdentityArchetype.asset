@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FarmerIdentityArchetype
   m_EditorClassIdentifier: Assembly-CSharp::PNJIdentityArchetype
   possibleNames:
-  - Natasha
+  - Farmer
   possibleDescriptions:
   - 
   possibleVisuals:
@@ -23,3 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5adb8aa407187664cbff05804c9aef18, type: 2}
   - {fileID: 11400000, guid: 8d93a9c5c402382419658f05014d7a80, type: 2}
   - {fileID: 11400000, guid: 8fbf4fc7ee0c74644a0d94514c791bbe, type: 2}
+  WorldDialogues:
+  - hmmm...
+  - I need usefull items
+  - Selling...
+  WorldDialogueFrequency: {x: 20, y: 40}

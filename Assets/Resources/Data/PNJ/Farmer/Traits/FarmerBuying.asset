@@ -18,3 +18,6 @@ MonoBehaviour:
   TimeBeforeTryBuyMinMax: {x: 10, y: 15}
   TimeWaitingAtTryBuyMinMax: {x: 3, y: 4}
   WaitingIcon: {fileID: 5369531339107709376, guid: 907200b27d9f6e04ea24f52a4c484b1e, type: 3}
+  GoBuyText: <jump>buying</jump>
+  BuyingText: <jump>...</jump>
+  BoughtText: <jump><sprite name="TextIcons_85"></jump>

@@ -25,3 +25,7 @@ MonoBehaviour:
   possibleDialogues:
   - {fileID: 11400000, guid: a475a7bac5974a844b1396ee2d0b1d6d, type: 2}
   - {fileID: 11400000, guid: 302de3a74cee63742969c60b5034b411, type: 2}
+  WorldDialogues:
+  - '10 x 0 = 0 <sprite name="TextIcons_61"> '
+  - I need something...
+  WorldDialogueFrequency: {x: 20, y: 40}

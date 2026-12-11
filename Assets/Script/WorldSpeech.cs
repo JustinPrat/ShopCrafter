@@ -72,7 +72,6 @@ public class WorldSpeech : MonoBehaviour
     {
         appearSequence.StopSequence();
         hideSequence.StartSequence();
-        speechText.text = "";
         isSpeechDisplayed = false;
     }
 }

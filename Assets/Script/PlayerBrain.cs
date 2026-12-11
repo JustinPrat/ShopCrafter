@@ -13,6 +13,9 @@ public class PlayerBrain : MonoBehaviour
     private Interaction interaction;
 
     [SerializeField]
+    private Movement3D movement;
+
+    [SerializeField]
     private RotateWithDirection rotateWithDirection;
 
     [SerializeField]
@@ -32,6 +35,7 @@ public class PlayerBrain : MonoBehaviour
 
     public Inventory Inventory => inventory;
     public Interaction Interaction => interaction;
+    public Movement3D Movement => movement;
     public Vector2 LastPlayerMovement => lastPlayerMovement;
     public Vector2 LastValidDirectionPlayerMovement => lastValidDirectionPlayerMovement;
     public ManagerRefs ManagerRefsProperty => managerRefs;

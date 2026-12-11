@@ -27,6 +27,9 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     [SerializeField] private Renderer mainRenderer;
     [SerializeField] private bool canGoOut = true;
 
+    [SerializeField]
+    private string leavingText = "Leaving...";
+
     private Material baseMat;
     private PNJInfoData PNJBaseData;
     private PNJRuntimeData PNJRuntime;
@@ -35,8 +38,10 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     private BlackboardVariable<PnjEvent> pnjArriveBuying;
     private BlackboardVariable<PnjEvent> pnjOutside;
     private BlackboardVariable<PnjEvent> pnjStartBuying;
+    private BlackboardVariable<PnjEvent> pnjGoingOut;
     private DialogueData currentMainDialogue;
     private bool requestOut;
+    private float worldDialogueTimer;
     private BlackboardVariable<State> stateVariable;
 
     public PNJRuntimeData Data => PNJRuntime;
@@ -47,6 +52,7 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     public BlackboardVariable<PnjEvent> PNJArriveBuying => pnjArriveBuying;
     public BlackboardVariable<PnjEvent> PNJOutside => pnjOutside;
     public BlackboardVariable<PnjEvent> PNJStartBuying => pnjStartBuying;
+    public BlackboardVariable<PnjEvent> PNJGoingOut => pnjGoingOut;
 
     public bool HasQuest => givenQuests.Count > 0;
     public bool ShouldReturn => PNJRuntime.IsSpecial || HasQuest;
@@ -75,6 +81,18 @@ public class PNJBrain : WorldViewInteract<DialogueView>
         {
             requestOut = false;
             ChangeState(State.GoOut);
+            worldSpeech.DisplaySpeech(leavingText, true);
+        }
+
+        if (PNJRuntime.Identity.WorldDialogues.Count > 0 && GetState() == State.RoamingAround)
+        {
+            worldDialogueTimer -= Time.deltaTime;
+
+            if (worldDialogueTimer <= 0)
+            {
+                worldDialogueTimer = Random.Range(PNJRuntime.Identity.WorldDialogueFrequency.x, PNJRuntime.Identity.WorldDialogueFrequency.y);
+                worldSpeech.DisplaySpeech(PNJRuntime.Identity.WorldDialogues.GetRandomElement(), 3f);
+            }
         }
     }
 
@@ -106,8 +124,12 @@ public class PNJBrain : WorldViewInteract<DialogueView>
         if (agent.BlackboardReference.GetVariable("PNJOutside", out pnjOutside))
             pnjOutside.Value.Event += OnPNJOutside;
 
+        if (agent.BlackboardReference.GetVariable("PNJGoingOut", out pnjGoingOut))
+            pnjGoingOut.Value.Event += OnPNJGoingOutside;
+
         agent.BlackboardReference.GetVariable("PNJStartBuying", out pnjStartBuying);
         agent.BlackboardReference.GetVariable("PNJArriveBuying", out pnjArriveBuying);
+
         agent.BlackboardReference.GetVariable<State>("ActualState", out stateVariable);
 
         PNJBaseData = datas;
@@ -130,6 +152,8 @@ public class PNJBrain : WorldViewInteract<DialogueView>
         {
             shopPos = hit.position;
         }
+
+        worldDialogueTimer = Random.Range(PNJRuntime.Identity.WorldDialogueFrequency.x, PNJRuntime.Identity.WorldDialogueFrequency.y);
 
         Agent.SetVariableValue<Vector3>(OutsidePosVariable, managerRefs.PNJManager.PnjSpawnOutside);
         Agent.SetVariableValue<Vector3>(ShopPosVariable, shopPos);
@@ -296,6 +320,11 @@ public class PNJBrain : WorldViewInteract<DialogueView>
     private void OnPNJOutside(GameObject caller)
     {
         managerRefs.PNJManager.RemovePnj(this);
+    }
+
+    private void OnPNJGoingOutside(GameObject caller)
+    {
+        worldSpeech.DisplaySpeech(leavingText, true);
     }
 
     #region IInteractable

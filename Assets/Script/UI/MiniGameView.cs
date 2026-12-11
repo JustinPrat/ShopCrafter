@@ -106,6 +106,7 @@ public class MiniGameView : UIView
             StartTag(tags[0]);
 
             resetFinishSequence.StartSequence();
+            CurrentCraftingTable.StartMinigame();
         }
         else
         {

@@ -65,6 +65,7 @@ MonoBehaviour:
   outlineMat: {fileID: 2100000, guid: 887036bf43d2bf744aca476ab9329c88, type: 2}
   mainRenderer: {fileID: 5801126888105753439}
   canGoOut: 1
+  leavingText: <jump>leaving</jump>
 --- !u!114 &2742724138226711751
 MonoBehaviour:
   m_ObjectHideFlags: 0

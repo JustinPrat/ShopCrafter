@@ -16,4 +16,6 @@ MonoBehaviour:
     Name: Rogan
     Description: ...
     Portrait: {fileID: 21300000, guid: 148ea6f293f26ba43b44c2bc32afab02, type: 3}
+    Controller: {fileID: 0}
     Dialogue: {fileID: 11400000, guid: 813d4a75aae194241978f4ebf7add0c2, type: 2}
+    WorldDialogues: []

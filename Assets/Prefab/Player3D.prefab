@@ -265,6 +265,7 @@ MonoBehaviour:
   - rid: 4317222791247036536
   - rid: 4317222791247036543
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -723,6 +724,7 @@ MonoBehaviour:
   managerRefs: {fileID: 11400000, guid: fbcb00529dd993140a25eca3f1686a27, type: 2}
   inventory: {fileID: 2148126113902146160}
   interaction: {fileID: 2652270189277959643}
+  movement: {fileID: 7871941897534009106}
   rotateWithDirection: {fileID: 3409415272018995774}
   rewardFeedback: {fileID: 531134063974790113}
   rewardAnchor: {fileID: 0}

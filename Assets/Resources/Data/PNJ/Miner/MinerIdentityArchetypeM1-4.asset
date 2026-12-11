@@ -27,3 +27,8 @@ MonoBehaviour:
   possibleDialogues:
   - {fileID: 11400000, guid: e85249ea0df635649add91bf772cde9e, type: 2}
   - {fileID: 11400000, guid: 332de1e509f15cd42a50c59f973b3782, type: 2}
+  WorldDialogues:
+  - Looking for items
+  - Thinking of rocks...
+  - 'Mine, mine <sprite name="TextIcons_67"> '
+  WorldDialogueFrequency: {x: 20, y: 40}

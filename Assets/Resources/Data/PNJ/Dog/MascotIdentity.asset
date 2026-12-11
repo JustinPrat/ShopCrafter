@@ -18,3 +18,8 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: c573e691eaa09274091716f88d1be2cf, type: 3}
     Controller: {fileID: 0}
     Dialogue: {fileID: 0}
+    WorldDialogues:
+    - bip
+    - bzzzz...
+    - brr brr
+    WorldDialogueFrequency: {x: 15, y: 30}

@@ -23,6 +23,9 @@ public struct BuyerData
     public float TimeBeforeTryBuy;
     public float TimeWaitingAtTryBuy;
     public Sprite WaitingIcon;
+    public string GoBuyText;
+    public string BuyingText;
+    public string BoughtText;
 }
 
 public class BuyerRuntime : IPNJTraitRuntime
@@ -69,19 +72,19 @@ public class BuyerRuntime : IPNJTraitRuntime
     private void OnPnjStartBuying(GameObject go, PNJBrain brain)
     {
         brain.WorldSpeech.StopSpeech();
-        brain.WorldSpeech.DisplaySpeech("<sprite name=\"TextIcons_85\">", true);
+        brain.WorldSpeech.DisplaySpeech(data.GoBuyText, true);
     }
 
     private void OnPnjArriveBuying(GameObject go, PNJBrain brain)
     {
         brain.WorldSpeech.StopSpeech();
-        brain.WorldSpeech.DisplaySpeech("<wave>...</wave>", true);
+        brain.WorldSpeech.DisplaySpeech(data.BuyingText, true);
     }
 
     private void OnPnjBuying(GameObject go, PNJBrain brain)
     {
         brain.WorldSpeech.StopSpeech();
-        brain.WorldSpeech.DisplaySpeech("<sprite name=\"TextIcons_85\">", 2);
+        brain.WorldSpeech.DisplaySpeech(data.BoughtText, 2);
 
         if (targetSlot == null) return;
 

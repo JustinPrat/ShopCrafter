@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 [Serializable]
@@ -10,6 +11,10 @@ public class Identity
     public Sprite Portrait;
     public RuntimeAnimatorController Controller;
     public DialogueData Dialogue;
+    public List<string> WorldDialogues;
+
+    [MinMaxRangeSlider(0, 300)]
+    public Vector2 WorldDialogueFrequency;
 
     [NonSerialized]
     public Dictionary<DialogueData, RuntimeDialogueData> DialogueRuntimeDatas = new Dictionary<DialogueData, RuntimeDialogueData>();

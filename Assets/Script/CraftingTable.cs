@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -23,6 +22,12 @@ public class CraftingTable : WorldViewInteract<CraftingView>
     [SerializeField]
     private Sequencer.Sequencer outInteractSequencer;
 
+    [SerializeField]
+    private Sequencer.Sequencer startMinigameSequencer;
+
+    [SerializeField]
+    private Transform spot;
+
     public List<CraftedItemReceiver> ReceiveSlots => receiveSlots;
 
     public override bool CanInteract(PlayerBrain playerBrain)
@@ -39,6 +44,9 @@ public class CraftingTable : WorldViewInteract<CraftingView>
 
     public override void StartInteract(PlayerBrain playerBrain)
     {
+        if (spot != null)
+            playerBrain.Movement.SetPosition(spot.position);
+
         managerRefs.UIManager.ToggleCraftingView(true, this, UICraftAnchor == null ? transform.position : UICraftAnchor.position);
 
         if (interactSequencer != null)
@@ -52,8 +60,20 @@ public class CraftingTable : WorldViewInteract<CraftingView>
         return UICraftAnchor == null ? transform.position : UICraftAnchor.position;
     }
 
+    protected override void OnViewClosed(UIView view)
+    {
+    }
+
+    public void StartMinigame()
+    {
+        if(startMinigameSequencer != null)
+            startMinigameSequencer.StartSequence();
+    }
+
     public void ExitInteract()
     {
+        isInteracting = false;
+
         if (outInteractSequencer != null)
             outInteractSequencer.StartSequence();
     }

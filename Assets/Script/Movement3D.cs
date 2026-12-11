@@ -72,6 +72,14 @@ public class Movement3D : MonoBehaviour
         rigidBody.linearVelocity = targetVelocity;
     }
 
+    public void SetPosition(Vector3 position)
+    {
+        if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 4f, controllerData.GroundLayer))
+        {
+            rigidBody.MovePosition(hit.point + Vector3.up * heightOffset);
+        }
+    }
+
     private void AdaptDirectionToGroundNormal(ref Vector3 moveDir, Vector3 moveInput)
     {
         currentGroundY = rigidBody.position.y - heightOffset;

@@ -11,8 +11,10 @@ public class BuyerGenerationData : PNJTraitData
 
     public Vector2 TimeBeforeTryBuyMinMax;
     public Vector2 TimeWaitingAtTryBuyMinMax;
-
     public Sprite WaitingIcon;
+    public string GoBuyText;
+    public string BuyingText;
+    public string BoughtText;
 
     public override IPNJTraitRuntime GetRuntimeLogic()
     {
@@ -40,6 +42,9 @@ public class BuyerGenerationData : PNJTraitData
         buyerData.TimeBeforeTryBuy = UnityEngine.Random.Range(TimeBeforeTryBuyMinMax.x, TimeBeforeTryBuyMinMax.y);
         buyerData.TimeWaitingAtTryBuy = UnityEngine.Random.Range(TimeWaitingAtTryBuyMinMax.x, TimeWaitingAtTryBuyMinMax.y);
         buyerData.WaitingIcon = WaitingIcon;
+        buyerData.GoBuyText = GoBuyText;
+        buyerData.BuyingText = BuyingText;
+        buyerData.BoughtText = BoughtText;
 
         return new BuyerRuntime(buyerData);
     }

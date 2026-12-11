@@ -1,5 +1,6 @@
 public class IdentityArchetypeFactory : IdentityFactory
 {
+    private PNJIdentityArchetype archetypeData;
     private Deck<string> remainingNames = new Deck<string>();
     private Deck<string> remainingDescriptions = new Deck<string>();
     private Deck<SpriteController> remainingVisuals = new Deck<SpriteController>();
@@ -11,6 +12,7 @@ public class IdentityArchetypeFactory : IdentityFactory
         remainingDescriptions.Initialize(data.possibleDescriptions);
         remainingVisuals.Initialize(data.possibleVisuals);
         remainingDialogues.Initialize(data.possibleDialogues);
+        archetypeData = data;
     }
 
     protected override Identity Pick()
@@ -22,7 +24,9 @@ public class IdentityArchetypeFactory : IdentityFactory
             Description = remainingDescriptions.Pick(),
             Portrait = spriteController.Sprite,
             Controller = spriteController.Controller,
-            Dialogue = remainingDialogues.Pick()
+            Dialogue = remainingDialogues.Pick(),
+            WorldDialogueFrequency = archetypeData.WorldDialogueFrequency,
+            WorldDialogues = archetypeData.WorldDialogues
         };
 
         return identity;

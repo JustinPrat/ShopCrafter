@@ -23,3 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f8aa1c28352f8cb4ca40127cdd9bb730, type: 2}
   - {fileID: 11400000, guid: 8d93a9c5c402382419658f05014d7a80, type: 2}
   - {fileID: 11400000, guid: 8fbf4fc7ee0c74644a0d94514c791bbe, type: 2}
+  WorldDialogues:
+  - I am looking for utility
+  - Seeking usefull items
+  - I sell goods
+  WorldDialogueFrequency: {x: 20, y: 40}

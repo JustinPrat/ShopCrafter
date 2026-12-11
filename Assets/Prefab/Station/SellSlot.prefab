@@ -132,6 +132,7 @@ MonoBehaviour:
   actions:
   - rid: 4317222881448165719
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -158,6 +159,7 @@ MonoBehaviour:
   actions:
   - rid: 4317222881448165730
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
@@ -275,6 +277,7 @@ GameObject:
   - component: {fileID: 797958540356178465}
   - component: {fileID: 6939433924430090534}
   - component: {fileID: 7608358091598398058}
+  - component: {fileID: 6891292381948347586}
   m_Layer: 10
   m_Name: SellSlot
   m_TagString: Untagged
@@ -383,11 +386,26 @@ MonoBehaviour:
   - rid: -2
   - rid: -2
   playMode: 0
+  id: 
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &6891292381948347586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7145707793421979735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60cb1596a7748bc4a97350eb7480073d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueId
+  id: 
+  unityObjectId: 
 --- !u!1001 &5421778872335202248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -399,10 +417,6 @@ PrefabInstance:
     - target: {fileID: 1292607085879020323, guid: 2222885dcb312f5499a0156d94307310, type: 3}
       propertyPath: m_Name
       value: CanvasWorldSpeech
-      objectReference: {fileID: 0}
-    - target: {fileID: 1292607085879020323, guid: 2222885dcb312f5499a0156d94307310, type: 3}
-      propertyPath: m_Layer
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2707995094152575469, guid: 2222885dcb312f5499a0156d94307310, type: 3}
       propertyPath: m_Layer
