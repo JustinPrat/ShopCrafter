@@ -71,6 +71,7 @@ namespace SaveSystem
             };
 
             LoadSceneState();
+            managerRefs.UIManager.ToggleGlobalInfoView(true);
         }
 
         private void OnRewardDestroyed(SpawnedReward reward)

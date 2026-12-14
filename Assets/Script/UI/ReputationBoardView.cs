@@ -47,12 +47,12 @@ public class ReputationBoardView : UIView
 
     private void Start()
     {
-        managerRefs.GameEventsManager.milestoneEvents.OnTicketReroll += OnTicketReroll;
+        managerRefs.GameEventsManager.MilestoneEvents.OnTicketReroll += OnTicketReroll;
     }
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.milestoneEvents.OnTicketReroll -= OnTicketReroll;
+        managerRefs.GameEventsManager.MilestoneEvents.OnTicketReroll -= OnTicketReroll;
     }
 
     protected override void OnInputDeviceChanged()
@@ -72,7 +72,7 @@ public class ReputationBoardView : UIView
 
         if (isOn)
         {
-            managerRefs.GameEventsManager.milestoneEvents.ValidateMilestone();
+            managerRefs.GameEventsManager.MilestoneEvents.ValidateMilestone();
 
             foreach (ObjectiveBehavior objective in managerRefs.MilestoneManager.CurrentObjectiveBehaviors)
             {

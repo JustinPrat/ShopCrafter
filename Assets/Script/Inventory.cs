@@ -47,7 +47,7 @@ public class Inventory : MonoBehaviour
     private void Start()
     {
         managerRefs.InputManager.Actions.Player.Inventory.performed += OnSelectInventoryPerformed;
-        managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexClick += OnSelectedInventoryIndexClick;
+        managerRefs.GameEventsManager.PlayerEvents.OnSelectedInventoryIndexClick += OnSelectedInventoryIndexClick;
 
         managerRefs.UIManager.ToggleInventoryUI(true);
         StartCoroutine(InitUI());
@@ -56,14 +56,14 @@ public class Inventory : MonoBehaviour
     IEnumerator InitUI()
     {
         yield return null;
-        managerRefs.GameEventsManager.playerEvents.UpdateInventory(craftedInventory);
-        managerRefs.GameEventsManager.playerEvents.SelectedInventoryIndexChange(selectedInventoryIndex);
+        managerRefs.GameEventsManager.PlayerEvents.UpdateInventory(craftedInventory);
+        managerRefs.GameEventsManager.PlayerEvents.SelectedInventoryIndexChange(selectedInventoryIndex);
     }
 
     private void OnDestroy()
     {
         managerRefs.InputManager.Actions.Player.Inventory.performed -= OnSelectInventoryPerformed;
-        managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexClick -= OnSelectedInventoryIndexClick;
+        managerRefs.GameEventsManager.PlayerEvents.OnSelectedInventoryIndexClick -= OnSelectedInventoryIndexClick;
         managerRefs.GameEventsManager.OnRequestSceneLoad -= OnRequestSceneLoad;
     }
 
@@ -130,7 +130,7 @@ public class Inventory : MonoBehaviour
         {
             selectedInventoryIndex = newIndex;
             OnChangeIndex();
-            managerRefs.GameEventsManager.playerEvents.SelectedInventoryIndexChange(selectedInventoryIndex);
+            managerRefs.GameEventsManager.PlayerEvents.SelectedInventoryIndexChange(selectedInventoryIndex);
             return true;
         }
 
@@ -166,7 +166,7 @@ public class Inventory : MonoBehaviour
         }
 
         Destroy(HeldObject.gameObject);
-        managerRefs.GameEventsManager.playerEvents.UpdateInventory(craftedInventory);
+        managerRefs.GameEventsManager.PlayerEvents.UpdateInventory(craftedInventory);
     }
 
     public void DropItem()
@@ -176,7 +176,7 @@ public class Inventory : MonoBehaviour
             RemoveItemData(HeldObject.CraftedData);
         }
         HeldObject = null;
-        managerRefs.GameEventsManager.playerEvents.UpdateInventory(craftedInventory);
+        managerRefs.GameEventsManager.PlayerEvents.UpdateInventory(craftedInventory);
     }
 
     public bool TryTakeItem(CraftedObject craftedObject)
@@ -191,7 +191,7 @@ public class Inventory : MonoBehaviour
                 HeldObject = craftedObject;
             }
 
-            managerRefs.GameEventsManager.playerEvents.UpdateInventory(craftedInventory);
+            managerRefs.GameEventsManager.PlayerEvents.UpdateInventory(craftedInventory);
             return true;
         }
 

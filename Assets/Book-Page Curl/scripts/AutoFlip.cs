@@ -27,6 +27,7 @@ public class AutoFlip : MonoBehaviour {
 
     private void OnDisable()
     {
+        isFlipping = false;
         ControledBook.interactable = true;
     }
 

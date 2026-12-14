@@ -1,5 +1,7 @@
 using Alchemy.Inspector;
 using Alchemy.Serialization;
+using OdinSerializer;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,6 +31,7 @@ public partial class SellManager : MonoBehaviour, IInitializableManager
     private int coinAmount;
     private bool hasUnlockedVariation;
     private Queue<ECraftedType> priceVariationLastTypes = new Queue<ECraftedType>();
+    private bool hasSaved;
 
     public class PriceVariation
     {
@@ -51,8 +54,18 @@ public partial class SellManager : MonoBehaviour, IInitializableManager
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.dayEvents.OnStartDay -= OnStartDay;
-        managerRefs.GameEventsManager.OnUnlockPriceVariation -= OnUnlockPriceVariation;
+        if (managerRefs.GameEventsManager != null)
+        {
+            managerRefs.GameEventsManager.DayEvents.OnStartDay -= OnStartDay;
+            managerRefs.GameEventsManager.OnUnlockPriceVariation -= OnUnlockPriceVariation;
+            managerRefs.GameEventsManager.SaveEvents.OnResetSave -= ResetValues;
+        }
+    }
+
+    private class SellSave
+    {
+        [OdinSerialize]
+        public int CoinAmount;
     }
 
     public void Register(ManagerRefs refs)
@@ -62,10 +75,13 @@ public partial class SellManager : MonoBehaviour, IInitializableManager
 
     public void Init(ManagerRefs refs)
     {
-        managerRefs.GameEventsManager.dayEvents.OnStartDay += OnStartDay;
+        managerRefs.GameEventsManager.DayEvents.OnStartDay += OnStartDay;
         managerRefs.GameEventsManager.OnUnlockPriceVariation += OnUnlockPriceVariation;
+        managerRefs.GameEventsManager.SaveEvents.OnResetSave += ResetValues;
 
         coinAmount = baseMoney;
+        LoadSell();
+
         ResetBasePrices();
     }
 
@@ -75,6 +91,41 @@ public partial class SellManager : MonoBehaviour, IInitializableManager
         EditorUtility.SetDirty(this);
     }
 #endif
+
+    #region SAVE
+
+    private void OnApplicationQuit()
+    {
+        SaveSell();
+    }
+
+    private void SaveSell()
+    {
+        if (hasSaved)
+            return;
+
+        hasSaved = true;
+        SellSave save = new SellSave();
+        save.CoinAmount = coinAmount;
+
+        managerRefs.SaveManager.Save<SellSave>("sell", save);
+    }
+
+    private void LoadSell()
+    {
+        SellSave craftingSave = managerRefs.SaveManager.Load<SellSave>("sell");
+        if (craftingSave != null)
+        {
+            coinAmount = craftingSave.CoinAmount;
+        }
+    }
+
+    private void ResetValues()
+    {
+        coinAmount = baseMoney;
+    }
+
+    #endregion
 
     private void OnUnlockPriceVariation()
     {

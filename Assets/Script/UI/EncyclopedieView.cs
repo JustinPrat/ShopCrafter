@@ -24,6 +24,9 @@ public class EncyclopedieView : UIView
 
     public override void Toggle(bool isOn)
     {
+        if (!isOn)
+            StopAllCoroutines();
+
         base.Toggle(isOn);
 
         if (isOn)

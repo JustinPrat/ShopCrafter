@@ -24,13 +24,13 @@ public abstract class QuestStepRuntime
         if (!isFinished)
         {
             isFinished = true;
-            managerRefs.GameEventsManager.questEvents.AdvanceQuest(questId);
+            managerRefs.GameEventsManager.QuestEvents.AdvanceQuest(questId);
         }
     }
 
     protected virtual void ChangeState(string newState, string newStatus)
     {
-        managerRefs.GameEventsManager.questEvents.QuestStepStateChange(
+        managerRefs.GameEventsManager.QuestEvents.QuestStepStateChange(
             questId, 
             stepIndex, 
             new QuestStepState(newState, newStatus)

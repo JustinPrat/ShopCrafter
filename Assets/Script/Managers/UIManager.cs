@@ -58,6 +58,12 @@ public class UIManager : MonoBehaviour, IInitializableManager
     private GameObject questViewPrefab;
 
     [SerializeField]
+    private GameObject globalInfoViewPrefab;
+
+    [SerializeField]
+    private GameObject pauseMenuViewPrefab;
+
+    [SerializeField]
     private Canvas canvas;
 
     [SerializeField]
@@ -79,6 +85,8 @@ public class UIManager : MonoBehaviour, IInitializableManager
     private ReputationBoardView reputationBoardViewInstance;
     private BlackBarsView blackBarsViewInstance;
     private QuestView questViewInstance;
+    private GlobalInfoView globalInfoViewInstance;
+    private PauseMenuView pauseMenuViewInstance;
 
     private List<UIView> focusList = new List<UIView>();
     public UIView CurrentFocus => focusList.Last();
@@ -89,10 +97,7 @@ public class UIManager : MonoBehaviour, IInitializableManager
     public void Register(ManagerRefs refs)
     {
         managerRefs.UIManager = this;
-    }
 
-    public void Init(ManagerRefs refs)
-    {
         craftingViewInstance = Instantiate(craftingViewPrefab, transform).GetComponent<CraftingView>();
         craftingViewInstance.gameObject.SetActive(false);
 
@@ -141,12 +146,22 @@ public class UIManager : MonoBehaviour, IInitializableManager
         questViewInstance = Instantiate(questViewPrefab, canvas.transform).GetComponent<QuestView>();
         questViewInstance.gameObject.SetActive(false);
 
-        dialogueViewInstance.transform.SetAsLastSibling();
+        globalInfoViewInstance = Instantiate(globalInfoViewPrefab, canvas.transform).GetComponent<GlobalInfoView>();
+        globalInfoViewInstance.gameObject.SetActive(false);
 
+        pauseMenuViewInstance = Instantiate(pauseMenuViewPrefab, canvas.transform).GetComponent<PauseMenuView>();
+        pauseMenuViewInstance.gameObject.SetActive(false);
+
+        dialogueViewInstance.transform.SetAsLastSibling();
+    }
+
+    public void Init(ManagerRefs refs)
+    {
         managerRefs.InputManager.Actions.UI.Submit.Disable();
         managerRefs.InputManager.Actions.UI.Cancel.Disable();
 
         managerRefs.InputManager.Actions.Player.MaterialInventory.performed += InventoryPerformed;
+        managerRefs.InputManager.Actions.Player.Pause.performed += PausePerformed;
     }
 
     public void HideUIVisualy()
@@ -191,12 +206,18 @@ public class UIManager : MonoBehaviour, IInitializableManager
         if (managerRefs.InputManager != null)
         {
             managerRefs.InputManager.Actions.Player.MaterialInventory.performed -= InventoryPerformed;
+            managerRefs.InputManager.Actions.Player.Pause.performed -= PausePerformed;
         }
     }
 
     private void InventoryPerformed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
     {
         ToggleMaterialInventoryView(!materialInventoryViewInstance.gameObject.activeInHierarchy);
+    }
+
+    private void PausePerformed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    {
+        TogglePauseMenuView(!pauseMenuViewInstance.gameObject.activeInHierarchy);
     }
 
     public void ToggleInventoryUI (bool isOn)
@@ -547,6 +568,28 @@ public class UIManager : MonoBehaviour, IInitializableManager
         {
             OnViewClosed?.Invoke(priceCheckViewInstance);
         }
+    }
+
+    public void ToggleGlobalInfoView(bool isOn)
+    {
+        ExecuteAfterOneFrame(() =>
+        {
+            globalInfoViewInstance.Toggle(isOn);
+        });
+    }
+
+    public void TogglePauseMenuView(bool isOn)
+    {
+        ExecuteAfterOneFrame(() =>
+        {
+            UpdateFocus(isOn, pauseMenuViewInstance);
+            pauseMenuViewInstance.Toggle(isOn);
+        });
+    }
+
+    public void UpdateDayDateTime(bool period, bool time, bool date)
+    {
+        globalInfoViewInstance.DayInfoUI.UpdateDayDateTime(period, time, date);
     }
 
     public void ExecuteAfterOneFrame(System.Action actionToExecute)

@@ -24,8 +24,8 @@ public class MoneyObjectiveData : ObjectiveData
 
         public override void OnStartObjective()
         {
-            data.Refs.GameEventsManager.milestoneEvents.MilestoneRequireMoney(data.ReputationMax);
-            data.Refs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave += OnMilestoneMoneyGave;
+            data.Refs.GameEventsManager.MilestoneEvents.MilestoneRequireMoney(data.ReputationMax);
+            data.Refs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyGave += OnMilestoneMoneyGave;
         }
 
         private void OnMilestoneMoneyGave(int obj)
@@ -34,14 +34,14 @@ public class MoneyObjectiveData : ObjectiveData
 
             if (ReputationGained >= data.ReputationMax)
             {
-                data.Refs.GameEventsManager.milestoneEvents.MilestoneMoneyRequireStop();
+                data.Refs.GameEventsManager.MilestoneEvents.MilestoneMoneyRequireStop();
             }
         }
 
         public override void OnStopObjective()
         {
-            data.Refs.GameEventsManager.milestoneEvents.MilestoneMoneyRequireStop();
-            data.Refs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave -= OnMilestoneMoneyGave;
+            data.Refs.GameEventsManager.MilestoneEvents.MilestoneMoneyRequireStop();
+            data.Refs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyGave -= OnMilestoneMoneyGave;
         }
     }
 }

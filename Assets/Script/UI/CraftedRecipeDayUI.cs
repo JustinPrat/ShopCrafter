@@ -8,10 +8,19 @@ public class CraftedRecipeDayUI : MonoBehaviour
     private TextMeshProUGUI recipeName;
 
     [SerializeField]
+    private TextMeshProUGUI recipeDescription;
+
+    [SerializeField]
     private Image recipeImage;
 
     [SerializeField]
     private GameObject newIndicator;
+
+    [SerializeField]
+    private Transform recipeTagAnchor;
+
+    [SerializeField]
+    private TagIconUI recipeTagPrefab;
 
     public void Setup(CraftedObjectData craftedObjectData)
     {
@@ -23,6 +32,9 @@ public class CraftedRecipeDayUI : MonoBehaviour
         recipeName.text = craftedObjectRecipe.CraftedName;
         recipeImage.sprite = craftedObjectRecipe.CraftedSprite;
 
+        if (recipeDescription != null)
+            recipeDescription.text = craftedObjectRecipe.CraftedDescription;
+
         if (isNew)
         {
             newIndicator.SetActive(true);
@@ -30,6 +42,20 @@ public class CraftedRecipeDayUI : MonoBehaviour
         else
         {
             newIndicator.SetActive(false);
+        }
+
+        if (recipeTagAnchor != null && recipeTagPrefab != null)
+        {
+            foreach (Transform child in recipeTagAnchor)
+            {
+                Destroy(child.gameObject);
+            }
+
+            foreach (TagValue tagValue in craftedObjectRecipe.RequiredTags)
+            {
+                TagIconUI tagIconUI = Instantiate(recipeTagPrefab, recipeTagAnchor);
+                tagIconUI.Setup(tagValue);
+            }
         }
     }
 

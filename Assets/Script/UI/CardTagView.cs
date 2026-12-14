@@ -44,10 +44,16 @@ public class CardTagView : UIView
     private TextMeshProUGUI currentPointBonus;
 
     [SerializeField]
-    private TextMeshProUGUI currentPointValue;
+    private Transform currentValuesTransform;
 
     [SerializeField]
-    private Transform currentValuesTransform;
+    private TextMeshProUGUI currentMaxPercentBonus;
+
+    [SerializeField]
+    private TextMeshProUGUI currentMaxPrice;
+
+    [SerializeField]
+    private TextMeshProUGUI currentMinPrice;
 
     [SerializeField]
     private float sliderDuration = 2f;
@@ -122,6 +128,12 @@ public class CardTagView : UIView
         }
 
         maxPointBonus.text = craftedObjectRecipe.TargetScore.ToString();
+        currentMaxPercentBonus.text = "+" + (craftedObjectRecipe.Rarity.MaxStatModifier.Value - 1) * 100 + "%";
+
+        ModifiableValue maxPrice = GetTemporaryPriceModified(craftedObjectRecipe.TargetScore);
+        currentMaxPrice.text = maxPrice.Value.ToString();
+        currentMinPrice.text = craftedObjectRecipe.BasePrice.ToString();
+
         ApplyPreSelectionTags();
     }
 
@@ -218,16 +230,21 @@ public class CardTagView : UIView
 
     private void DisplayBonus(float current)
     {
+        ModifiableValue priceModif = GetTemporaryPriceModified(current);
+        currentPointBonus.text = "+" + (priceModif.Value - priceModif.BaseValue).ToString();
+    }
+
+    private ModifiableValue GetTemporaryPriceModified(float value)
+    {
         StatModifier tmpModif = craftedObjectRecipe.Rarity.MaxStatModifier.Clone(craftedObjectRecipe.Rarity.MaxStatModifier);
-        tmpModif.Value *= 1 + (tmpModif.Value - 1) * Mathf.Min(current, 1);
+        tmpModif.Value *= 1 + (tmpModif.Value - 1) * Mathf.Min(value, 1);
 
         ModifiableValue priceModif = new ModifiableValue();
         int basePrice = craftedObjectData.GetPrice();
         priceModif.BaseValue = basePrice;
         priceModif.AddModifier(tmpModif);
 
-        currentPointBonus.text = "+" + (priceModif.Value - priceModif.BaseValue).ToString();
-        currentPointValue.text = (craftedObjectRecipe.TargetScore * current).ToString("F0");
+        return priceModif;
     }
 
     private void UpdateUIOrder()

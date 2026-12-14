@@ -30,6 +30,7 @@ public class SaveManager : MonoBehaviour, IInitializableManager
     private DeserializationContext deserializationContext;
 
     private string FullPath => Path.Combine(Application.persistentDataPath, "Saves", "save.json");
+    public bool HasSave => File.Exists(FullPath);
 
     public void LoadScene(int index)
     {
@@ -131,5 +132,16 @@ public class SaveManager : MonoBehaviour, IInitializableManager
         byte[] bytes = File.ReadAllBytes(FullPath);
         GameSave loadedData = SerializationUtility.DeserializeValue<GameSave>(bytes, OdinSerializer.DataFormat.JSON);
         saveData = loadedData.SaveData;
+    }
+
+    public void DeleteSave()
+    {
+        saveData.Clear();
+        managerRefs.GameEventsManager.SaveEvents.ResetSave();
+
+        if (!File.Exists(FullPath))
+            return;
+
+        File.Delete(FullPath);
     }
 }

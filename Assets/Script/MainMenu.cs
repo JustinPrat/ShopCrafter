@@ -1,4 +1,3 @@
-using System;
 using TriInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,7 +6,10 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField]
-    private AdvancedButton firstSelected;
+    private AdvancedButton continueGame;
+
+    [SerializeField]
+    private AdvancedButton startGame;
 
     [Scene, SerializeField]
     private string loadedScene;
@@ -18,7 +20,10 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         if (managerRefs.InputManager.IsGamepad)
-            EventSystem.current.SetSelectedGameObject(firstSelected.gameObject);
+            EventSystem.current.SetSelectedGameObject(managerRefs.SaveManager.HasSave ? continueGame.gameObject : startGame.gameObject);
+
+        if (!managerRefs.SaveManager.HasSave)
+            continueGame.gameObject.SetActive(false);
 
         managerRefs.InputManager.OnInputDeviceChanged += OnInputDeviceChanged;
     }
@@ -31,12 +36,18 @@ public class MainMenu : MonoBehaviour
     private void OnInputDeviceChanged()
     {
         if (managerRefs.InputManager.IsGamepad)
-            EventSystem.current.SetSelectedGameObject(firstSelected.gameObject);
+            EventSystem.current.SetSelectedGameObject(managerRefs.SaveManager.HasSave ? continueGame.gameObject : startGame.gameObject);
+    }
+
+    public void ContinueGame()
+    {
+        SceneManager.LoadScene(loadedScene);
     }
 
     public void StartGame()
     {
-        SceneManager.LoadScene(loadedScene);
+        managerRefs.SaveManager.DeleteSave();
+        ContinueGame();
     }
 
     public void QuitGame()

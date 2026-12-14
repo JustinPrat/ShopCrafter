@@ -42,6 +42,12 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
     {
         [OdinSerialize]
         public Dictionary<Item, int> ItemInventory = new Dictionary<Item, int>();
+
+        [OdinSerialize]
+        public List<CraftedObjectRecipe> CraftedRecipes = new List<CraftedObjectRecipe>();
+
+        [OdinSerialize]
+        public List<CraftedObjectRecipe> BlueprintRecipes = new List<CraftedObjectRecipe>();
     }
 
     public void Register(ManagerRefs refs)
@@ -51,7 +57,14 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
 
     public void Init(ManagerRefs refs)
     {
+        managerRefs.GameEventsManager.SaveEvents.OnResetSave += ResetValues;
         LoadInventory();
+    }
+
+    private void OnDestroy()
+    {
+        if (managerRefs.GameEventsManager != null)
+            managerRefs.GameEventsManager.SaveEvents.OnResetSave -= ResetValues;
     }
 
     #region SAVE
@@ -73,16 +86,30 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
             save.ItemInventory.Add(inventorySlot.Key, inventorySlot.Value);
         }
 
+        save.BlueprintRecipes = blueprintRecipes;
+        save.CraftedRecipes = craftedRecipes;
+
         managerRefs.SaveManager.Save<CraftingSave>("crafting", save);
     }
 
     private void LoadInventory()
     {
         CraftingSave craftingSave = managerRefs.SaveManager.Load<CraftingSave>("crafting");
-        if (craftingSave != null && craftingSave.ItemInventory.Count > 0)
+        if (craftingSave != null)
         {
-            itemInventory = new Dictionary<Item, int>(craftingSave.ItemInventory);
+            if (craftingSave.ItemInventory.Count > 0)
+                itemInventory = new Dictionary<Item, int>(craftingSave.ItemInventory);
+
+            blueprintRecipes = new List<CraftedObjectRecipe>(craftingSave.BlueprintRecipes);
+            craftedRecipes = new List<CraftedObjectRecipe>(craftingSave.CraftedRecipes);
         }
+    }
+
+    private void ResetValues()
+    {
+        itemInventory = new Dictionary<Item, int>();
+        blueprintRecipes = new List<CraftedObjectRecipe>();
+        craftedRecipes = new List<CraftedObjectRecipe>();
     }
 
     #endregion
@@ -232,7 +259,7 @@ public partial class CraftingManager : MonoBehaviour, IInitializableManager
         craftedObject.Init(craftedObjectData);
 
         numberItemCrafted++;
-        managerRefs.GameEventsManager.craftEvents.CraftItem(craftedObject.CraftedData);
+        managerRefs.GameEventsManager.CraftEvents.CraftItem(craftedObject.CraftedData);
 
         return craftedObject;
     }

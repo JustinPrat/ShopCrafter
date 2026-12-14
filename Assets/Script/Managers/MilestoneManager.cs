@@ -3,6 +3,7 @@ using MackySoft.Choice;
 using OdinSerializer;
 using System;
 using System.Collections.Generic;
+using TMPEffects.Parameters;
 using TNRD;
 using UnityEngine;
 public class MilestoneManager : MonoBehaviour, IInitializableManager
@@ -55,12 +56,14 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
 
     public void Init(ManagerRefs refs)
     {
+        managerRefs.GameEventsManager.SaveEvents.OnResetSave += ResetValues;
+
         currentMilestoneIndex = 0;
         currentMilestoneReputation = 0;
 
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave += OnMilestoneMoneyGave;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyGave += OnMilestoneMoneyGave;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
 
         LoadMilestone();
 
@@ -68,10 +71,10 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         currentMilestone.OnEnterMilestone(currentObjectiveBehaviors);
         RerollDailyTicket(currentMilestone);
 
-        managerRefs.GameEventsManager.milestoneEvents.OnGainReputation += OnGainReputation;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneSpecial += OnMilestoneSpecial;
-        managerRefs.GameEventsManager.milestoneEvents.OnValidateMilestone += TryValidateMilestone;
-        managerRefs.GameEventsManager.dayEvents.OnStartDay += OnStartDay;
+        managerRefs.GameEventsManager.MilestoneEvents.OnGainReputation += OnGainReputation;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneSpecial += OnMilestoneSpecial;
+        managerRefs.GameEventsManager.MilestoneEvents.OnValidateMilestone += TryValidateMilestone;
+        managerRefs.GameEventsManager.DayEvents.OnStartDay += OnStartDay;
     }
 
     #region SAVE
@@ -127,7 +130,17 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         }
 
         if (milestoneReady)
-            managerRefs.GameEventsManager.milestoneEvents.MilestoneReady();
+            managerRefs.GameEventsManager.MilestoneEvents.MilestoneReady();
+    }
+
+    private void ResetValues()
+    {
+        currentMilestoneIndex = 0;
+        currentMilestoneReputation = 0;
+        daySinceMilestone = 0;
+        alternativeSpaceIndex = 0;
+        milestoneReady = false;
+        moneyRequiredAmount = 0;
     }
 
     #endregion
@@ -136,13 +149,14 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
     {
         if (managerRefs.GameEventsManager != null)
         {
-            managerRefs.GameEventsManager.milestoneEvents.OnGainReputation -= OnGainReputation;
-            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneSpecial -= OnMilestoneSpecial;
-            managerRefs.GameEventsManager.milestoneEvents.OnValidateMilestone -= TryValidateMilestone;
-            managerRefs.GameEventsManager.dayEvents.OnStartDay -= OnStartDay;
-            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyGave -= OnMilestoneMoneyGave;
-            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop -= OnMilestoneMoneyRequireStop;
-            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired -= OnMilestoneMoneyRequired;
+            managerRefs.GameEventsManager.MilestoneEvents.OnGainReputation -= OnGainReputation;
+            managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneSpecial -= OnMilestoneSpecial;
+            managerRefs.GameEventsManager.MilestoneEvents.OnValidateMilestone -= TryValidateMilestone;
+            managerRefs.GameEventsManager.DayEvents.OnStartDay -= OnStartDay;
+            managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyGave -= OnMilestoneMoneyGave;
+            managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequireStop -= OnMilestoneMoneyRequireStop;
+            managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequired -= OnMilestoneMoneyRequired;
+            managerRefs.GameEventsManager.SaveEvents.OnResetSave -= ResetValues;
         }
     }
 
@@ -176,7 +190,7 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         currentMilestone.OnEnterMilestone(currentObjectiveBehaviors);
 
         RerollDailyTicket(currentMilestone);
-        managerRefs.GameEventsManager.milestoneEvents.ReachMilestone(currentMilestoneIndex);
+        managerRefs.GameEventsManager.MilestoneEvents.ReachMilestone(currentMilestoneIndex);
     }
 
     private void RerollDailyTicket(MilestoneData milestone)
@@ -217,7 +231,7 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
             milestoneDailyTickets.Add(newTicket);
         }
 
-        managerRefs.GameEventsManager.milestoneEvents.TicketReroll();
+        managerRefs.GameEventsManager.MilestoneEvents.TicketReroll();
     }
 
     private void OnGainReputation(int amount)
@@ -227,14 +241,14 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
         if (currentMilestoneReputation >= currentMilestone.ReputationRequired)
         {
             milestoneReady = true;
-            managerRefs.GameEventsManager.milestoneEvents.MilestoneReady();
+            managerRefs.GameEventsManager.MilestoneEvents.MilestoneReady();
         }
     }
 
     private void OnMilestoneSpecial()
     {
         milestoneReady = true;
-        managerRefs.GameEventsManager.milestoneEvents.MilestoneReady();
+        managerRefs.GameEventsManager.MilestoneEvents.MilestoneReady();
     }
 
     private void OnMilestoneMoneyRequired(int amount)
@@ -262,14 +276,14 @@ public class MilestoneManager : MonoBehaviour, IInitializableManager
     [Button]
     private void AddReputation(int amount)
     {
-        managerRefs.GameEventsManager.milestoneEvents.GainReputation(amount);
+        managerRefs.GameEventsManager.MilestoneEvents.GainReputation(amount);
     }
 
     [Button]
     private void SkipMilestone()
     {
-        managerRefs.GameEventsManager.milestoneEvents.GainReputation(currentMilestone.ReputationRequired);
-        managerRefs.GameEventsManager.milestoneEvents.ValidateMilestone();
+        managerRefs.GameEventsManager.MilestoneEvents.GainReputation(currentMilestone.ReputationRequired);
+        managerRefs.GameEventsManager.MilestoneEvents.ValidateMilestone();
     }
 #endif
 }

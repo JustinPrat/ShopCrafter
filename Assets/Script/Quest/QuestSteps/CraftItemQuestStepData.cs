@@ -26,7 +26,7 @@ public class CraftItemQuestStepRuntime : QuestStepRuntime
     public override void InitializeQuestStep(string questId, int stepIndex, string questStepState, ManagerRefs managerRefs, PNJBrain owner)
     {
         base.InitializeQuestStep(questId, stepIndex, questStepState, managerRefs, owner);
-        managerRefs.GameEventsManager.craftEvents.OnCraftedItem += OnCraftedItem;
+        managerRefs.GameEventsManager.CraftEvents.OnCraftedItem += OnCraftedItem;
     }
 
     private void OnCraftedItem(CraftedObjectData itemCrafted)
@@ -39,7 +39,7 @@ public class CraftItemQuestStepRuntime : QuestStepRuntime
 
     protected override void FinishQuestStep()
     {
-        managerRefs.GameEventsManager.craftEvents.OnCraftedItem -= OnCraftedItem;
+        managerRefs.GameEventsManager.CraftEvents.OnCraftedItem -= OnCraftedItem;
         base.FinishQuestStep();
     }
 

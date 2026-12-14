@@ -19,7 +19,7 @@ public class PlayerInsideZone : MonoBehaviour
         if (other.GetComponent<PlayerBrain>())
         {
             isInside = true;
-            managerRefs.GameEventsManager.playerEvents.PlayerZoneTrain(true);
+            managerRefs.GameEventsManager.PlayerEvents.PlayerZoneTrain(true);
 
             if (sequencerOUT != null)
                 sequencerOUT.StopSequence();
@@ -34,7 +34,7 @@ public class PlayerInsideZone : MonoBehaviour
         if (other.GetComponent<PlayerBrain>())
         {
             isInside = false;
-            managerRefs.GameEventsManager.playerEvents.PlayerZoneTrain(false);
+            managerRefs.GameEventsManager.PlayerEvents.PlayerZoneTrain(false);
 
             if (sequencerIN != null)
                 sequencerIN.StopSequence();

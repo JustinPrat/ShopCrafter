@@ -15,6 +15,7 @@ public class AdditiveStateLoader : MonoBehaviour
 
     private void Start()
     {
+        managerRefs.UIManager.ToggleGlobalInfoView(false);
         int index = debug ? debugIndex : managerRefs.MilestoneManager.AlternativeSpaceIndex;
         SceneManager.LoadSceneAsync(index, LoadSceneMode.Additive);
     }

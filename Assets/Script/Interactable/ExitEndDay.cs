@@ -16,8 +16,8 @@ public class ExitEndDay : BaseWorldInteract
 
     private void Start()
     {
-        managerRefs.GameEventsManager.dayEvents.OnEndDay += OnEndDay;
-        managerRefs.GameEventsManager.dayEvents.OnStartDay += OnStartDay;
+        managerRefs.GameEventsManager.DayEvents.OnEndDay += OnEndDay;
+        managerRefs.GameEventsManager.DayEvents.OnStartDay += OnStartDay;
     }
 
     private void Awake()
@@ -29,8 +29,8 @@ public class ExitEndDay : BaseWorldInteract
     {
         if (managerRefs.GameEventsManager != null)
         {
-            managerRefs.GameEventsManager.dayEvents.OnEndDay -= OnEndDay;
-            managerRefs.GameEventsManager.dayEvents.OnStartDay -= OnStartDay;
+            managerRefs.GameEventsManager.DayEvents.OnEndDay -= OnEndDay;
+            managerRefs.GameEventsManager.DayEvents.OnStartDay -= OnStartDay;
         }
 
         base.OnDestroy();

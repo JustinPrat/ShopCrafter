@@ -8,7 +8,7 @@ public class StartDayToggle : ToggleActivation
     protected override void Start()
     {
         base.Start();
-        managerRefs.GameEventsManager.dayEvents.OnEndDay += OnEndDay;
+        managerRefs.GameEventsManager.DayEvents.OnEndDay += OnEndDay;
     }
 
     protected override void OnDestroy()
@@ -16,7 +16,7 @@ public class StartDayToggle : ToggleActivation
         base.OnDestroy();
 
         if (managerRefs.GameEventsManager != null)
-            managerRefs.GameEventsManager.dayEvents.OnEndDay -= OnEndDay;
+            managerRefs.GameEventsManager.DayEvents.OnEndDay -= OnEndDay;
     }
 
     private void OnEndDay()

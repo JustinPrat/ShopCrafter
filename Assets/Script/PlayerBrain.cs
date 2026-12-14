@@ -45,12 +45,12 @@ public class PlayerBrain : MonoBehaviour
     private void Start()
     {
         managerRefs.PlayerManager.SetPlayer(this);
-        managerRefs.GameEventsManager.playerEvents.OnPlayerGetRewardFeedback += OnPlayerGetRewardFeedback;
+        managerRefs.GameEventsManager.PlayerEvents.OnPlayerGetRewardFeedback += OnPlayerGetRewardFeedback;
     }
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.playerEvents.OnPlayerGetRewardFeedback -= OnPlayerGetRewardFeedback;
+        managerRefs.GameEventsManager.PlayerEvents.OnPlayerGetRewardFeedback -= OnPlayerGetRewardFeedback;
     }
 
     private void OnPlayerGetRewardFeedback()

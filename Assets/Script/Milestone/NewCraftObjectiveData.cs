@@ -26,7 +26,7 @@ public class NewCraftObjectiveData : ObjectiveData
 
         public override void OnStartObjective()
         {
-            data.Refs.GameEventsManager.craftEvents.OnCraftedItem += OnCraftedItem;
+            data.Refs.GameEventsManager.CraftEvents.OnCraftedItem += OnCraftedItem;
         }
 
         private void OnCraftedItem(CraftedObjectData craftedObjectData)
@@ -39,7 +39,7 @@ public class NewCraftObjectiveData : ObjectiveData
 
         public override void OnStopObjective()
         {
-            data.Refs.GameEventsManager.craftEvents.OnCraftedItem -= OnCraftedItem;
+            data.Refs.GameEventsManager.CraftEvents.OnCraftedItem -= OnCraftedItem;
         }
     }
 }

@@ -29,9 +29,9 @@ public class GameMetaDataManager : MonoBehaviour, IInitializableManager
     public void Init(ManagerRefs refs)
     {
         managerRefs.GameEventsManager.OnMoneyGained += OnMoneyGained;
-        managerRefs.GameEventsManager.dayEvents.OnStartDay += OnStartDay;
-        managerRefs.GameEventsManager.craftEvents.OnCraftedItem += OnCraftedItem;
-        managerRefs.GameEventsManager.playerEvents.OnPlayerZoneTrain += OnPlayerZoneTrain;
+        managerRefs.GameEventsManager.DayEvents.OnStartDay += OnStartDay;
+        managerRefs.GameEventsManager.CraftEvents.OnCraftedItem += OnCraftedItem;
+        managerRefs.GameEventsManager.PlayerEvents.OnPlayerZoneTrain += OnPlayerZoneTrain;
     }
 
     private void OnPlayerZoneTrain(bool isInside)
@@ -44,9 +44,9 @@ public class GameMetaDataManager : MonoBehaviour, IInitializableManager
         if (managerRefs.GameEventsManager != null)
         {
             managerRefs.GameEventsManager.OnMoneyGained -= OnMoneyGained;
-            managerRefs.GameEventsManager.dayEvents.OnStartDay -= OnStartDay;
-            managerRefs.GameEventsManager.craftEvents.OnCraftedItem -= OnCraftedItem;
-            managerRefs.GameEventsManager.playerEvents.OnPlayerZoneTrain -= OnPlayerZoneTrain;
+            managerRefs.GameEventsManager.DayEvents.OnStartDay -= OnStartDay;
+            managerRefs.GameEventsManager.CraftEvents.OnCraftedItem -= OnCraftedItem;
+            managerRefs.GameEventsManager.PlayerEvents.OnPlayerZoneTrain -= OnPlayerZoneTrain;
         }
     }
 

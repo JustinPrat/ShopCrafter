@@ -11,8 +11,8 @@ public class ReputationBoardInteract : WorldViewInteract<ReputationBoardView>
 
     private void Start()
     {
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReady += OnMilestoneReady;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReached += OnMilestoneReached;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReady += OnMilestoneReady;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReached += OnMilestoneReached;
     }
 
     private void OnMilestoneReached(int obj)
@@ -33,8 +33,8 @@ public class ReputationBoardInteract : WorldViewInteract<ReputationBoardView>
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReady -= OnMilestoneReady;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReached -= OnMilestoneReached;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReady -= OnMilestoneReady;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReached -= OnMilestoneReached;
     }
 
     public override void StartInteract(PlayerBrain playerBrain)

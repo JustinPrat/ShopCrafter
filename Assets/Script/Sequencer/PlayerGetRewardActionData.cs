@@ -27,7 +27,7 @@ namespace Sequencer.Actions
 
             public override IEnumerator Execute()
             {
-                data.ManagerRefs.GameEventsManager.playerEvents.PlayerGetRewardFeedback();
+                data.ManagerRefs.GameEventsManager.PlayerEvents.PlayerGetRewardFeedback();
                 yield return null;
             }
 

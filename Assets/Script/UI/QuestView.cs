@@ -24,8 +24,8 @@ public class QuestView : UIView
 
     private void Start()
     {
-        managerRefs.GameEventsManager.questEvents.OnQuestStateChange += OnQuestStateChange;
-        managerRefs.GameEventsManager.questEvents.OnQuestStepComplete += OnQuestStepComplete;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStateChange += OnQuestStateChange;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStepComplete += OnQuestStepComplete;
         managerRefs.InputManager.Actions.Player.Quest.started += OnQuestInputStarted;
 
         moveOutQuest.StartSequence();
@@ -51,8 +51,8 @@ public class QuestView : UIView
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.questEvents.OnQuestStateChange -= OnQuestStateChange;
-        managerRefs.GameEventsManager.questEvents.OnQuestStepComplete -= OnQuestStepComplete;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStateChange -= OnQuestStateChange;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStepComplete -= OnQuestStepComplete;
         managerRefs.InputManager.Actions.Player.Quest.started -= OnQuestInputStarted;
     }
 

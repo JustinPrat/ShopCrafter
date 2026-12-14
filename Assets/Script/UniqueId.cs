@@ -1,67 +1,83 @@
-using Alchemy.Inspector;
 using System;
-using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+#endif
 
+[ExecuteAlways]
 public class UniqueId : MonoBehaviour
 {
-    [SerializeField, HideInInspector]
-    private string id;
-
-    [ShowInInspector]
+    [SerializeField] private string id;
     public string Id => id;
 
-    [SerializeField, HideInInspector]
-    private string unityObjectId;
-
 #if UNITY_EDITOR
+    private static readonly Dictionary<string, UniqueId> sceneIds = new Dictionary<string, UniqueId>();
+
+    private void Awake()
+    {
+        if (!Application.isPlaying)
+            EnsureUniqueId();
+    }
+
     private void OnValidate()
     {
-        if (Application.isPlaying || EditorApplication.isCompiling || EditorApplication.isUpdating)
-            return;
+        if (!Application.isPlaying)
+            EnsureUniqueId();
+    }
 
-        if (!gameObject.scene.IsValid() ||
-            UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage() != null ||
-            PrefabUtility.IsPartOfPrefabAsset(this))
+    [ContextMenu("Regenerate ID")]
+    private void ForceRegenerateId()
+    {
+        Undo.RecordObject(this, "Regenerate Unique ID");
+        id = Guid.NewGuid().ToString("N");
+        EditorUtility.SetDirty(this);
+        if (!string.IsNullOrEmpty(gameObject.scene.path))
+            EditorSceneManager.MarkSceneDirty(gameObject.scene);
+    }
+
+    private void EnsureUniqueId()
+    {
+        if (PrefabUtility.IsPartOfPrefabAsset(this) || string.IsNullOrEmpty(gameObject.scene.path))
         {
-            if (!string.IsNullOrEmpty(id) || !string.IsNullOrEmpty(unityObjectId))
+            if (!string.IsNullOrEmpty(id))
             {
                 id = string.Empty;
-                unityObjectId = string.Empty;
-                SaveChanges();
+                EditorUtility.SetDirty(this);
             }
             return;
         }
 
-        GlobalObjectId globalId = GlobalObjectId.GetGlobalObjectIdSlow(this);
-        if (globalId.identifierType == 0)
-            return;
-
-        string currentUnityId = globalId.ToString();
-
-        if (string.IsNullOrEmpty(id) || unityObjectId != currentUnityId)
+        if (string.IsNullOrEmpty(id) || IsIdAlreadyUsed())
         {
-            id = Guid.NewGuid().ToString();
-            unityObjectId = currentUnityId;
-            SaveChanges();
+            id = Guid.NewGuid().ToString("N");
+            EditorUtility.SetDirty(this);
+            EditorSceneManager.MarkSceneDirty(gameObject.scene);
         }
+
+        sceneIds[id] = this;
     }
 
-    private void SaveChanges()
+    private bool IsIdAlreadyUsed()
     {
-        EditorUtility.SetDirty(this);
-        if (PrefabUtility.IsPartOfPrefabInstance(this))
+        if (sceneIds.TryGetValue(id, out UniqueId existing) && existing != null && existing != this)
+            return true;
+
+        UniqueId[] all = FindObjectsByType<UniqueId>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (UniqueId other in all)
         {
-            PrefabUtility.RecordPrefabInstancePropertyModifications(this);
+            if (other != this && other.id == id)
+                return true;
         }
+
+        return false;
     }
 
-    [ContextMenu("Force Regenerate ID")]
-    private void ForceRegenerateId()
+    private void OnDestroy()
     {
-        id = Guid.NewGuid().ToString();
-        unityObjectId = GlobalObjectId.GetGlobalObjectIdSlow(this).ToString();
-        SaveChanges();
+        if (!string.IsNullOrEmpty(id) && sceneIds.TryGetValue(id, out UniqueId existing) && existing == this)
+            sceneIds.Remove(id);
     }
 #endif
 }

@@ -109,8 +109,8 @@ public class PNJBrain : WorldViewInteract<DialogueView>
         if (pnjOutside != null)
             pnjOutside.Value.Event -= OnPNJOutside;
 
-        managerRefs.GameEventsManager.questEvents.OnFinishQuest -= OnFinishQuest;
-        managerRefs.GameEventsManager.dayEvents.OnNearEndDay -= ForceDayEnd;
+        managerRefs.GameEventsManager.QuestEvents.OnFinishQuest -= OnFinishQuest;
+        managerRefs.GameEventsManager.DayEvents.OnNearEndDay -= ForceDayEnd;
 
         base.OnDestroy();
     }
@@ -159,9 +159,9 @@ public class PNJBrain : WorldViewInteract<DialogueView>
         Agent.SetVariableValue<Vector3>(ShopPosVariable, shopPos);
         Agent.SetVariableValue<float>(ShopDurationVariable, PNJRuntime.ShopStayDuration);
 
-        managerRefs.GameEventsManager.questEvents.OnFinishQuest += OnFinishQuest;
-        managerRefs.GameEventsManager.questEvents.OnQuestStateChange += OnQuestStateChange;
-        managerRefs.GameEventsManager.dayEvents.OnNearEndDay += ForceDayEnd;
+        managerRefs.GameEventsManager.QuestEvents.OnFinishQuest += OnFinishQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStateChange += OnQuestStateChange;
+        managerRefs.GameEventsManager.DayEvents.OnNearEndDay += ForceDayEnd;
     }
 
     private void ForceDayEnd() 
@@ -338,7 +338,7 @@ public class PNJBrain : WorldViewInteract<DialogueView>
 
         if (TryGetRedeemQuest(out Quest data) && data.Info.FinishedDialogueData != null)
         {
-            ManagerRefs.GameEventsManager.questEvents.FinishQuest(data.Info.ID);
+            ManagerRefs.GameEventsManager.QuestEvents.FinishQuest(data.Info.ID);
             ManagerRefs.DialogueManager.StartDialogue(data.Info.FinishedDialogueData, this);
 
             if (data.Info.ReplaceDialogueData != null)

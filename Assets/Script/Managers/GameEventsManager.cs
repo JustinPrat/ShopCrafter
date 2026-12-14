@@ -8,11 +8,12 @@ public class GameEventsManager : MonoBehaviour, IInitializableManager
 
     #region Events
 
-    public QuestEvents questEvents;
-    public PlayerEvents playerEvents;
-    public DayEvents dayEvents;
-    public CraftEvents craftEvents;
-    public MilestoneEvents milestoneEvents;
+    public QuestEvents QuestEvents;
+    public PlayerEvents PlayerEvents;
+    public DayEvents DayEvents;
+    public CraftEvents CraftEvents;
+    public MilestoneEvents MilestoneEvents;
+    public SaveEvents SaveEvents;
 
     public Action<int> OnMoneyGained;
     public Action<int> OnMoneyUpdated;
@@ -30,11 +31,12 @@ public class GameEventsManager : MonoBehaviour, IInitializableManager
     {
         managerRefs.GameEventsManager = this;
 
-        questEvents = new QuestEvents();
-        playerEvents = new PlayerEvents();
-        dayEvents = new DayEvents();
-        craftEvents = new CraftEvents();
-        milestoneEvents = new MilestoneEvents();
+        QuestEvents = new QuestEvents();
+        PlayerEvents = new PlayerEvents();
+        DayEvents = new DayEvents();
+        CraftEvents = new CraftEvents();
+        MilestoneEvents = new MilestoneEvents();
+        SaveEvents = new SaveEvents();
     }
 
     public void Init(ManagerRefs refs)

@@ -15,14 +15,14 @@ public class InventoryView : UIView
 
     private void Start()
     {
-        managerRefs.GameEventsManager.playerEvents.OnUpdateCraftedInventory += OnUpdateCraftedInventory;
-        managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexChange += OnSelectedInventoryIndexChange;
+        managerRefs.GameEventsManager.PlayerEvents.OnUpdateCraftedInventory += OnUpdateCraftedInventory;
+        managerRefs.GameEventsManager.PlayerEvents.OnSelectedInventoryIndexChange += OnSelectedInventoryIndexChange;
     }
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.playerEvents.OnUpdateCraftedInventory -= OnUpdateCraftedInventory;
-        managerRefs.GameEventsManager.playerEvents.OnSelectedInventoryIndexChange -= OnSelectedInventoryIndexChange;
+        managerRefs.GameEventsManager.PlayerEvents.OnUpdateCraftedInventory -= OnUpdateCraftedInventory;
+        managerRefs.GameEventsManager.PlayerEvents.OnSelectedInventoryIndexChange -= OnSelectedInventoryIndexChange;
     }
 
     public void Setup(int index, Dictionary<int, CraftedObjectData> craftedInventory)
@@ -71,7 +71,7 @@ public class InventoryView : UIView
         int index = inventorySlots.FindIndex(slot => slot == button.GetComponent<InventorySlotUI>());
         if (index >= 0)
         {
-            managerRefs.GameEventsManager.playerEvents.SelectedInventoryIndexClick(index);
+            managerRefs.GameEventsManager.PlayerEvents.SelectedInventoryIndexClick(index);
         }
     }
 }

@@ -479,7 +479,7 @@ public class GameFlowDebugWindow : EditorWindow
             EditorGUILayout.HelpBox("Ce milestone dépend d'un événement spécial (IsSpecialCharacter).", MessageType.Info);
             if (GUILayout.Button("Déclencher Milestone Special (Ready)", GUILayout.Height(26)))
             {
-                cachedManagerRefs?.GameEventsManager?.milestoneEvents.MilestoneUpgrade();
+                cachedManagerRefs?.GameEventsManager?.MilestoneEvents.MilestoneUpgrade();
             }
         }
         else
@@ -488,14 +488,14 @@ public class GameFlowDebugWindow : EditorWindow
             repToAdd = EditorGUILayout.IntField("Réputation", repToAdd);
             if (GUILayout.Button($"+{repToAdd} Rep", GUILayout.Width(95)))
             {
-                cachedManagerRefs?.GameEventsManager?.milestoneEvents.GainReputation(repToAdd);
+                cachedManagerRefs?.GameEventsManager?.MilestoneEvents.GainReputation(repToAdd);
             }
             EditorGUILayout.EndHorizontal();
 
             if (GUILayout.Button("Remplir Réputation (Ready)", GUILayout.Height(24)) && currentData != null)
             {
                 int missing = Mathf.Max(0, currentData.ReputationRequired - currentRep);
-                cachedManagerRefs?.GameEventsManager?.milestoneEvents.GainReputation(missing);
+                cachedManagerRefs?.GameEventsManager?.MilestoneEvents.GainReputation(missing);
             }
         }
 
@@ -506,11 +506,11 @@ public class GameFlowDebugWindow : EditorWindow
             if (currentData != null && !isReady && cachedManagerRefs?.GameEventsManager != null)
             {
                 if (currentData.IsSpecialCharacter)
-                    cachedManagerRefs.GameEventsManager.milestoneEvents.MilestoneUpgrade();
+                    cachedManagerRefs.GameEventsManager.MilestoneEvents.MilestoneUpgrade();
                 else
-                    cachedManagerRefs.GameEventsManager.milestoneEvents.GainReputation(Mathf.Max(0, currentData.ReputationRequired - currentRep));
+                    cachedManagerRefs.GameEventsManager.MilestoneEvents.GainReputation(Mathf.Max(0, currentData.ReputationRequired - currentRep));
             }
-            cachedManagerRefs?.GameEventsManager?.milestoneEvents.ValidateMilestone();
+            cachedManagerRefs?.GameEventsManager?.MilestoneEvents.ValidateMilestone();
         }
         GUI.backgroundColor = Color.white;
 
@@ -634,7 +634,7 @@ public class GameFlowDebugWindow : EditorWindow
 
         nextMilestone.OnEnterMilestone(behaviors);
         InvokePrivateMethod(cachedMilestoneManager, "RerollDailyTicket", nextMilestone);
-        cachedManagerRefs?.GameEventsManager?.milestoneEvents.ReachMilestone(targetIndex);
+        cachedManagerRefs?.GameEventsManager?.MilestoneEvents.ReachMilestone(targetIndex);
     }
 
     private void DrawQuestsTab()
@@ -727,16 +727,16 @@ public class GameFlowDebugWindow : EditorWindow
 
         EditorGUILayout.BeginHorizontal();
         if (quest.State == QuestState.NOT_RECEIVED && GUILayout.Button("Démarrer", GUILayout.Height(22)))
-            cachedManagerRefs?.GameEventsManager?.questEvents.StartQuest(quest.Info.ID, null);
+            cachedManagerRefs?.GameEventsManager?.QuestEvents.StartQuest(quest.Info.ID, null);
 
         if (quest.State == QuestState.IN_PROGRESS && GUILayout.Button("Étape suivante", GUILayout.Height(22)))
-            cachedManagerRefs?.GameEventsManager?.questEvents.AdvanceQuest(quest.Info.ID);
+            cachedManagerRefs?.GameEventsManager?.QuestEvents.AdvanceQuest(quest.Info.ID);
 
         if (quest.State == QuestState.IN_PROGRESS || quest.State == QuestState.CAN_FINISH)
         {
             GUI.backgroundColor = new Color(0.45f, 0.85f, 0.55f);
             if (GUILayout.Button("Terminer & Récompenses", GUILayout.Height(22)))
-                cachedManagerRefs?.GameEventsManager?.questEvents.FinishQuest(quest.Info.ID);
+                cachedManagerRefs?.GameEventsManager?.QuestEvents.FinishQuest(quest.Info.ID);
             GUI.backgroundColor = Color.white;
         }
 

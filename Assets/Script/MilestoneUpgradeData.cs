@@ -15,6 +15,6 @@ public class MilestoneUpgradeData : IRewardable
 
     public void GetReward(ManagerRefs managerRefs, GameObject giver = null)
     {
-        managerRefs.GameEventsManager.milestoneEvents.MilestoneUpgrade();
+        managerRefs.GameEventsManager.MilestoneEvents.MilestoneUpgrade();
     }
 }

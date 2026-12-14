@@ -31,7 +31,7 @@ public abstract class ObjectiveBehavior
         }
 
         ReputationGained += amount;
-        Data.Refs.GameEventsManager.milestoneEvents.GainReputation(amount);
+        Data.Refs.GameEventsManager.MilestoneEvents.GainReputation(amount);
         OnReputationUpdate?.Invoke(this);
     }
 

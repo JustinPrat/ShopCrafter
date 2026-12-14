@@ -45,10 +45,10 @@ public partial class QuestManager : MonoBehaviour, IInitializableManager
     {
         questMap = CreateQuestMap();
 
-        managerRefs.GameEventsManager.questEvents.OnStartQuest += StartQuest;
-        managerRefs.GameEventsManager.questEvents.OnAdvanceQuest += AdvanceQuest;
-        managerRefs.GameEventsManager.questEvents.OnFinishQuest += FinishQuest;
-        managerRefs.GameEventsManager.questEvents.OnQuestStepStateChange += QuestStepStateChange;
+        managerRefs.GameEventsManager.QuestEvents.OnStartQuest += StartQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnAdvanceQuest += AdvanceQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnFinishQuest += FinishQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStepStateChange += QuestStepStateChange;
 
         foreach (Quest quest in questMap.Values)
         {
@@ -58,7 +58,7 @@ public partial class QuestManager : MonoBehaviour, IInitializableManager
                 quest.InstantiateCurrentQuestStep();
             }
             // broadcast the initial state of all quests on startup
-            managerRefs.GameEventsManager.questEvents.QuestStateChange(quest);
+            managerRefs.GameEventsManager.QuestEvents.QuestStateChange(quest);
         }
 
         managerRefs.UIManager.ToggleQuestView(true);
@@ -66,16 +66,16 @@ public partial class QuestManager : MonoBehaviour, IInitializableManager
 
     private void OnDestroy()
     {
-        managerRefs.GameEventsManager.questEvents.OnStartQuest -= StartQuest;
-        managerRefs.GameEventsManager.questEvents.OnAdvanceQuest -= AdvanceQuest;
-        managerRefs.GameEventsManager.questEvents.OnFinishQuest -= FinishQuest;
-        managerRefs.GameEventsManager.questEvents.OnQuestStepStateChange -= QuestStepStateChange;
+        managerRefs.GameEventsManager.QuestEvents.OnStartQuest -= StartQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnAdvanceQuest -= AdvanceQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnFinishQuest -= FinishQuest;
+        managerRefs.GameEventsManager.QuestEvents.OnQuestStepStateChange -= QuestStepStateChange;
     }
     private void ChangeQuestState(string id, QuestState state)
     {
         Quest quest = GetQuestById(id);
         quest.State = state;
-        managerRefs.GameEventsManager.questEvents.QuestStateChange(quest);
+        managerRefs.GameEventsManager.QuestEvents.QuestStateChange(quest);
     }
 
     private void StartQuest(string id, PNJBrain owner) 
@@ -94,7 +94,7 @@ public partial class QuestManager : MonoBehaviour, IInitializableManager
         if (quest.CurrentStepExists())
         {
             quest.InstantiateCurrentQuestStep();
-            managerRefs.GameEventsManager.questEvents.QuestStepComplete(quest);
+            managerRefs.GameEventsManager.QuestEvents.QuestStepComplete(quest);
         }
         else
         {

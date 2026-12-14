@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Movement3D : MonoBehaviour
 {
-    [SerializeField] 
+    [SerializeField]
     private ControllerData controllerData;
 
     [SerializeField]
@@ -18,12 +18,15 @@ public class Movement3D : MonoBehaviour
     [SerializeField]
     private float radiusOffset = 0.1f;
 
+    private const float MinWalkableNormalY = 0.45f;
+
     private float heightOffset;
-    private float colliderRadius;
+    private float bodyRadius;
+    private bool isCapsule;
     private float currentGroundY;
+    private Vector3 currentGroundNormal = Vector3.up;
     private Vector2 lastInput;
     private Rigidbody rigidBody;
-    Vector3 rayOffset;
 
 #if UNITY_EDITOR
     private Vector3 groundHitPos;
@@ -35,10 +38,20 @@ public class Movement3D : MonoBehaviour
         managerRefs.InputManager.Actions.Player.Move.performed += OnMovePerformed;
         managerRefs.InputManager.Actions.Player.Move.canceled += OnMoveCanceled;
         rigidBody = GetComponent<Rigidbody>();
+        rigidBody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
-        heightOffset = physicCollider.bounds.size.y / 2;
-        colliderRadius = (physicCollider.bounds.size.x / 2) + radiusOffset;
-        rayOffset = Vector3.up * (heightOffset + 0.5f);
+        if (physicCollider is CapsuleCollider capsule)
+        {
+            isCapsule = true;
+            heightOffset = (capsule.height * 0.5f) * Mathf.Abs(transform.lossyScale.y);
+            bodyRadius = capsule.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
+        }
+        else
+        {
+            isCapsule = false;
+            heightOffset = physicCollider.bounds.extents.y;
+            bodyRadius = Mathf.Max(physicCollider.bounds.extents.x, physicCollider.bounds.extents.z);
+        }
     }
 
     private void OnDestroy()
@@ -49,7 +62,7 @@ public class Movement3D : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector3 moveInput = new Vector3(lastInput.x, 0, lastInput.y);
+        Vector3 moveInput = new Vector3(lastInput.x, 0f, lastInput.y);
 
         if (moveInput.sqrMagnitude < 0.01f)
         {
@@ -58,15 +71,11 @@ public class Movement3D : MonoBehaviour
         }
 
         Vector3 flatMoveDir = moveInput.normalized;
-        Vector3 targetVelocity = Vector3.zero;
-        Vector3 moveDir = moveInput;
+        AdaptDirectionToGroundNormal();
 
-        AdaptDirectionToGroundNormal(ref moveDir, moveInput);
-        TryProcessMovement(ref targetVelocity, moveDir, flatMoveDir, out bool isFullMovementValid);
-
-        if (!isFullMovementValid)
+        if (!TryEvaluateStep(flatMoveDir, controllerData.WalkSpeed, out Vector3 targetVelocity, out Vector3 wallNormal))
         {
-            ProcessSliding(ref targetVelocity, moveDir, flatMoveDir);
+            ProcessSliding(flatMoveDir, wallNormal, out targetVelocity);
         }
 
         rigidBody.linearVelocity = targetVelocity;
@@ -74,110 +83,199 @@ public class Movement3D : MonoBehaviour
 
     public void SetPosition(Vector3 position)
     {
-        if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 4f, controllerData.GroundLayer))
+        Vector3 rayOrigin = position + Vector3.up * 2f;
+        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 10f, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
         {
             rigidBody.MovePosition(hit.point + Vector3.up * heightOffset);
         }
     }
 
-    private void AdaptDirectionToGroundNormal(ref Vector3 moveDir, Vector3 moveInput)
+    private void AdaptDirectionToGroundNormal()
     {
         currentGroundY = rigidBody.position.y - heightOffset;
-        if (Physics.Raycast(rigidBody.position + rayOffset, Vector3.down, out RaycastHit currentHit, 3f, controllerData.GroundLayer))
+        currentGroundNormal = Vector3.up;
+
+        Vector3 rayOrigin = rigidBody.position + Vector3.up * (heightOffset * 0.5f);
+        float rayDistance = heightOffset * 1.5f + 1.5f;
+
+        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit currentHit, rayDistance, controllerData.GroundLayer, QueryTriggerInteraction.Ignore) ||
+            Physics.SphereCast(rayOrigin, bodyRadius * 0.75f, Vector3.down, out currentHit, rayDistance, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
         {
 #if UNITY_EDITOR
             groundHitPos = currentHit.point;
 #endif
-            moveDir = Vector3.ProjectOnPlane(moveInput, currentHit.normal).normalized;
             currentGroundY = currentHit.point.y;
+            currentGroundNormal = currentHit.normal;
         }
     }
 
-    private void TryProcessMovement(ref Vector3 targetVelocity, Vector3 slopedDir, Vector3 flatDir, out bool isFullMovementValid)
+    private void ProcessSliding(Vector3 flatMoveDir, Vector3 wallNormal, out Vector3 targetVelocity)
     {
-        Vector3 currentDirectionHitPoint = ProcessMovementDirection(flatDir, out isFullMovementValid);
+        targetVelocity = Vector3.zero;
 
-        if (isFullMovementValid)
+        if (wallNormal.sqrMagnitude > 0.001f)
         {
-#if UNITY_EDITOR
-            nextHitPos = currentDirectionHitPoint;
-#endif
-            targetVelocity = slopedDir * controllerData.WalkSpeed;
-            targetVelocity.y = (currentDirectionHitPoint.y + heightOffset - rigidBody.position.y) / Time.fixedDeltaTime;
-        }
-    }
-
-    private void ProcessSliding(ref Vector3 targetVelocity, Vector3 slopedDir, Vector3 flatDir)
-    {
-        Vector3[] flatSlideDirs = { new Vector3(flatDir.x, 0, 0), new Vector3(0, 0, flatDir.z) };
-        Vector3[] slopedSlideDirs = { new Vector3(slopedDir.x, 0, 0), new Vector3(0, 0, slopedDir.z) };
-
-        bool setY = false;
-        Vector3 maxHitPoint = rigidBody.position - (Vector3.up * 10f);
-        Vector3 finalSlideVelocity = Vector3.zero;
-
-        for (int i = 0; i < 2; i++)
-        {
-            if (flatSlideDirs[i].sqrMagnitude < 0.001f) continue;
-
-            Vector3 currentDirectionHitPoint = ProcessMovementDirection(flatSlideDirs[i], out bool validDirection);
-
-            if (validDirection)
+            Vector3 slideVector = Vector3.ProjectOnPlane(flatMoveDir, wallNormal);
+            if (slideVector.sqrMagnitude > 0.001f)
             {
-                finalSlideVelocity += slopedSlideDirs[i] * controllerData.WalkSpeed;
-
-                if (!setY || currentDirectionHitPoint.y > maxHitPoint.y)
+                float slideSpeed = controllerData.WalkSpeed * slideVector.magnitude;
+                if (TryEvaluateStep(slideVector.normalized, slideSpeed, out targetVelocity, out _))
                 {
-                    setY = true;
-                    maxHitPoint = currentDirectionHitPoint;
+                    return;
                 }
             }
         }
 
-        if (setY)
+        Vector3 primaryAxis = Mathf.Abs(flatMoveDir.x) >= Mathf.Abs(flatMoveDir.z)
+            ? new Vector3(flatMoveDir.x, 0f, 0f)
+            : new Vector3(0f, 0f, flatMoveDir.z);
+
+        Vector3 secondaryAxis = Mathf.Abs(flatMoveDir.x) >= Mathf.Abs(flatMoveDir.z)
+            ? new Vector3(0f, 0f, flatMoveDir.z)
+            : new Vector3(flatMoveDir.x, 0f, 0f);
+
+        if (primaryAxis.sqrMagnitude > 0.001f &&
+            TryEvaluateStep(primaryAxis.normalized, controllerData.WalkSpeed * primaryAxis.magnitude, out targetVelocity, out _))
         {
-#if UNITY_EDITOR
-            nextHitPos = maxHitPoint;
-#endif
-            targetVelocity = finalSlideVelocity;
-            targetVelocity.y = (maxHitPoint.y + heightOffset - rigidBody.position.y) / Time.fixedDeltaTime;
+            return;
+        }
+
+        if (secondaryAxis.sqrMagnitude > 0.001f)
+        {
+            TryEvaluateStep(secondaryAxis.normalized, controllerData.WalkSpeed * secondaryAxis.magnitude, out targetVelocity, out _);
         }
     }
 
-    private Vector3 ProcessMovementDirection(Vector3 flatDirection, out bool validDirection)
+    private bool TryEvaluateStep(Vector3 flatDirection, float speed, out Vector3 velocity, out Vector3 wallNormal)
     {
-        validDirection = false;
-        Vector3 currentDirectionHitPoint = Vector3.zero;
+        velocity = Vector3.zero;
+        wallNormal = Vector3.zero;
 
         if (flatDirection.sqrMagnitude < 0.001f)
-            return currentDirectionHitPoint;
+        {
+            return false;
+        }
 
         Vector3 checkDirection = flatDirection.normalized;
-        float frameDistance = controllerData.WalkSpeed * flatDirection.magnitude * Time.fixedDeltaTime;
+        float frameDistance = speed * Time.fixedDeltaTime;
+        float frontDistance = bodyRadius + radiusOffset;
 
-        Vector3 rayStartForward = rigidBody.position + (checkDirection * colliderRadius) + rayOffset;
-
-        if (Physics.Raycast(rayStartForward, Vector3.down, out RaycastHit hit, 4f, controllerData.GroundLayer))
+        float minUpperBodyY = currentGroundY + controllerData.MaxStepHeight + bodyRadius;
+        float maxUpperBodyY = rigidBody.position.y + heightOffset - bodyRadius;
+        if (minUpperBodyY <= maxUpperBodyY)
         {
-            float heightDifference = hit.point.y - currentGroundY;
-
-            if (heightDifference <= controllerData.MaxStepHeight && heightDifference > controllerData.MaxDownHeight)
+            Vector3 bottomPoint = new Vector3(rigidBody.position.x, minUpperBodyY, rigidBody.position.z);
+            Vector3 topPoint = new Vector3(rigidBody.position.x, maxUpperBodyY, rigidBody.position.z);
+            if (Physics.CapsuleCast(bottomPoint, topPoint, bodyRadius, checkDirection, out RaycastHit upperHit, frameDistance + radiusOffset, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
             {
-                validDirection = true;
-                currentDirectionHitPoint = hit.point;
-
-                if (heightDifference <= 0.02f)
+                if (upperHit.normal.y < MinWalkableNormalY)
                 {
-                    Vector3 rayStartExact = rigidBody.position + (checkDirection * frameDistance) + rayOffset;
-                    if (Physics.Raycast(rayStartExact, Vector3.down, out RaycastHit exactHit, 4f, controllerData.GroundLayer))
-                    {
-                        currentDirectionHitPoint = exactHit.point;
-                    }
+                    wallNormal = new Vector3(upperHit.normal.x, 0f, upperHit.normal.z).normalized;
+                    return false;
                 }
             }
         }
 
-        return currentDirectionHitPoint;
+        float probeStartY = currentGroundY + Mathf.Max(controllerData.MaxStepHeight + 0.1f, heightOffset + 0.25f);
+        Vector3 safeOrigin = new Vector3(rigidBody.position.x, Mathf.Max(rigidBody.position.y, currentGroundY + heightOffset * 0.5f), rigidBody.position.z);
+        Vector3 frontPos = rigidBody.position + (checkDirection * frontDistance);
+        Vector3 frontProbeOrigin = new Vector3(frontPos.x, probeStartY, frontPos.z);
+
+        if (Physics.Linecast(safeOrigin, frontProbeOrigin, out RaycastHit blockHit, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
+        {
+            wallNormal = new Vector3(blockHit.normal.x, 0f, blockHit.normal.z).normalized;
+            return false;
+        }
+
+        float maxSlopeDrop = frontDistance * 1.75f;
+        float allowedFrontDrop = Mathf.Min(controllerData.MaxDownHeight, -maxSlopeDrop);
+        float probeDistance = (probeStartY - currentGroundY) + Mathf.Abs(allowedFrontDrop) + 1f;
+
+        if (!Physics.Raycast(frontProbeOrigin, Vector3.down, out RaycastHit frontHit, probeDistance, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        float frontHeightDiff = frontHit.point.y - currentGroundY;
+        if (frontHeightDiff > controllerData.MaxStepHeight || frontHeightDiff < allowedFrontDrop)
+        {
+            ProbeWallNormal(checkDirection, frontDistance, out wallNormal);
+            return false;
+        }
+
+        if (frontHeightDiff < controllerData.MaxDownHeight && frontHit.normal.y < MinWalkableNormalY)
+        {
+            return false;
+        }
+
+        Vector3 edgePos = rigidBody.position + (checkDirection * (frontDistance + frameDistance));
+        Vector3 edgeProbeOrigin = new Vector3(edgePos.x, probeStartY, edgePos.z);
+        if (!Physics.Raycast(edgeProbeOrigin, Vector3.down, out RaycastHit edgeHit, probeDistance, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        if ((edgeHit.point.y - frontHit.point.y) < controllerData.MaxDownHeight)
+        {
+            return false;
+        }
+
+        Vector3 nextStepPos = rigidBody.position + (checkDirection * frameDistance);
+        Vector3 nextStepProbeOrigin = new Vector3(nextStepPos.x, probeStartY, nextStepPos.z);
+        if (!Physics.Raycast(nextStepProbeOrigin, Vector3.down, out RaycastHit nextStepHit, probeDistance, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        float nextStepHeightDiff = nextStepHit.point.y - currentGroundY;
+        if (nextStepHeightDiff > controllerData.MaxStepHeight || nextStepHeightDiff < controllerData.MaxDownHeight)
+        {
+            return false;
+        }
+
+        float targetGroundY = nextStepHit.point.y;
+        Vector3 effectiveNormal = nextStepHit.normal.y >= MinWalkableNormalY ? nextStepHit.normal : currentGroundNormal;
+
+        if (frontHeightDiff > 0.01f && frontHit.normal.y >= MinWalkableNormalY)
+        {
+            Vector3 offsetFromFront = nextStepPos - frontHit.point;
+            float projectedGroundY = frontHit.point.y - ((offsetFromFront.x * frontHit.normal.x + offsetFromFront.z * frontHit.normal.z) / frontHit.normal.y);
+            if (projectedGroundY > targetGroundY && (projectedGroundY - currentGroundY) <= controllerData.MaxStepHeight)
+            {
+                targetGroundY = projectedGroundY;
+                effectiveNormal = frontHit.normal;
+            }
+        }
+
+#if UNITY_EDITOR
+        nextHitPos = new Vector3(nextStepPos.x, targetGroundY, nextStepPos.z);
+#endif
+
+        Vector3 slopedDir = Vector3.ProjectOnPlane(checkDirection, effectiveNormal).normalized;
+        velocity = slopedDir * speed;
+
+        float targetCenterY = targetGroundY + heightOffset;
+        if (isCapsule)
+        {
+            float sphereCenterOffset = Mathf.Max(0f, heightOffset - bodyRadius);
+            float clampedNormalY = Mathf.Clamp(effectiveNormal.y, MinWalkableNormalY, 1f);
+            targetCenterY = targetGroundY + sphereCenterOffset + (bodyRadius / clampedNormalY);
+        }
+
+        float maxVerticalSpeed = Mathf.Max(controllerData.WalkSpeed * 3f, 15f);
+        velocity.y = Mathf.Clamp((targetCenterY - rigidBody.position.y) / Time.fixedDeltaTime, -maxVerticalSpeed, maxVerticalSpeed);
+
+        return true;
+    }
+
+    private void ProbeWallNormal(Vector3 checkDirection, float distance, out Vector3 wallNormal)
+    {
+        wallNormal = Vector3.zero;
+        Vector3 origin = new Vector3(rigidBody.position.x, currentGroundY + controllerData.MaxStepHeight + 0.05f, rigidBody.position.z);
+        if (Physics.SphereCast(origin, bodyRadius * 0.5f, checkDirection, out RaycastHit hit, distance + radiusOffset, controllerData.GroundLayer, QueryTriggerInteraction.Ignore))
+        {
+            wallNormal = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
+        }
     }
 
 #if UNITY_EDITOR

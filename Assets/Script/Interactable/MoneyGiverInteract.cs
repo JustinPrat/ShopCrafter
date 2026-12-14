@@ -18,14 +18,14 @@ public class MoneyGiverInteract : BaseWorldInteract
     private void Start()
     {
         OnMilestoneMoneyRequired(managerRefs.MilestoneManager.MoneyRequiredAmount);
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequired += OnMilestoneMoneyRequired;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequireStop += OnMilestoneMoneyRequireStop;
     }
 
     protected override void OnDestroy()
     {
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequired -= OnMilestoneMoneyRequired;
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneMoneyRequireStop -= OnMilestoneMoneyRequireStop;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequired -= OnMilestoneMoneyRequired;
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneMoneyRequireStop -= OnMilestoneMoneyRequireStop;
 
         base.OnDestroy();
     }
@@ -75,6 +75,6 @@ public class MoneyGiverInteract : BaseWorldInteract
         moneyGiven++;
 
         managerRefs.SellManager.TryPayForItem(1);
-        managerRefs.GameEventsManager.milestoneEvents.MilestoneGiveMoney(1);
+        managerRefs.GameEventsManager.MilestoneEvents.MilestoneGiveMoney(1);
     }
 }

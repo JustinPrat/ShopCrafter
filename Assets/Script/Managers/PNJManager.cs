@@ -2,7 +2,6 @@ using Alchemy.Inspector;
 using OdinSerializer;
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class PNJManager : MonoBehaviour, IInitializableManager
@@ -36,15 +35,6 @@ public class PNJManager : MonoBehaviour, IInitializableManager
     
     [SerializeField]
     private List<PNJPoolElement> pnjPoolList;
-
-    [SerializeField]
-    private TextMeshProUGUI dayPeriodText;
-
-    [SerializeField]
-    private TextMeshProUGUI dayTimeText;
-
-    [SerializeField]
-    private TextMeshProUGUI dayDateText;
 
     [SerializeField]
     private int maxSpecialPerDay = 1;
@@ -83,6 +73,7 @@ public class PNJManager : MonoBehaviour, IInitializableManager
     public Vector3 PnjSpawnOutside => pnjSpawnOutside.position;
     public Vector3 PnjShopStop => pnjShopStop.position;
     public DayTime CurrentDayPeriod => dayPeriod;
+    public DateTime CurrentHourDayTime => currentHourDayTime;
 
     public bool HasEnoughtPNJ => pnjList.Count >= targetNumberPnj;
 
@@ -185,8 +176,21 @@ public class PNJManager : MonoBehaviour, IInitializableManager
 
             currentHourDayTime = new DateTime(2, 6, dayIndex + 12, dayStartTime, 0, 0);
             currentHourDayTime = currentHourDayTime.AddHours((currentDayTime / dayDuration) * (dayEndTime - dayStartTime));
-            UpdateDayDateTime(true, true, true);
+            managerRefs.UIManager.UpdateDayDateTime(true, true, true);
         }
+    }
+
+    private void ResetValues()
+    {
+        hasLoaded = false;
+        dayPeriod = DayTime.Morning;
+        currentDayTime = 0;
+        waitPNJCounter = 0;
+        dayIndex = 1;
+        numberSpecialSpawnedToday = 0;
+        isNearDayEndEventTriggered = false;
+        currentHourDayTime = new DateTime(2, 6, dayIndex + 12, dayStartTime, 0, 0);
+        managerRefs.UIManager.UpdateDayDateTime(true, true, true);
     }
 
     #endregion
@@ -195,8 +199,6 @@ public class PNJManager : MonoBehaviour, IInitializableManager
     {
         if (!hasLoaded)
             StartDay();
-
-        managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReached += OnMilestoneReached;
     }
 
     public void Register(ManagerRefs refs)
@@ -207,6 +209,9 @@ public class PNJManager : MonoBehaviour, IInitializableManager
 
     public void Init(ManagerRefs refs)
     {
+        managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReached += OnMilestoneReached;
+        managerRefs.GameEventsManager.SaveEvents.OnResetSave += ResetValues;
+
         UpdateDataPools(pnjPoolList[currentPoolIndex].Pool.PNJPoolList, pnjPoolList[currentPoolIndex].Pool.SpecialPNJPool);
         LoadPNJ();
     }
@@ -243,7 +248,7 @@ public class PNJManager : MonoBehaviour, IInitializableManager
             }
 
             currentHourDayTime = currentHourDayTime.AddSeconds((Time.deltaTime / dayDuration) * ((dayEndTime - dayStartTime) * 3600f));
-            UpdateDayDateTime(false, true, false);
+            managerRefs.UIManager.UpdateDayDateTime(false, true, false);
         }
 
         if (dayPeriod == DayTime.Evening)
@@ -256,53 +261,32 @@ public class PNJManager : MonoBehaviour, IInitializableManager
         }
     }
 
-    private void UpdateDayDateTime(bool period, bool time, bool date)
-    {
-        if (period)
-            dayPeriodText.text = dayPeriod.ToString();
-
-        if (time)
-            dayTimeText.text = currentHourDayTime.Hour + ":00";
-
-        if (date)
-            dayDateText.text = currentHourDayTime.Day.ToString("D2") + "/" + currentHourDayTime.Month.ToString("D2") + "/" + currentHourDayTime.Year;
-    }
-
     public void StartDay ()
     {
-        dayPeriod = DayTime.Morning;
-        currentDayTime = 0;
-        dayIndex++;
-        isNearDayEndEventTriggered = false;
-        numberSpecialSpawnedToday = 0;
-        waitPNJCounter = 0;
-
-        currentHourDayTime = new DateTime(2, 6, dayIndex + 12, dayStartTime, 0, 0);
-        UpdateDayDateTime(true, true, true);
-
-        managerRefs.GameEventsManager.dayEvents.StartDay();
+        ResetValues();
+        managerRefs.GameEventsManager.DayEvents.StartDay();
     }
 
     public void StartAfternoon()
     {
         dayPeriod = DayTime.Afternoon;
-        UpdateDayDateTime(true, false, false);
-        managerRefs.GameEventsManager.dayEvents.StartAfternoon();
+        managerRefs.UIManager.UpdateDayDateTime(true, false, false);
+        managerRefs.GameEventsManager.DayEvents.StartAfternoon();
     }
 
     private void EndDay ()
     {
         dayPeriod = DayTime.Night;
-        UpdateDayDateTime(true, false, false);
-        managerRefs.GameEventsManager.dayEvents.EndDay();
+        managerRefs.UIManager.UpdateDayDateTime(true, false, false);
+        managerRefs.GameEventsManager.DayEvents.EndDay();
     }
 
     private void NearDayEnd()
     {
         dayPeriod = DayTime.Evening;
-        UpdateDayDateTime(true, false, false);
+        managerRefs.UIManager.UpdateDayDateTime(true, false, false);
         isNearDayEndEventTriggered = true;
-        managerRefs.GameEventsManager.dayEvents.NearEndDay();
+        managerRefs.GameEventsManager.DayEvents.NearEndDay();
     }
 
     private void SpawnPNJ ()
@@ -397,7 +381,8 @@ public class PNJManager : MonoBehaviour, IInitializableManager
     {
         if (managerRefs.GameEventsManager != null)
         {
-            managerRefs.GameEventsManager.milestoneEvents.OnMilestoneReached -= OnMilestoneReached;
+            managerRefs.GameEventsManager.MilestoneEvents.OnMilestoneReached -= OnMilestoneReached;
+            managerRefs.GameEventsManager.SaveEvents.OnResetSave -= ResetValues;
         }
     }
 }

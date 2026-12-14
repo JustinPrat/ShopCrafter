@@ -33,7 +33,7 @@ public class QuestInfoSO : ScriptableObject, IRewardable
         if (giver != null)
         {
             PNJBrain pnj = giver.GetComponent<PNJBrain>();
-            managerRefs.GameEventsManager.questEvents.StartQuest(ID, pnj);
+            managerRefs.GameEventsManager.QuestEvents.StartQuest(ID, pnj);
 
             if (pnj != null)
             {
@@ -42,7 +42,7 @@ public class QuestInfoSO : ScriptableObject, IRewardable
         }
         else
         {
-            managerRefs.GameEventsManager.questEvents.StartQuest(ID, null);
+            managerRefs.GameEventsManager.QuestEvents.StartQuest(ID, null);
         }
     }
 
