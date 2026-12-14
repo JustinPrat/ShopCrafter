@@ -149,7 +149,6 @@ GameObject:
   - component: {fileID: 7485839674659281708}
   - component: {fileID: 7100590964928748613}
   - component: {fileID: 5084348684736547214}
-  - component: {fileID: 3960852143917344210}
   m_Layer: 5
   m_Name: TagMaterialUI
   m_TagString: Untagged
@@ -204,14 +203,14 @@ MonoBehaviour:
   tagImage: {fileID: 5634203200555993429}
   tagText: {fileID: 5575649346597434030}
   tagBonusText: {fileID: 8999957309043173432}
-  animator: {fileID: 3960852143917344210}
+  animator: {fileID: 0}
   descTags: {fileID: 4378626908785950142}
   layoutElement: {fileID: 0}
   button: {fileID: 0}
   canBeMoved: 0
   anchorPrefab: {fileID: 0}
   smoothSpeed: 15
-  highlight: {fileID: 7986824106496343860}
+  pressedGamepadSequence: {fileID: 0}
 --- !u!114 &5084348684736547214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,7 +224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8, g: 0.7560784, b: 0.61490196, a: 1}
+  m_Color: {r: 0.91764706, g: 0.8862745, b: 0.827451, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -242,28 +241,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 5
---- !u!95 &3960852143917344210
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6255421869298481768}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 22ef48da401e31c4494a507242e9555d, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6611505922013248600
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,6 +713,7 @@ MonoBehaviour:
   actions:
   - rid: 8687090976888193339
   playMode: 2
+  id: 
   references:
     version: 2
     RefIds:
@@ -791,10 +769,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2607911229271876965}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 50}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8803505486623604312
 CanvasRenderer:

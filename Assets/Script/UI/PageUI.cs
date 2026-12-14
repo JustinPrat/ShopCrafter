@@ -36,16 +36,17 @@ public class PageUI : MonoBehaviour
         }
         else
         {
-            iconObject.color = Color.black;
             nameText.text = "...";
             descText.text = "...";
 
             if (isBlueprint)
             {
+                iconObject.color = Color.grey;
                 SetupCraftMaterials(recipe);
             }
             else
             {
+                iconObject.color = Color.black;
                 for (int i = 0; i < tagIcons.Count; i++)
                 {
                     tagIcons[i].HideTag();
